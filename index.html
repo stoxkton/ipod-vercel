@@ -67,15 +67,16 @@ body[data-screen=sepia] .row.sel{background:linear-gradient(#c99a5b,#9a6c33)}
 #flowLabel{position:absolute;left:0;right:0;bottom:14px;text-align:center;color:#fff;font-weight:700;font-size:17px;text-shadow:0 1px 4px #000;padding:0 16px}
 #flowLabel small{display:block;font-weight:500;font-size:13px;opacity:.75;margin-top:2px}
 /* now playing */
-#np{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding:16px 20px;text-align:center}
-#npArt{width:min(46%,190px);aspect-ratio:1;border-radius:6px;display:flex;align-items:flex-end;padding:12px;color:#fff;font-weight:800;font-size:20px;line-height:1.15;text-align:left;text-shadow:0 1px 6px rgba(0,0,0,.5);box-shadow:0 8px 20px rgba(0,0,0,.28)}
-#npTitle{margin-top:16px;font-size:20px;font-weight:800;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#npArtist{font-size:16px;opacity:.6;margin-top:3px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#npBar{width:100%;height:8px;border-radius:4px;background:rgba(127,127,127,.3);margin-top:18px;overflow:hidden}
-#npFill{height:100%;width:0;background:linear-gradient(#9db8d8,#5b7fae);border-radius:4px}
-#npTimes{width:100%;display:flex;justify-content:space-between;font-size:12px;opacity:.65;margin-top:5px;font-variant-numeric:tabular-nums}
-#npOpen{margin-top:auto;background:linear-gradient(#7db3f0,#2f6fd6);color:#fff;border:0;border-radius:18px;padding:10px 22px;font-size:15px;font-weight:700;min-height:40px;cursor:pointer}
-#npOpen:active{filter:brightness(.85)}
+#np{position:absolute;inset:0;display:flex}
+#npInfo{width:46%;flex:none;display:flex;flex-direction:column;padding:16px 14px 14px;text-align:left;min-width:0}
+#npPlaylist{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.55;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#npTitle{margin-top:10px;font-size:20px;font-weight:800;line-height:1.2;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+#npArtist{font-size:15px;opacity:.6;margin-top:6px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#npCount{font-size:13px;font-weight:600;opacity:.55;margin-top:12px;font-variant-numeric:tabular-nums}
+#npHint{margin-top:auto;font-size:11.5px;line-height:1.45;opacity:.55}
+#embedDock{position:absolute;left:46%;right:0;top:30px;bottom:0;z-index:2;background:#121212;visibility:hidden}
+#embedDock.show{visibility:visible}
+#embedDock iframe,#spotifyEmbed{width:100%;height:100%;border:0;display:block}
 .empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:24px;text-align:center}
 .empty .note{font-size:52px;opacity:.35;line-height:1}
 .empty h2{font-size:20px}
@@ -112,7 +113,7 @@ body[data-wheel=match] #centerBtn{background:radial-gradient(circle at 40% 34%,r
 <div id="device">
   <div id="screenWrap"><div id="screen">
     <div id="statusbar"><span id="playState">&#9654;</span><span class="title" id="sbTitle">iPod</span><span id="clock"></span><span class="batt"><i></i></span></div>
-    <div id="view"></div>
+    <div id="view"></div><div id="embedDock"><div id="spotifyEmbed"></div></div>
   </div></div>
   <div id="wheelZone"><div id="wheel">
     <span class="lbl" id="lblMenu">MENU</span>
@@ -162,25 +163,95 @@ var allSongs=[];PLAYLISTS.forEach(function(p,pi){p.tracks.forEach(function(t){al
 var artistMap={};allSongs.forEach(function(s){s.a.split(",").forEach(function(a){a=a.trim();if(a){(artistMap[a]=artistMap[a]||[]).push(s)}})});
 var artists=Object.keys(artistMap).sort(function(a,b){return artistMap[b].length-artistMap[a].length||a.localeCompare(b)});
 /* state */
-var stack=[],nowPlaying=null,playing=false,npStart=0,npElapsed=0;
+var stack=[],nowPlaying=null,playing=false;
+var queue=[],queueIdx=0,embedUri=null,controller=null,apiReady=false,pendingPlay=false,endedGuard="";
 var view=document.getElementById("view"),sbTitle=document.getElementById("sbTitle");
 function push(screen){stack.push(screen);render()}
 function pop(){if(stack.length>1){stack.pop();render()}}
 function cur(){return stack[stack.length-1]}
-function openSpotify(url){window.open(url,"_blank")}
-function playTrack(track,pi){
- nowPlaying={t:track.t,a:track.a,d:track.d,u:track.u,pi:pi||0};
- playing=true;npElapsed=0;npStart=Date.now();
+function spotifyUri(url){
+ var m=String(url||"").match(/open\.spotify\.com\/(track|playlist)\/([A-Za-z0-9]+)/);
+ return m?"spotify:"+m[1]+":"+m[2]:null;
+}
+function embedSrc(uri){
+ var parts=uri.split(":");
+ return "https://open.spotify.com/embed/"+parts[1]+"/"+parts[2]+"?utm_source=generator&autoplay=1";
+}
+function loadEmbed(uri){
+ embedUri=uri;pendingPlay=true;endedGuard="";
+ if(controller){controller.loadUri(uri);setTimeout(function(){if(controller&&pendingPlay)controller.play()},350)}
+ else if(apiReady){createController()}
+ else{
+  setTimeout(function(){
+   if(!controller&&embedUri===uri){
+    document.getElementById("embedDock").innerHTML='<iframe title="Spotify player" src="'+embedSrc(uri)+'" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>';
+   }
+  },2500);
+ }
+}
+function createController(){
+ if(controller||!window.__spotifyApi||!embedUri)return;
+ var dock=document.getElementById("embedDock");
+ if(!document.getElementById("spotifyEmbed"))dock.innerHTML='<div id="spotifyEmbed"></div>';
+ window.__spotifyApi.createController(document.getElementById("spotifyEmbed"),
+  {uri:embedUri,width:"100%",height:"100%"},
+  function(ctrl){
+   controller=ctrl;
+   ctrl.addListener("ready",function(){if(pendingPlay)ctrl.play()});
+   ctrl.addListener("playback_update",function(e){
+    var d=e&&e.data;if(!d)return;
+    playing=!d.isPaused;
+    var ps=document.getElementById("playState");
+    if(ps&&nowPlaying)ps.innerHTML=playing?"&#9654;":'<span class="pauseIcon"></span>';
+    if(d.duration>0&&d.position>=d.duration-600&&d.isPaused&&endedGuard!==embedUri){
+     endedGuard=embedUri;skipTrack(1);
+    }
+   });
+   if(pendingPlay)setTimeout(function(){ctrl.play()},350);
+  });
+}
+window.onSpotifyIframeApiReady=function(IFrameAPI){window.__spotifyApi=IFrameAPI;apiReady=true;createController()};
+function setTrack(track,pi,q,qi){
+ nowPlaying={t:track.t,a:track.a,d:track.d,u:track.u,pi:(track.pi!=null?track.pi:(pi||0))};
+ if(q&&q.length){queue=q;queueIdx=(qi!=null?qi:0)}
+ playing=true;
+ loadEmbed(spotifyUri(track.u));
+}
+function playTrack(track,pi,q,qi){
+ setTrack(track,pi,q||(PLAYLISTS[pi]?PLAYLISTS[pi].tracks:null),qi);
  push({kind:"np",title:"Now Playing"});
- openSpotify(track.u);
+}
+function playPlaylist(pl,pi){
+ queue=pl.tracks;queueIdx=0;
+ nowPlaying={t:pl.name,a:pl.tracks.length+" songs",d:0,u:pl.url,pi:pi,playlist:true};
+ playing=true;
+ loadEmbed(spotifyUri(pl.url));
+ push({kind:"np",title:"Now Playing"});
+}
+function skipTrack(dir){
+ if(!queue.length)return;
+ var next=(queueIdx+dir+queue.length)%queue.length;
+ var t=queue[next];
+ setTrack(t,t.pi!=null?t.pi:(nowPlaying?nowPlaying.pi:0),queue,next);
+ if(cur()&&cur().kind==="np")render();
+}
+function togglePlay(){
+ if(!nowPlaying){shufflePlay();return}
+ if(controller){controller.togglePlay();playing=!playing}
+ else{
+  if(!playing&&embedUri)document.getElementById("embedDock").innerHTML='<iframe title="Spotify player" src="'+embedSrc(embedUri)+'" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>';
+  playing=true;
+ }
+ render();
 }
 function shufflePlay(){
- var s=allSongs[Math.floor(Math.random()*allSongs.length)];
- playTrack(s,s.pi);
+ var i=Math.floor(Math.random()*allSongs.length);
+ playTrack(allSongs[i],allSongs[i].pi,allSongs,i);
 }
 /* renderers */
 function render(){
  var s=cur();sbTitle.textContent=s.title;
+ document.getElementById("embedDock").classList.toggle("show",s.kind==="np"&&!!nowPlaying);
  document.getElementById("playState").innerHTML=!nowPlaying?"":(playing?"&#9654;":'<span class="pauseIcon"></span>');
  if(s.kind==="menu")renderMenu(s);
  else if(s.kind==="list")renderList(s);
@@ -240,25 +311,18 @@ function renderFlow(s){
 }
 function renderNP(s){
  if(!nowPlaying){
-   view.innerHTML='<div class="empty"><div class="note">&#9835;</div><h2>Nothing playing</h2><p>Pick a playlist or shuffle, and it opens in Spotify.</p></div>';return;
+   view.innerHTML='<div class="empty"><h2>Nothing playing</h2><p>Pick a playlist or shuffle. It plays right here.</p></div>';return;
  }
- view.innerHTML='<div id="np"><div id="npArt" style="background:'+cover(nowPlaying.pi)+'"><div>'+esc(PLAYLISTS[nowPlaying.pi]?PLAYLISTS[nowPlaying.pi].name:"")+'</div></div>'+
+ var pl=PLAYLISTS[nowPlaying.pi];
+ view.innerHTML='<div id="np"><div id="npInfo">'+
+ '<div id="npPlaylist">'+esc(nowPlaying.playlist?"Playlist":(pl?pl.name:""))+'</div>'+
  '<div id="npTitle">'+esc(nowPlaying.t)+'</div><div id="npArtist">'+esc(nowPlaying.a)+'</div>'+
- '<div id="npBar"><div id="npFill"></div></div><div id="npTimes"><span id="npCur">0:00</span><span>-'+fmt(nowPlaying.d)+'</span></div>'+
- '<button id="npOpen">Open in Spotify</button></div>';
- document.getElementById("npOpen").addEventListener("click",function(){tick(true);openSpotify(nowPlaying.u)});
- updateNP();
+ (queue.length?'<div id="npCount">'+(queueIdx+1)+' of '+queue.length+'</div>':"")+
+ '<div id="npHint">Tap play on the album. Full songs need Spotify signed in in this browser, otherwise it is a preview.</div>'+
+ '</div></div>';
 }
-function updateNP(){
- var fill=document.getElementById("npFill");if(!fill||!nowPlaying)return;
- var el=npElapsed+(playing?Date.now()-npStart:0);
- if(el>nowPlaying.d)el=nowPlaying.d;
- fill.style.width=(nowPlaying.d?el/nowPlaying.d*100:0)+"%";
- var c=document.getElementById("npCur");if(c)c.textContent=fmt(el);
-}
-setInterval(updateNP,500);
 function renderAbout(s){
- view.innerHTML='<div class="about"><b>iPod</b><br><br>'+PLAYLISTS.length+' playlists &middot; '+allSongs.length+' songs<br><br>Scroll the wheel in a circle. Center selects, MENU goes back. Songs open in Spotify.<br><br>For true full screen: open this page in Safari, tap Share, then Add to Home Screen. Launch it from there and it fills the whole phone.</div>';
+ view.innerHTML='<div class="about"><b>iPod</b><br><br>'+PLAYLISTS.length+' playlists &middot; '+allSongs.length+' songs<br><br>Scroll the wheel in a circle. Center selects, MENU goes back. Songs play right here on the screen.<br><br>For true full screen: open this page in Safari, tap Share, then Add to Home Screen. Launch it from there and it fills the whole phone.</div>';
 }
 /* screens */
 function mainMenu(){
@@ -286,25 +350,25 @@ function playlistsMenu(){
 }
 function tracksMenu(p,pi){
  return {kind:"list",title:p.name,sel:0,items:[
-  {label:"Open in Spotify",sub:"Play the whole playlist",act:function(){tick(true);openSpotify(p.url)}},
-  {label:"Shuffle",sub:"Random song from here",act:function(){var t=p.tracks[Math.floor(Math.random()*p.tracks.length)];playTrack(t,pi)}}
- ].concat(p.tracks.map(function(t){
-   return{label:t.t,sub:t.a,val:fmt(t.d),act:function(){playTrack(t,pi)}};
+  {label:"Play All",sub:"Play the whole playlist here",act:function(){playPlaylist(p,pi)}},
+  {label:"Shuffle",sub:"Random song from here",act:function(){var i=Math.floor(Math.random()*p.tracks.length);playTrack(p.tracks[i],pi,p.tracks,i)}}
+ ].concat(p.tracks.map(function(t,i){
+   return{label:t.t,sub:t.a,val:fmt(t.d),act:function(){playTrack(t,pi,p.tracks,i)}};
  }))};
 }
 function artistsMenu(){
  return {kind:"list",title:"Artists",sel:0,items:artists.map(function(a){
    return{label:a,sub:artistMap[a].length+" songs",go:function(){
-     return{kind:"list",title:a,sel:0,items:artistMap[a].map(function(s){
-       return{label:s.t,sub:s.pl,val:fmt(s.d),act:function(){playTrack(s,s.pi)}};
+     return{kind:"list",title:a,sel:0,items:artistMap[a].map(function(s,i){
+       return{label:s.t,sub:s.pl,val:fmt(s.d),act:function(){playTrack(s,s.pi,artistMap[a],i)}};
      })};
    }};
  })};
 }
 function songsMenu(){
  var sorted=allSongs.slice().sort(function(a,b){return a.t.localeCompare(b.t)});
- return {kind:"list",title:"Songs",sel:0,items:sorted.map(function(s){
-   return{label:s.t,sub:s.a,val:fmt(s.d),act:function(){playTrack(s,s.pi)}};
+ return {kind:"list",title:"Songs",sel:0,items:sorted.map(function(s,i){
+   return{label:s.t,sub:s.a,val:fmt(s.d),act:function(){playTrack(s,s.pi,sorted,i)}};
  })};
 }
 var BODY_THEMES=["white","black","chrome","silver","red","blue","green","pink","purple"];
@@ -328,7 +392,7 @@ function settingsMenu(){
 function activate(s){
  tick(true);
  if(s.kind==="flow"){push(tracksMenu(PLAYLISTS[s.sel],s.sel));return}
- if(s.kind==="np"){if(nowPlaying)openSpotify(nowPlaying.u);return}
+ if(s.kind==="np"){togglePlay();return}
  if(s.kind==="about")return;
  var it=s.items[s.sel];if(!it)return;
  if(it.act)it.act();
@@ -377,15 +441,9 @@ wheel.addEventListener("pointerup",function(e){
  if(zone==="center")return; /* center button handles */
  tick(true);
  if(zone==="menu")pop();
- else if(zone==="next"){move(1)}
- else if(zone==="prev"){move(-1)}
- else if(zone==="play"){
-   if(nowPlaying){
-     if(playing){npElapsed+=Date.now()-npStart;playing=false}
-     else{npStart=Date.now();playing=true;openSpotify(nowPlaying.u)}
-     render();
-   }else shufflePlay();
- }
+ else if(zone==="next"){if(cur().kind==="np")skipTrack(1);else move(1)}
+ else if(zone==="prev"){if(cur().kind==="np")skipTrack(-1);else move(-1)}
+ else if(zone==="play"){togglePlay()}
 });
 wheel.addEventListener("pointercancel",function(){dragging=false;wheel.classList.remove("pressing")});
 document.getElementById("centerBtn").addEventListener("click",function(e){e.stopPropagation();activate(cur())});
@@ -421,5 +479,6 @@ clock();setInterval(clock,15000);
 applySettings();
 stack=[mainMenu()];render();
 </script>
+<script src="https://open.spotify.com/embed/iframe-api/v1" async></script>
 </body>
 </html>
