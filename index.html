@@ -87,6 +87,60 @@ body[data-screen=sepia] .row.sel{background:linear-gradient(#c99a5b,#9a6c33)}
 .split .preview{flex:1;position:relative;overflow:hidden;background:#000}
 .preview .art{position:absolute;inset:0;display:flex;align-items:flex-end;padding:14px;color:#fff;font-weight:800;font-size:24px;line-height:1.1;text-shadow:0 1px 8px rgba(0,0,0,.5);transition:opacity .25s}
 .preview .art small{display:block;font-size:13px;font-weight:600;opacity:.9;margin-top:4px}
+/* main-menu preview panel: a different visual per item, caption over a scrim */
+.preview .art.pv{display:block;padding:0}
+.pvBody{position:absolute;left:0;right:0;top:0;bottom:92px;z-index:1;animation:pvIn .28s ease}
+@keyframes pvIn{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
+.pvCap{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:38px 14px 14px;background:linear-gradient(transparent,rgba(0,0,0,.62) 58%)}
+.preview .art .pvCap small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+/* Music: album-art collage, tiles slowly drift and cycle to new covers */
+.pvCollage{position:absolute;inset:12px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);gap:6px}
+.pvTile{position:relative;overflow:hidden;border-radius:7px;background:rgba(0,0,0,.35);box-shadow:0 3px 10px rgba(0,0,0,.35)}
+.pvTile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:opacity .4s;animation:pvDrift 8s ease-in-out infinite alternate}
+.pvTile:nth-child(2n) img{animation-direction:alternate-reverse}
+.pvTile:nth-child(3n) img{animation-duration:10s}
+.pvTile img.swap{opacity:0}
+@keyframes pvDrift{from{transform:scale(1.03)}to{transform:scale(1.16) translate(-2.5%,2.5%)}}
+/* Cover Flow: spinning vinyl between two tilted covers */
+.pvVinylWrap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.pvSide{position:absolute;top:50%;width:44%;aspect-ratio:1;object-fit:cover;border-radius:6px;opacity:.8;box-shadow:0 8px 18px rgba(0,0,0,.45)}
+.pvSide.l{left:-6%;transform:translateY(-62%) rotate(-11deg)}
+.pvSide.r{right:-6%;transform:translateY(-62%) rotate(11deg)}
+.pvVinyl{position:relative;z-index:2;width:min(74%,230px);aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,#151619 0 2px,#24262a 2px 4px);box-shadow:0 16px 30px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.1);animation:pvSpin 7s linear infinite}
+.pvVinyl::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 15deg,transparent 0 38deg,rgba(255,255,255,.17) 56deg,transparent 82deg,transparent 198deg,rgba(255,255,255,.11) 218deg,transparent 248deg)}
+.pvVinylLabel{position:absolute;inset:30%;border-radius:50%;overflow:hidden;box-shadow:0 0 0 2px rgba(255,255,255,.18)}
+.pvVinylLabel img{width:100%;height:100%;object-fit:cover;display:block}
+.pvVinylHole{position:absolute;left:50%;top:50%;width:8.5%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:#101114;box-shadow:inset 0 1px 3px #000,0 0 0 2px rgba(255,255,255,.28);z-index:2}
+.pvVinylShadow{width:62%;height:16px;margin-top:16px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.5),transparent 70%)}
+@keyframes pvSpin{to{transform:rotate(360deg)}}
+/* Shuffle Songs: animated visualizer bars with a reflection */
+.pvVizWrap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 18px}
+.pvShuffleIcon{width:46px;height:46px;margin-bottom:20px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.4))}
+.pvViz{display:flex;align-items:flex-end;gap:4px;width:100%;height:44%}
+.pvViz i{flex:1;height:var(--h);min-height:7px;border-radius:3px 3px 0 0;background:linear-gradient(to top,rgba(255,255,255,.5),#fff);transform-origin:bottom;animation:pvBar .7s ease-in-out infinite alternate}
+.pvVizBase{width:100%;height:2px;background:rgba(255,255,255,.65);border-radius:2px}
+.pvVizRef{display:flex;align-items:flex-start;gap:4px;width:100%;height:15%;opacity:.22}
+.pvVizRef i{flex:1;height:var(--h);min-height:4px;border-radius:0 0 3px 3px;background:linear-gradient(to bottom,#fff,rgba(255,255,255,.4));transform-origin:top;animation:pvBar .7s ease-in-out infinite alternate}
+@keyframes pvBar{from{transform:scaleY(.22)}to{transform:scaleY(1)}}
+/* Now Playing: recently played list */
+.pvRecent{position:absolute;inset:0;padding:14px 12px 0;background:linear-gradient(rgba(0,0,0,.14),rgba(0,0,0,.36))}
+.pvRecentHead{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;opacity:.9;margin:2px 2px 10px}
+.pvRecRow{display:flex;align-items:center;gap:9px;padding:7px 8px;margin-bottom:7px;border-radius:9px;background:rgba(0,0,0,.32);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.pvRecRow img{width:34px;height:34px;flex:none;border-radius:5px;object-fit:cover;display:block;background:rgba(0,0,0,.4)}
+.pvRecTxt{flex:1;min-width:0}
+.pvRecTxt b{display:block;font-size:13.5px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pvRecTxt span{display:block;font-size:11.5px;font-weight:600;opacity:.78;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.pvLive{display:flex;align-items:flex-end;gap:2px;height:14px;flex:none}
+.pvLive i{width:3px;border-radius:2px;background:#fff;transform-origin:bottom;animation:pvBar .5s ease-in-out infinite alternate}
+.pvLive i:nth-child(1){height:60%}
+.pvLive i:nth-child(2){height:100%;animation-delay:-.18s}
+.pvLive i:nth-child(3){height:45%;animation-delay:-.32s}
+.pvRecEmpty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px;text-align:center;font-size:13.5px;font-weight:600;line-height:1.45}
+.pvRecEmpty svg{opacity:.55}
+/* Settings / About: one faint drawn glyph */
+.pvGlyph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.pvGlyph svg{width:min(48%,140px);height:auto;opacity:.22}
+@media (prefers-reduced-motion:reduce){.pvBody,.pvTile img,.pvVinyl,.pvViz i,.pvVizRef i,.pvLive i{animation:none!important}}
 /* cover flow */
 #flow{position:absolute;inset:0;background:linear-gradient(#3a3a3e,#000 62%);overflow:hidden;perspective:700px}
 #flow .card{position:absolute;left:50%;top:44%;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:4px;overflow:hidden;transition:transform .28s ease,opacity .28s;box-shadow:0 10px 24px rgba(0,0,0,.6);-webkit-box-reflect:below 4px linear-gradient(transparent 62%,rgba(255,255,255,.28))}
@@ -477,6 +531,24 @@ var artists=Object.keys(artistMap).sort(function(a,b){return artistMap[b].length
 var stack=[],nowPlaying=null,playing=false;
 var queue=[],queueIdx=0;
 var view=document.getElementById("view"),sbTitle=document.getElementById("sbTitle");
+/* recently played history (Now Playing preview), kept in localStorage
+   alongside the settings this page already saves there */
+var recentTimer=null,pvTimer=null;
+function loadRecent(){
+ try{
+  var r=JSON.parse(localStorage.getItem("ipod-recent")||"[]");
+  return Array.isArray(r)?r.filter(function(x){return x&&x.t}):[];
+ }catch(e){return[]}
+}
+function recordRecent(track,pi){
+ var key=(track.y||"")+"|"+track.t+"|"+track.a;
+ recentSongs=recentSongs.filter(function(x){return ((x.y||"")+"|"+x.t+"|"+x.a)!==key});
+ recentSongs.unshift({t:track.t,a:track.a,pi:pi,y:track.y||"",at:Date.now()});
+ recentSongs=recentSongs.slice(0,12);
+ try{localStorage.setItem("ipod-recent",JSON.stringify(recentSongs))}catch(e){}
+}
+function stopPvCycle(){if(pvTimer){clearInterval(pvTimer);pvTimer=null}}
+var recentSongs=loadRecent();
 function push(screen){stack.push(screen);render()}
 function pop(){
  if(stack.length<=1)return;
@@ -597,7 +669,15 @@ window.addEventListener("message",function(e){
  }
 });
 function setTrack(track,pi,q,qi){
- nowPlaying={t:track.t,a:track.a,d:track.d,u:track.u,y:track.y,pi:(track.pi!=null?track.pi:(pi||0))};
+ var rpi=track.pi!=null?track.pi:(pi||0);
+ nowPlaying={t:track.t,a:track.a,d:track.d,u:track.u,y:track.y,pi:rpi};
+ /* count it as recently played once it has actually played a moment,
+    so songs that error and auto-skip never land in the history */
+ clearTimeout(recentTimer);
+ var snap={t:track.t,a:track.a,y:track.y||""};
+ recentTimer=setTimeout(function(){
+  if(nowPlaying&&nowPlaying.t===snap.t&&(nowPlaying.y||"")===snap.y)recordRecent(snap,rpi);
+ },2500);
  if(q&&q.length){queue=q;queueIdx=(qi!=null?qi:0)}
  intendedPlaying=true;playing=true;playerCur=0;playerDur=track.d/1000;
  if(track.y){loadVideo(track.y)}
@@ -641,6 +721,7 @@ function shufflePlay(){
 }
 /* renderers */
 function render(){
+ stopPvCycle();
  var s=cur();sbTitle.textContent=s.title;
  document.getElementById("embedDock").classList.toggle("show",s.kind==="np"&&!!nowPlaying);
  document.getElementById("playState").innerHTML=!nowPlaying?"":(playing?'<span class="playIcon"></span>':'<span class="pauseIcon"></span>');
@@ -691,11 +772,92 @@ function scrollSel(s,el){
  s._first=first;
  el.style.transform="translateY("+(-first*rowH)+"px)";
 }
+/* right-hand preview visual for the highlighted main-menu item */
+function previewBody(it){
+ if(!it||!it.pv)return "";
+ if(it.pv==="music"){
+  var idx=[0,5,9,2,12,7];
+  return '<div class="pvBody" aria-hidden="true"><div class="pvCollage">'+idx.map(function(i){
+   return '<div class="pvTile"><img data-cover="'+i+'" src="'+COVER_IMGS[i]+'" alt=""></div>';
+  }).join("")+"</div></div>";
+ }
+ if(it.pv==="flow"){
+  var li=nowPlaying?nowPlaying.pi:3;
+  return '<div class="pvBody" aria-hidden="true"><div class="pvVinylWrap">'
+   +'<img class="pvSide l" src="'+COVER_IMGS[2]+'" alt=""><img class="pvSide r" src="'+COVER_IMGS[5]+'" alt="">'
+   +'<div class="pvVinyl"><div class="pvVinylLabel"><img src="'+COVER_IMGS[li]+'" alt=""></div><div class="pvVinylHole"></div></div>'
+   +'<div class="pvVinylShadow"></div></div></div>';
+ }
+ if(it.pv==="shuffle"){
+  var hs=[38,62,85,55,96,70,44,90,64,100,52,78,42,88];
+  var bars=hs.map(function(h,i){
+   return '<i style="--h:'+h+'%;animation-duration:'+(0.55+((i*37)%40)/100)+'s;animation-delay:-'+(((i*13)%50)/100)+'s"></i>';
+  }).join("");
+  return '<div class="pvBody" aria-hidden="true"><div class="pvVizWrap">'
+   +'<svg class="pvShuffleIcon" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>'
+   +'<div class="pvViz">'+bars+'</div><div class="pvVizBase"></div><div class="pvVizRef">'+bars+"</div></div></div>";
+ }
+ if(it.pv==="now"){
+  var list=recentSongs.slice();
+  var isCur=function(x){return nowPlaying&&x.t===nowPlaying.t&&(x.y||"")===(nowPlaying.y||"")};
+  if(nowPlaying&&!list.some(isCur))list.unshift({t:nowPlaying.t,a:nowPlaying.a,pi:nowPlaying.pi,y:nowPlaying.y});
+  list=list.slice(0,5);
+  if(!list.length){
+   return '<div class="pvBody"><div class="pvRecent"><div class="pvRecentHead">Recently Played</div>'
+    +'<div class="pvRecEmpty"><svg width="44" height="44" viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="5"><circle cx="50" cy="50" r="40"/><circle cx="50" cy="50" r="13"/></svg>'
+    +"<div>Nothing yet.<br>Songs you play will show up here.</div></div></div></div>";
+  }
+  return '<div class="pvBody"><div class="pvRecent"><div class="pvRecentHead">Recently Played</div>'
+   +list.map(function(x){
+     var ci=(x.pi!=null&&COVER_IMGS[x.pi])?x.pi:6;
+     return '<div class="pvRecRow"><img src="'+COVER_IMGS[ci]+'" alt=""><div class="pvRecTxt"><b>'+esc(x.t)+"</b><span>"+esc(x.a||"")+"</span></div>"
+      +(isCur(x)&&playing?'<span class="pvLive" aria-hidden="true"><i></i><i></i><i></i></span>':"")+"</div>";
+    }).join("")+"</div></div>";
+ }
+ if(it.pv==="settings"){
+  return '<div class="pvBody" aria-hidden="true"><div class="pvGlyph"><svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-linecap="round"><circle cx="50" cy="50" r="15" stroke-width="10"/><g stroke-width="12"><line x1="73" y1="50" x2="85" y2="50"/><line x1="66" y1="66" x2="75" y2="75"/><line x1="50" y1="73" x2="50" y2="85"/><line x1="34" y1="66" x2="25" y2="75"/><line x1="27" y1="50" x2="15" y2="50"/><line x1="34" y1="34" x2="25" y2="25"/><line x1="50" y1="27" x2="50" y2="15"/><line x1="66" y1="34" x2="75" y2="25"/></g></svg></div></div>';
+ }
+ if(it.pv==="about"){
+  return '<div class="pvBody" aria-hidden="true"><div class="pvGlyph"><svg viewBox="0 0 100 100" fill="none" stroke="#fff"><circle cx="50" cy="50" r="39" stroke-width="7"/><circle cx="50" cy="31" r="5.5" fill="#fff" stroke="none"/><rect x="45.5" y="43" width="9" height="26" rx="4.5" fill="#fff" stroke="none"/></svg></div></div>';
+ }
+ return "";
+}
+/* Music collage: fade one tile at a time over to a cover not on show */
+function startCollageCycle(){
+ if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ var tiles=view.querySelectorAll(".pvTile img");
+ if(tiles.length<2||COVER_IMGS.length<=tiles.length)return;
+ var shown=[];
+ tiles.forEach(function(img){shown.push(+img.dataset.cover)});
+ var next=1,tick=0;
+ pvTimer=setInterval(function(){
+  if(!document.body.contains(tiles[0])){stopPvCycle();return}
+  var ti=tick%tiles.length;tick++;
+  var cand;
+  do{cand=(next++)%COVER_IMGS.length}while(shown.indexOf(cand)>-1);
+  shown[ti]=cand;
+  var img=tiles[ti];
+  img.classList.add("swap");
+  setTimeout(function(){
+   img.src=COVER_IMGS[cand];
+   img.dataset.cover=cand;
+   setTimeout(function(){img.classList.remove("swap")},140);
+  },320);
+ },2600);
+}
 function renderMenu(s){
  var it=s.items[s.sel];
+ var capSub=it?it.sub:"";
+ if(it&&it.pv==="now"){
+  /* keep the row and caption current even though the menu was built earlier */
+  it.sub=nowPlaying?nowPlaying.t:(recentSongs[0]?"Last: "+recentSongs[0].t:"Nothing yet");
+  it.pi=nowPlaying?nowPlaying.pi:(recentSongs[0]?recentSongs[0].pi:6);
+  capSub=nowPlaying?nowPlaying.t:(recentSongs.length?recentSongs.length+(recentSongs.length===1?" recent song":" recent songs"):"Nothing yet");
+ }
  var art=it&&it.pi!=null?cover(it.pi):"linear-gradient(150deg,#5b7fae,#1c2f47)";
- view.innerHTML='<div class="split"><div style="flex:1.25;position:relative;overflow:hidden">'+listHTML(s.items,s.sel)+'</div><div class="preview"><div class="art" style="background:'+art+'"><div>'+esc(it?it.label:"")+(it&&it.sub?"<small>"+esc(it.sub)+"</small>":"")+"</div></div></div></div>";
+ view.innerHTML='<div class="split"><div style="flex:1.25;position:relative;overflow:hidden">'+listHTML(s.items,s.sel)+'</div><div class="preview"><div class="art pv" style="background:'+art+'">'+previewBody(it)+'<div class="pvCap"><div>'+esc(it?it.label:"")+(capSub?"<small>"+esc(capSub)+"</small>":"")+"</div></div></div></div></div>";
  bindRows(s);
+ if(it&&it.pv==="music")startCollageCycle();
 }
 function renderList(s){
  view.innerHTML='<div style="position:absolute;inset:0;overflow:hidden">'+listHTML(s.items,s.sel)+"</div>";
@@ -765,12 +927,12 @@ function renderAbout(s){
 /* screens */
 function mainMenu(){
  return {kind:"menu",title:"iPod",sel:0,items:[
-  {label:"Music",sub:PLAYLISTS.length+" playlists",pi:9,go:musicMenu},
-  {label:"Cover Flow",sub:"Flip through playlists",pi:3,go:function(){return{kind:"flow",title:"Cover Flow",sel:0}}},
-  {label:"Shuffle Songs",sub:allSongs.length+" songs",pi:0,act:shufflePlay},
-  {label:"Now Playing",sub:nowPlaying?nowPlaying.t:"Nothing yet",pi:nowPlaying?nowPlaying.pi:6,go:function(){return{kind:"np",title:"Now Playing"}}},
-  {label:"Settings",sub:"Theme, app icon, haptics",pi:7,go:settingsMenu},
-  {label:"About",sub:"Full screen setup",pi:10,go:function(){return{kind:"about",title:"About"}}}
+  {label:"Music",sub:PLAYLISTS.length+" playlists",pi:9,pv:"music",go:musicMenu},
+  {label:"Cover Flow",sub:"Flip through playlists",pi:3,pv:"flow",go:function(){return{kind:"flow",title:"Cover Flow",sel:0}}},
+  {label:"Shuffle Songs",sub:allSongs.length+" songs",pi:0,pv:"shuffle",act:shufflePlay},
+  {label:"Now Playing",sub:nowPlaying?nowPlaying.t:"Nothing yet",pi:nowPlaying?nowPlaying.pi:6,pv:"now",go:function(){return{kind:"np",title:"Now Playing"}}},
+  {label:"Settings",sub:"Theme, app icon, haptics",pi:7,pv:"settings",go:settingsMenu},
+  {label:"About",sub:"Full screen setup",pi:10,pv:"about",go:function(){return{kind:"about",title:"About"}}}
  ]};
 }
 function musicMenu(){
