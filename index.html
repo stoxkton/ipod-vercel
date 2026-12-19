@@ -36,9 +36,6 @@ body[data-body=purple] #device{background:linear-gradient(160deg,#8a63c9,#5f3da3
 #statusbar .title{flex:1;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #playState{width:16px;text-align:left}.pauseIcon{display:inline-block;width:9px;height:11px;border-left:3px solid currentColor;border-right:3px solid currentColor;vertical-align:-1px}.playIcon{display:inline-block;width:0;height:0;border-top:5.5px solid transparent;border-bottom:5.5px solid transparent;border-left:9px solid currentColor;vertical-align:-1px}
 #clock{font-variant-numeric:tabular-nums;font-weight:600;font-size:13px}
-.batt{width:26px;height:12px;border:1.5px solid #555;border-radius:3px;position:relative;flex:none}
-.batt::after{content:"";position:absolute;right:-5px;top:2px;width:3px;height:6px;background:#555;border-radius:0 2px 2px 0}
-.batt i{position:absolute;inset:1.5px;width:72%;background:linear-gradient(#8ee06a,#4db52e);border-radius:1px}
 #view{flex:1;min-height:0;position:relative;overflow:hidden;background:#fff;color:#111}
 body[data-screen=dark] #view{background:#101114;color:#f2f2f4}
 body[data-screen=dark] #statusbar{background:linear-gradient(#2c2d31,#17181b);color:#f2f2f4;border-color:#000}
@@ -126,7 +123,7 @@ body[data-wheel=match] #centerBtn{background:radial-gradient(circle at 40% 34%,r
 <body data-body="chrome" data-wheel="chrome" data-screen="classic">
 <div id="device">
   <div id="screenWrap"><div id="screen">
-    <div id="statusbar"><span id="playState"></span><span class="title" id="sbTitle">iPod</span><span id="clock"></span><span class="batt"><i></i></span></div>
+    <div id="statusbar"><span id="playState"></span><span class="title" id="sbTitle">iPod</span><span id="clock"></span></div>
     <div id="view"></div><div id="embedDock"><iframe id="ytFrame" title="YouTube player" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
   </div></div>
   <div id="wheelZone"><div id="wheel">
