@@ -13,7 +13,7 @@
 <title>iPod</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-html,body{height:100%;overscroll-behavior:none;touch-action:none}
+html,body{height:100%;height:100dvh;overscroll-behavior:none;touch-action:none}
 body{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;overflow:hidden;position:fixed;inset:0;background:#d7dade}
 #device{position:absolute;inset:0;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 10px) 14px calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 8px);transition:background .35s}
 /* body themes */
@@ -44,9 +44,9 @@ body[data-screen=mono] #statusbar{background:linear-gradient(#dbe8ca,#b3c69b);co
 body[data-screen=sepia] #view{background:#f4ead8;color:#3a2c1c}
 body[data-screen=sepia] #statusbar{background:linear-gradient(#faf2e2,#e4d3b4);color:#3a2c1c}
 /* lists */
-.list{position:absolute;inset:0;overflow:hidden}
-.row{min-height:38px;padding-top:5px;padding-bottom:5px;display:flex;align-items:center;gap:8px;padding:0 12px;font-size:17px;font-weight:600;white-space:nowrap;cursor:pointer}
-.row .sub{display:block;font-size:12px;font-weight:500;opacity:.6;overflow:hidden;text-overflow:ellipsis}
+.list{position:absolute;top:0;left:0;right:0;will-change:transform}
+.row{height:var(--rowH,48px);display:flex;align-items:center;gap:8px;padding:0 12px;font-size:17px;line-height:1.15;font-weight:600;white-space:nowrap;cursor:pointer}
+.row .sub{display:block;font-size:12px;line-height:1.25;font-weight:500;opacity:.6;overflow:hidden;text-overflow:ellipsis}
 .row .txt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
 .row .chev{opacity:0;flex:none;width:8px;height:8px;margin-right:3px;border-top:2.5px solid currentColor;border-right:2.5px solid currentColor;transform:rotate(45deg)}
 .row.sel{background:linear-gradient(#7db3f0,#2f6fd6);color:#fff}
@@ -57,7 +57,6 @@ body[data-screen=sepia] .row.sel{background:linear-gradient(#c99a5b,#9a6c33)}
 .row.sel .sub{opacity:.85}
 .row .val{font-size:14px;opacity:.65;font-weight:600}
 .split{display:flex;position:absolute;inset:0}
-.split .list{position:relative;flex:1.25}
 .split .preview{flex:1;position:relative;overflow:hidden;background:#000}
 .preview .art{position:absolute;inset:0;display:flex;align-items:flex-end;padding:14px;color:#fff;font-weight:800;font-size:24px;line-height:1.1;text-shadow:0 1px 8px rgba(0,0,0,.5);transition:opacity .25s}
 .preview .art small{display:block;font-size:13px;font-weight:600;opacity:.9;margin-top:4px}
@@ -89,7 +88,7 @@ body[data-screen=sepia] #npProgFill{background:#9a6c33}
 .about b{font-size:17px}
 /* wheel */
 #wheelZone{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding-top:8px}
-#wheel{position:relative;width:min(76vw,340px);aspect-ratio:1;border-radius:50%;touch-action:none;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.28),inset 0 1px 2px rgba(255,255,255,.7),inset 0 -2px 5px rgba(0,0,0,.18)}
+#wheel{position:relative;width:min(76vw,44dvh,340px);aspect-ratio:1;border-radius:50%;touch-action:none;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.28),inset 0 1px 2px rgba(255,255,255,.7),inset 0 -2px 5px rgba(0,0,0,.18)}
 body[data-wheel=white] #wheel{background:radial-gradient(circle at 38% 32%,#ffffff,#eef0f2 58%,#d8dbdf)}
 body[data-wheel=black] #wheel{background:radial-gradient(circle at 38% 32%,#4a4a4f,#26262a 58%,#141416)}
 body[data-wheel=chrome] #wheel{background:conic-gradient(from 210deg,#f6f8fa,#a7b0b8 18%,#eef2f5 36%,#7d868f 54%,#e2e8ed 72%,#99a3ac 88%,#f6f8fa)}
@@ -114,8 +113,8 @@ body[data-wheel=match] #centerBtn{background:radial-gradient(circle at 40% 34%,r
 #centerBtn:active{filter:brightness(.88)}
 #centerBtn:focus{outline:none}
 #wheel.pressing{filter:brightness(.94)}
-@media (min-width:700px){#device{padding-left:22vw;padding-right:22vw}#wheel{width:min(38vh,340px)}}
-@media (max-height:640px){.row{min-height:34px;font-size:16px}#wheel{width:min(62vw,270px)}}
+@media (min-width:700px){#device{padding-left:22vw;padding-right:22vw}#wheel{width:min(38dvh,340px)}}
+@media (max-height:640px){.row{font-size:16px}#wheel{width:min(62vw,42dvh,270px)}}
 </style>
 </head>
 <body data-body="chrome" data-wheel="chrome" data-screen="classic">
@@ -359,15 +358,23 @@ function bindRows(s){
  scrollSel(s);
 }
 function scrollSel(s){
- var el=document.getElementById("listEl");if(!el)return;
- var selEl=el.children[s.sel];if(!selEl)return;
- var viewH=el.clientHeight,top=selEl.offsetTop,rowH=selEl.offsetHeight;
- var maxTop=Math.max(0,el.scrollHeight-viewH);
- var target=Math.min(maxTop,Math.max(0,top-viewH/2+rowH/2));
- el.scrollTop=target;
- /* transform fallback since overflow hidden */
- el.style.transform="translateY("+(-target)+"px)";
- el.parentElement.style.overflow="hidden";
+ var el=document.getElementById("listEl");if(!el||!el.parentElement)return;
+ var viewH=el.parentElement.clientHeight;
+ var count=el.children.length;
+ if(!viewH||!count)return;
+ /* size rows so a whole number exactly fills the viewport */
+ var visible=Math.max(1,Math.floor(viewH/46));
+ var rowH=viewH/visible;
+ el.style.setProperty("--rowH",rowH+"px");
+ /* keep a stable first-visible row; shift by whole rows only when the
+    selection would leave the screen, so no row is ever half cut off
+    and the last page sits flush with the bottom (no white gap) */
+ var first=s._first||0;
+ first=Math.max(0,Math.min(first,Math.max(0,count-visible)));
+ if(s.sel<first)first=s.sel;
+ if(s.sel>=first+visible)first=s.sel-visible+1;
+ s._first=first;
+ el.style.transform="translateY("+(-first*rowH)+"px)";
 }
 function renderMenu(s){
  var it=s.items[s.sel];
@@ -564,6 +571,11 @@ function clock(){
  document.getElementById("clock").textContent=h+":"+("0"+d.getMinutes()).slice(-2);
 }
 clock();setInterval(clock,15000);
+var resizeT=null;
+function onResize(){clearTimeout(resizeT);resizeT=setTimeout(function(){var s=cur();if(s&&(s.kind==="list"||s.kind==="menu"))render()},60)}
+window.addEventListener("resize",onResize);
+window.addEventListener("orientationchange",onResize);
+if(window.visualViewport)window.visualViewport.addEventListener("resize",onResize);
 applySettings();
 stack=[mainMenu()];render();
 </script>
