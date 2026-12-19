@@ -143,16 +143,16 @@ body[data-wheel=match] #centerBtn{background:radial-gradient(circle at 40% 34%,r
 #wheel.pressing{filter:brightness(.94)}
 
 /* customizable theme (CSS vars set by applyTheme) */
-:root{--t-body:#c9d1d8;--t-body2:#7e8891;--t-wheel:#c3ccd3;--t-center:#d7dde3;--t-screen:#fff;--t-text:#111;--t-accent:#2f6fd6;--t-accent-text:#fff;--t-status:#d9dde2;--t-status-text:#222;--t-wheel-text:#5d646c;--device-bg:linear-gradient(115deg,#f4f6f8,#aeb6bd 22%,#eef1f4 40%,#7e8891 58%,#dfe5ea 76%,#98a2ab);--wheel-bg:conic-gradient(from 210deg,#f6f8fa,#a7b0b8 18%,#eef2f5 36%,#7d868f 54%,#e2e8ed 72%,#99a3ac 88%,#f6f8fa);--center-bg:radial-gradient(circle at 40% 34%,#fff,#c3ccd3 55%,#8b959f);--screen-bg:#fff;--status-bg:linear-gradient(#fdfdfd,#d9dde2);--sel-bg:linear-gradient(#7db3f0,#2f6fd6);--screen-font:"Helvetica Neue",Helvetica,Arial,sans-serif}
+:root{--t-body:#c9d1d8;--t-body2:#7e8891;--t-wheel:#c3ccd3;--t-center:#d7dde3;--t-screen:#fff;--t-text:#111;--t-accent:#2f6fd6;--t-accent-text:#fff;--t-status:#d9dde2;--t-status-text:#222;--t-wheel-text:#5d646c;--device-bg:linear-gradient(115deg,#f4f6f8,#aeb6bd 22%,#eef1f4 40%,#7e8891 58%,#dfe5ea 76%,#98a2ab);--wheel-bg:conic-gradient(from 210deg,#f6f8fa,#a7b0b8 18%,#eef2f5 36%,#7d868f 54%,#e2e8ed 72%,#99a3ac 88%,#f6f8fa);--center-bg:radial-gradient(circle at 40% 34%,#fff,#c3ccd3 55%,#8b959f);--screen-bg:#fff;--status-bg:linear-gradient(#fdfdfd,#d9dde2);--sel-bg:linear-gradient(#7db3f0,#2f6fd6);--screen-font:"Helvetica Neue",Helvetica,Arial,sans-serif;--wheel-bg-size:auto;--center-bg-size:auto;--wheel-shadow:0 2px 8px rgba(0,0,0,.28),inset 0 1px 2px rgba(255,255,255,.7),inset 0 -2px 5px rgba(0,0,0,.18);--center-shadow:inset 0 1px 3px rgba(255,255,255,.9),inset 0 -3px 7px rgba(0,0,0,.2),0 1px 4px rgba(0,0,0,.25)}
 body[data-custom="1"] #device{background:transparent}
 body[data-custom="1"] #screen{background:var(--t-screen)}
 body[data-custom="1"] #statusbar{background:var(--status-bg);color:var(--t-status-text)}
 body[data-custom="1"] #view{background:var(--screen-bg);color:var(--t-text);font-family:var(--screen-font)}
 body[data-custom="1"] .row.sel{background:var(--sel-bg);color:var(--t-accent-text)}
 body[data-custom="1"] #npProgFill{background:var(--t-accent)}
-body[data-custom="1"] #wheel{background:var(--wheel-bg)}
+body[data-custom="1"] #wheel{background-image:var(--wheel-bg);background-size:var(--wheel-bg-size,auto);box-shadow:var(--wheel-shadow)}
 body[data-custom="1"] #wheel .lbl{color:var(--t-wheel-text)}
-body[data-custom="1"] #centerBtn{background:var(--center-bg)}
+body[data-custom="1"] #centerBtn{background-image:var(--center-bg);background-size:var(--center-bg-size,auto);box-shadow:var(--center-shadow)}
 /* theme editor */
 .themeEditor{position:absolute;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding:0 12px 20px;scrollbar-width:none}
 .themeEditor::-webkit-scrollbar{display:none}
@@ -162,9 +162,9 @@ body[data-custom="1"] #centerBtn{background:var(--center-bg)}
 .miniStatus{height:15px;background:var(--status-bg);color:var(--t-status-text);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:9px}
 .miniRow{padding:4px 7px;font-weight:700;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .miniRow.sel{background:var(--sel-bg);color:var(--t-accent-text)}
-.miniWheel{width:64px;height:64px;border-radius:50%;background:var(--wheel-bg);position:relative;flex:none;box-shadow:inset 0 1px 2px rgba(255,255,255,.6),0 1px 4px rgba(0,0,0,.25)}
+.miniWheel{width:64px;height:64px;border-radius:50%;background-image:var(--wheel-bg);background-size:var(--wheel-bg-size,auto);position:relative;flex:none;box-shadow:var(--wheel-shadow)}
 .miniWheel span{position:absolute;left:50%;top:10%;transform:translateX(-50%);font-size:7px;font-weight:800;letter-spacing:.08em;color:var(--t-wheel-text)}
-.miniCenter{position:absolute;left:50%;top:50%;width:24px;height:24px;transform:translate(-50%,-50%);border-radius:50%;background:var(--center-bg);box-shadow:inset 0 -2px 4px rgba(0,0,0,.18)}
+.miniCenter{position:absolute;left:50%;top:50%;width:24px;height:24px;transform:translate(-50%,-50%);border-radius:50%;background-image:var(--center-bg);background-size:var(--center-bg-size,auto);box-shadow:var(--center-shadow)}
 .themeNow{font-size:12.5px;font-weight:700;text-align:center;background:var(--screen-bg);padding:7px 0 8px;border-bottom:1px solid rgba(128,128,128,.3)}
 .themeHead{font-size:12.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;opacity:.55;margin:18px 2px 8px}
 .presetGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
@@ -172,6 +172,10 @@ body[data-custom="1"] #centerBtn{background:var(--center-bg)}
 .preset .sw{display:block;height:30px;border-radius:7px;margin-bottom:5px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15);position:relative;overflow:hidden}
 .preset .sw i{position:absolute;left:0;right:0;bottom:0;height:7px;display:block}
 .preset.on{border-color:var(--t-accent);box-shadow:0 0 0 1.5px var(--t-accent)}
+.wheelGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.wheelBtn .sw{display:flex;align-items:center;justify-content:center;height:40px}
+.wsw{width:34px;height:34px;border-radius:50%;position:relative;flex:none;box-shadow:0 1px 3px rgba(0,0,0,.3),inset 0 1px 1px rgba(255,255,255,.5)}
+.wsw i{position:absolute;left:50%;top:50%;width:13px;height:13px;transform:translate(-50%,-50%);border-radius:50%;display:block;box-shadow:inset 0 -1px 2px rgba(0,0,0,.2),0 0 0 1px rgba(0,0,0,.12)}
 .seg{display:flex;border:1.5px solid rgba(128,128,128,.45);border-radius:10px;overflow:hidden}
 .seg button{flex:1;padding:10px 2px;background:transparent;border:0;color:inherit;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
 .seg button.on{background:var(--sel-bg);color:var(--t-accent-text)}
@@ -222,12 +226,15 @@ function cover(i){var p=PALETTES[i%PALETTES.length];return "linear-gradient(150d
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function fmt(ms){var s=Math.round(ms/1000);return Math.floor(s/60)+":"+("0"+(s%60)).slice(-2)}
 /* settings + fully customizable theme.
-   A theme is a finish (chrome/gradient/solid), a screen font, and a
-   color for every part. Presets fill all of it in; changing anything
-   by hand makes it Custom. Saved in localStorage with the rest. */
+   A theme is a finish (chrome/gradient/solid), a wheel style, a screen
+   font, and a color for every part. Presets fill all of it in (Classic
+   wheel); changing anything by hand makes it Custom. The wheel style
+   only changes how the wheel/center colors are rendered, so those
+   colors stay customizable under every style. Saved in localStorage. */
 var COLOR_KEYS=["body","body2","wheel","center","screen","text","accent","accentText","status","statusText","wheelText"];
+var WHEEL_STYLES=["classic","chrome","matte","glossy","ring","dots","vinyl"];
 function P(id,label,finish,font,body,body2,wheel,center,screen,text,accent,accentText,status,statusText,wheelText){
- return{id:id,label:label,theme:{preset:id,finish:finish,font:font,colors:{body:body,body2:body2,wheel:wheel,center:center,screen:screen,text:text,accent:accent,accentText:accentText,status:status,statusText:statusText,wheelText:wheelText}}};
+ return{id:id,label:label,theme:{preset:id,finish:finish,wheelStyle:"classic",font:font,colors:{body:body,body2:body2,wheel:wheel,center:center,screen:screen,text:text,accent:accent,accentText:accentText,status:status,statusText:statusText,wheelText:wheelText}}};
 }
 var THEME_PRESETS=[
  P("chrome","Chrome","chrome","classic","#c9d1d8","#7e8891","#c3ccd3","#d7dde3","#ffffff","#111111","#2f6fd6","#ffffff","#d9dde2","#222222","#5d646c"),
@@ -254,6 +261,7 @@ function sanitizeTheme(th){
  if(!th||typeof th!=="object"||!th.colors)return null;
  var out=clone(DEFAULT_SETTINGS.theme);
  if(["chrome","gradient","solid"].indexOf(th.finish)>-1)out.finish=th.finish;
+ if(WHEEL_STYLES.indexOf(th.wheelStyle)>-1)out.wheelStyle=th.wheelStyle;
  if(["classic","mono","serif","rounded"].indexOf(th.font)>-1)out.font=th.font;
  COLOR_KEYS.forEach(function(k){if(isHex(th.colors[k]))out.colors[k]=th.colors[k].toLowerCase()});
  out.preset=presetById(th.preset)?th.preset:"custom";
@@ -266,7 +274,7 @@ function legacyTheme(sv){
  var screens={classic:["#ffffff","#111111","#2f6fd6","#ffffff","#d9dde2","#222222","classic"],dark:["#101114","#f2f2f4","#2456c4","#ffffff","#17181b","#f2f2f4","classic"],mono:["#c8d6b8","#1d2a16","#2c4420","#d8e8c4","#b3c69b","#1d2a16","mono"],sepia:["#f4ead8","#3a2c1c","#9a6c33","#ffffff","#e4d3b4","#3a2c1c","serif"]};
  var b=bodies[sv.body]||bodies.chrome,w=wheels[sv.wheel],sc=screens[sv.screen]||screens.classic;
  if(!w)w=[b[0],b[0],"#ffffff"]; /* wheel "match" */
- return{preset:"custom",finish:(sv.body==="chrome"||sv.wheel==="chrome")?"chrome":"gradient",font:sc[6],
+ return{preset:"custom",finish:(sv.body==="chrome"||sv.wheel==="chrome")?"chrome":"gradient",wheelStyle:"classic",font:sc[6],
   colors:{body:b[0],body2:b[1],wheel:w[0],center:w[1],screen:sc[0],text:sc[1],accent:sc[2],accentText:sc[3],status:sc[4],statusText:sc[5],wheelText:w[2]}};
 }
 try{
@@ -279,6 +287,7 @@ try{
   else if(saved.body!=="chrome"||saved.wheel!=="chrome"||saved.screen!=="classic")settings.theme=legacyTheme(saved);
  }
 }catch(e){}
+matchPreset();
 function saveSettings(){try{localStorage.setItem("ipod-settings",JSON.stringify(settings))}catch(e){}}
 function shade(hex,amt){ /* amt -100..100: darken..lighten */
  var n=parseInt(hex.slice(1),16),r=n>>16&255,g=n>>8&255,b=n&255,t=amt<0?0:255,p=Math.abs(amt)/100;
@@ -286,29 +295,87 @@ function shade(hex,amt){ /* amt -100..100: darken..lighten */
  return "#"+((1<<24)+(f(r)<<16)+(f(g)<<8)+f(b)).toString(16).slice(1);
 }
 var SCREEN_FONTS={classic:'"Helvetica Neue",Helvetica,Arial,sans-serif',mono:'"Courier New",Courier,monospace',serif:'Georgia,"Times New Roman",serif',rounded:'ui-rounded,"SF Pro Rounded","Helvetica Neue",sans-serif'};
+function lum(hex){var n=parseInt(hex.slice(1),16);return (0.299*(n>>16&255)+0.587*(n>>8&255)+0.114*(n&255))/255}
+/* How the wheel + center colors render under each wheel style.
+   Classic follows the theme finish, exactly as before; the other
+   styles ignore finish and restyle the same two colors. Radial stop
+   percentages run to the farthest corner, so the visible edge of a
+   circle sits at ~70.7% — the Ring/Vinyl stops are figured from that. */
+var WHEEL_SHADOW="0 2px 8px rgba(0,0,0,.28),inset 0 1px 2px rgba(255,255,255,.7),inset 0 -2px 5px rgba(0,0,0,.18)";
+var CENTER_SHADOW="inset 0 1px 3px rgba(255,255,255,.9),inset 0 -3px 7px rgba(0,0,0,.2),0 1px 4px rgba(0,0,0,.25)";
+function wheelStyleBg(style,th){
+ var c=th.colors,w=c.wheel,ct=c.center;
+ var out={wheel:"",center:"",wheelSize:"auto",centerSize:"auto",wheelShadow:WHEEL_SHADOW,centerShadow:CENTER_SHADOW};
+ if(style==="chrome"){
+  out.wheel="radial-gradient(circle at 50% 50%,rgba(255,255,255,.28),rgba(0,0,0,0) 46%,rgba(0,0,0,.22) 70%),"
+   +"conic-gradient(from 210deg,"+shade(w,72)+","+shade(w,-22)+" 16%,"+shade(w,58)+" 34%,"+shade(w,-38)+" 52%,"+shade(w,44)+" 70%,"+shade(w,-12)+" 86%,"+shade(w,72)+")";
+  out.center="radial-gradient(circle at 40% 32%,rgba(255,255,255,.55),rgba(255,255,255,0) 52%),"
+   +"conic-gradient(from 30deg,"+shade(ct,66)+","+shade(ct,-20)+" 22%,"+shade(ct,50)+" 42%,"+shade(ct,-32)+" 62%,"+shade(ct,38)+" 82%,"+shade(ct,66)+")";
+ }else if(style==="matte"){
+  out.wheel="linear-gradient(160deg,"+shade(w,5)+","+shade(w,-5)+")";
+  out.center="linear-gradient(160deg,"+shade(ct,4)+","+shade(ct,-6)+")";
+  out.wheelShadow="0 1px 4px rgba(0,0,0,.22),inset 0 0 0 1px rgba(0,0,0,.09)";
+  out.centerShadow="inset 0 0 0 1px rgba(0,0,0,.10),0 1px 2px rgba(0,0,0,.18)";
+ }else if(style==="glossy"){
+  out.wheel="radial-gradient(ellipse 92% 56% at 50% -4%,rgba(255,255,255,.78),rgba(255,255,255,.16) 46%,rgba(255,255,255,0) 62%),"
+   +"radial-gradient(circle at 38% 30%,"+shade(w,40)+","+w+" 56%,"+shade(w,-22)+")";
+  out.center="radial-gradient(ellipse 88% 58% at 50% -6%,rgba(255,255,255,.9),rgba(255,255,255,.2) 48%,rgba(255,255,255,0) 64%),"
+   +"radial-gradient(circle at 40% 34%,"+shade(ct,46)+","+ct+" 60%,"+shade(ct,-18)+")";
+ }else if(style==="ring"){
+  /* transparent middle: the body shows through between center and band */
+  out.wheel="radial-gradient(circle at 50% 50%,rgba(0,0,0,0) 0 42.5%,rgba(255,255,255,.55) 43%,"
+   +shade(w,28)+" 44.5%,"+w+" 56%,"+shade(w,-20)+" 69%,"+shade(w,-26)+" 70.7%)";
+  out.center="radial-gradient(circle at 40% 34%,"+shade(ct,42)+","+ct+" 60%,"+shade(ct,-16)+")";
+  out.wheelShadow="0 2px 8px rgba(0,0,0,.28)";
+ }else if(style==="dots"){
+  var dot=lum(w)>0.55?shade(w,-44):shade(w,50);
+  out.wheel="radial-gradient(circle,"+dot+" 0 30%,rgba(0,0,0,0) 33%),"
+   +"radial-gradient(circle at 38% 32%,"+shade(w,26)+","+w+" 58%,"+shade(w,-12)+")";
+  out.wheelSize="10% 10%,auto";
+  out.center="radial-gradient(circle at 40% 34%,"+shade(ct,42)+","+ct+" 62%,"+shade(ct,-14)+")";
+ }else if(style==="vinyl"){
+  var base=shade(w,-26),groove=shade(w,-44),ridge=shade(w,-13);
+  out.wheel="conic-gradient(from 205deg,rgba(255,255,255,0),rgba(255,255,255,.16) 11%,rgba(255,255,255,0) 23%,rgba(255,255,255,0) 54%,rgba(255,255,255,.11) 67%,rgba(255,255,255,0) 79%),"
+   +"repeating-radial-gradient(circle at 50% 50%,"+base+" 0 2.1%,"+groove+" 2.1% 2.9%,"+ridge+" 2.9% 3.4%)";
+  /* center becomes the record label, in the center color, with a hole */
+  out.center="radial-gradient(circle at 50% 50%,"+shade(ct,-58)+" 0 8%,rgba(255,255,255,.35) 8.8% 10%,"
+   +ct+" 11% 56%,"+shade(ct,-24)+" 57% 60%,"+ct+" 61% 68%,"+shade(ct,-18)+" 70.7%)";
+  out.centerShadow="inset 0 0 0 1px rgba(0,0,0,.16),0 1px 3px rgba(0,0,0,.3)";
+ }else{ /* classic: follow the finish, as the wheel always has */
+  if(th.finish==="solid"){
+   out.wheel="linear-gradient("+w+","+w+")";out.center="linear-gradient("+ct+","+ct+")";
+  }else if(th.finish==="chrome"){
+   out.wheel="conic-gradient(from 210deg,"+shade(w,66)+","+shade(w,-14)+" 18%,"+shade(w,52)+" 36%,"+shade(w,-30)+" 54%,"+shade(w,38)+" 72%,"+shade(w,-6)+" 88%,"+shade(w,66)+")";
+   out.center="radial-gradient(circle at 40% 34%,"+shade(ct,70)+","+ct+" 55%,"+shade(ct,-26)+")";
+  }else{
+   out.wheel="radial-gradient(circle at 38% 32%,"+shade(w,34)+","+w+" 58%,"+shade(w,-16)+")";
+   out.center="radial-gradient(circle at 40% 34%,"+shade(ct,42)+","+ct+" 62%,"+shade(ct,-14)+")";
+  }
+ }
+ return out;
+}
 function applyTheme(){
  var th=settings.theme,c=th.colors,root=document.documentElement.style;
  COLOR_KEYS.forEach(function(k){root.setProperty("--t-"+k.replace(/([A-Z])/g,"-$1").toLowerCase(),c[k])});
- var deviceBg,wheelBg,centerBg,statusBg,screenBg,selBg;
+ var deviceBg,statusBg,screenBg,selBg;
  if(th.finish==="solid"){
-  deviceBg="linear-gradient("+c.body+","+c.body+")";wheelBg=c.wheel;centerBg=c.center;statusBg=c.status;screenBg=c.screen;selBg=c.accent;
+  deviceBg="linear-gradient("+c.body+","+c.body+")";statusBg=c.status;screenBg=c.screen;selBg=c.accent;
  }else if(th.finish==="chrome"){
   deviceBg="linear-gradient(115deg,"+shade(c.body,72)+" 0%,"+c.body+" 22%,"+shade(c.body,58)+" 40%,"+c.body2+" 58%,"+shade(c.body,42)+" 76%,"+shade(c.body2,18)+" 100%)";
-  wheelBg="conic-gradient(from 210deg,"+shade(c.wheel,66)+","+shade(c.wheel,-14)+" 18%,"+shade(c.wheel,52)+" 36%,"+shade(c.wheel,-30)+" 54%,"+shade(c.wheel,38)+" 72%,"+shade(c.wheel,-6)+" 88%,"+shade(c.wheel,66)+")";
-  centerBg="radial-gradient(circle at 40% 34%,"+shade(c.center,70)+","+c.center+" 55%,"+shade(c.center,-26)+")";
   statusBg="linear-gradient("+shade(c.status,62)+","+c.status+")";
   screenBg="linear-gradient("+shade(c.screen,10)+","+c.screen+" 42%)";
   selBg="linear-gradient("+shade(c.accent,34)+","+shade(c.accent,-8)+")";
  }else{
   deviceBg="linear-gradient(180deg,"+shade(c.body,26)+" 0%,"+c.body+" 52%,"+c.body2+" 100%)";
-  wheelBg="radial-gradient(circle at 38% 32%,"+shade(c.wheel,34)+","+c.wheel+" 58%,"+shade(c.wheel,-16)+")";
-  centerBg="radial-gradient(circle at 40% 34%,"+shade(c.center,42)+","+c.center+" 62%,"+shade(c.center,-14)+")";
   statusBg="linear-gradient("+shade(c.status,44)+","+c.status+")";
   screenBg="linear-gradient("+shade(c.screen,8)+","+c.screen+" 42%)";
   selBg="linear-gradient("+shade(c.accent,30)+","+shade(c.accent,-6)+")";
  }
- root.setProperty("--device-bg",deviceBg);root.setProperty("--wheel-bg",wheelBg);
- root.setProperty("--center-bg",centerBg);root.setProperty("--status-bg",statusBg);
+ var wb=wheelStyleBg(th.wheelStyle,th);
+ root.setProperty("--device-bg",deviceBg);root.setProperty("--wheel-bg",wb.wheel);
+ root.setProperty("--wheel-bg-size",wb.wheelSize);root.setProperty("--wheel-shadow",wb.wheelShadow);
+ root.setProperty("--center-bg",wb.center);root.setProperty("--center-bg-size",wb.centerSize);
+ root.setProperty("--center-shadow",wb.centerShadow);root.setProperty("--status-bg",statusBg);
  root.setProperty("--screen-bg",screenBg);root.setProperty("--sel-bg",selBg);
  root.setProperty("--screen-font",SCREEN_FONTS[th.font]||SCREEN_FONTS.classic);
  document.body.dataset.custom="1";
@@ -325,7 +392,7 @@ function matchPreset(){
  var th=settings.theme;th.preset="custom";
  for(var i=0;i<THEME_PRESETS.length;i++){
   var p=THEME_PRESETS[i].theme;
-  if(p.finish!==th.finish||p.font!==th.font)continue;
+  if(p.finish!==th.finish||p.font!==th.font||p.wheelStyle!==th.wheelStyle)continue;
   var same=true;
   for(var j=0;j<COLOR_KEYS.length;j++)if(p.colors[COLOR_KEYS[j]]!==th.colors[COLOR_KEYS[j]]){same=false;break}
   if(same){th.preset=THEME_PRESETS[i].id;break}
@@ -913,6 +980,7 @@ var COLOR_FIELDS=[
  ["statusText","Status Text","Title and clock up top"],
  ["wheelText","Wheel Labels","MENU and the wheel symbols"]
 ];
+var WHEEL_STYLE_LABELS=[["classic","Classic"],["chrome","Chrome"],["matte","Matte"],["glossy","Glossy"],["ring","Ring"],["dots","Dots"],["vinyl","Vinyl"]];
 function themeScreen(){return{kind:"theme",title:"Customize Theme",sel:0,_scroll:0}}
 function segHTML(group,options,current){
  return '<div class="seg">'+options.map(function(o){
@@ -927,6 +995,14 @@ function renderTheme(s){
    +'<span class="sw" style="background:linear-gradient(135deg,'+pc.body+' 55%,'+pc.wheel+' 55%)"><i style="background:'+pc.accent+'"></i></span>'
    +esc(pr.label)+"</button>";
  }).join("");
+ var wheelStyles=WHEEL_STYLE_LABELS.map(function(ws){
+  var wb=wheelStyleBg(ws[0],th);
+  if(ws[0]==="dots")wb.wheelSize="20% 20%,auto";
+  return '<button type="button" class="preset wheelBtn'+(th.wheelStyle===ws[0]?" on":"")+'" data-wheel-style="'+ws[0]+'" aria-pressed="'+(th.wheelStyle===ws[0])+'">'
+   +'<span class="sw" style="background:var(--device-bg)"><span class="wsw" data-wheel-sw="'+ws[0]+'" style="background-image:'+wb.wheel+';background-size:'+wb.wheelSize+'">'
+   +'<i data-center-sw="'+ws[0]+'" style="background-image:'+wb.center+';background-size:'+wb.centerSize+'"></i></span></span>'
+   +ws[1]+"</button>";
+ }).join("");
  var colors=COLOR_FIELDS.map(function(f){
   var dis=(f[0]==="body2"&&th.finish==="solid");
   return '<label class="colorRow'+(dis?" disabled":"")+'"><span class="cl"><b>'+f[1]+"</b><small>"+f[2]
@@ -940,6 +1016,7 @@ function renderTheme(s){
   +'<div class="miniWheel"><span>MENU</span><div class="miniCenter"></div></div></div>'
   +'<div class="themeNow" id="themeNow">'+esc(themeLabel())+' &middot; live preview, saved as you pick</div></div>'
   +'<div class="themeHead">Presets</div><div class="presetGrid">'+presets+"</div>"
+  +'<div class="themeHead">Wheel Style</div><div class="wheelGrid">'+wheelStyles+"</div>"
   +'<div class="themeHead">Finish</div>'
   +segHTML("finish",[["chrome","Chrome"],["gradient","Gradient"],["solid","Solid"]],th.finish)
   +'<div class="themeHead">Screen Font</div>'
@@ -964,6 +1041,12 @@ function renderTheme(s){
    applyTheme();saveSettings();tick(true);rerender();
   });
  });
+ ed.querySelectorAll("[data-wheel-style]").forEach(function(b){
+  b.addEventListener("click",function(){
+   settings.theme.wheelStyle=b.dataset.wheelStyle;matchPreset();
+   applyTheme();saveSettings();tick(true);rerender();
+  });
+ });
  ed.querySelectorAll("input[data-color]").forEach(function(inp){
   inp.addEventListener("input",function(){
    settings.theme.colors[inp.dataset.color]=inp.value.toLowerCase();
@@ -974,6 +1057,13 @@ function renderTheme(s){
    if(now)now.innerHTML=esc(themeLabel())+" &middot; live preview, saved as you pick";
    ed.querySelectorAll("[data-preset]").forEach(function(b){
     b.classList.toggle("on",b.dataset.preset===settings.theme.preset);
+   });
+   ed.querySelectorAll("[data-wheel-sw]").forEach(function(el){
+    var wb=wheelStyleBg(el.dataset.wheelSw,settings.theme);
+    el.style.backgroundImage=wb.wheel;
+    el.style.backgroundSize=el.dataset.wheelSw==="dots"?"20% 20%,auto":wb.wheelSize;
+    var ci=el.querySelector("[data-center-sw]");
+    if(ci){ci.style.backgroundImage=wb.center;ci.style.backgroundSize=wb.centerSize}
    });
   });
   inp.addEventListener("change",function(){tick(true)});
@@ -986,7 +1076,7 @@ function renderTheme(s){
 function confirmScreen(){return{kind:"confirm",title:"Reset Settings",sel:0}}
 function renderConfirm(s){
  view.innerHTML='<div class="confirm"><h2>Reset everything?</h2>'
-  +"<p>Theme, app icon, haptics, and click sound go back to the defaults — Chrome theme, Black icon, haptics and sound on. Your music does not change.</p>"
+  +"<p>Theme, app icon, haptics, and click sound go back to the defaults — Chrome theme, Classic wheel, Black icon, haptics and sound on. Your music does not change.</p>"
   +'<div class="confirmBtns">'
   +'<button type="button" data-c="0" class="'+(s.sel===0?"sel":"")+'">Cancel</button>'
   +'<button type="button" data-c="1" class="danger'+(s.sel===1?" sel":"")+'">Reset to Default</button>'
@@ -1013,7 +1103,7 @@ function iconMenu(sel){
 }
 function settingsMenu(sel){
  return {kind:"list",title:"Settings",sel:sel||0,items:[
-  {label:"Customize Theme",sub:"Presets, colors, finish, font",val:themeLabel(),go:themeScreen},
+  {label:"Customize Theme",sub:"Presets, wheel style, colors, finish",val:themeLabel(),go:themeScreen},
   {label:"App Icon",val:iconVariant(settings.icon).label,go:function(){return iconMenu()}},
   {label:"Haptics",val:settings.haptics?"On":"Off",act:function(){settings.haptics=!settings.haptics;applySettings();tick(true);stack[stack.length-1]=settingsMenu(2);render()}},
   {label:"Click Sound",val:settings.sound?"On":"Off",act:function(){settings.sound=!settings.sound;applySettings();tick(true);stack[stack.length-1]=settingsMenu(3);render()}},
