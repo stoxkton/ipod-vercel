@@ -225,11 +225,12 @@ function playTrack(track,pi,q,qi){
  push({kind:"np",title:"Now Playing"});
 }
 function playPlaylist(pl,pi){
- queue=pl.tracks;queueIdx=0;
- nowPlaying={t:pl.name,a:pl.tracks.length+" songs",d:0,u:pl.url,pi:pi,playlist:true};
- playing=true;
- loadEmbed(spotifyUri(pl.url));
- push({kind:"np",title:"Now Playing"});
+ /* Liked Songs (and personalized mixes) have no embeddable public playlist
+    page — embedding pl.url gives Spotify's "Page not found". Play the
+    playlist as a queue of track embeds instead: album art on the right,
+    wheel next/prev (and track end) moves through the queue. */
+ if(!pl.tracks||!pl.tracks.length)return;
+ playTrack(pl.tracks[0],pi,pl.tracks,0);
 }
 function skipTrack(dir){
  if(!queue.length)return;
