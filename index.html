@@ -31,7 +31,7 @@ body[data-body=purple] #device{background:linear-gradient(160deg,#8a63c9,#5f3da3
 #screen{flex:1;border-radius:10px;overflow:hidden;display:flex;flex-direction:column;background:#fff;border:2px solid rgba(0,0,0,.55);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),0 1px 3px rgba(0,0,0,.25);position:relative}
 #statusbar{height:30px;flex:none;display:flex;align-items:center;gap:8px;padding:0 10px;font-size:14px;font-weight:700;border-bottom:1px solid rgba(0,0,0,.18);background:linear-gradient(#fdfdfd,#d9dde2);color:#222;z-index:3}
 #statusbar .title{flex:1;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#playState{width:16px;text-align:left;font-size:11px}.pauseIcon{display:inline-block;width:9px;height:11px;border-left:3px solid currentColor;border-right:3px solid currentColor;vertical-align:-1px}
+#playState{width:16px;text-align:left}.pauseIcon{display:inline-block;width:9px;height:11px;border-left:3px solid currentColor;border-right:3px solid currentColor;vertical-align:-1px}.playIcon{display:inline-block;width:0;height:0;border-top:5.5px solid transparent;border-bottom:5.5px solid transparent;border-left:9px solid currentColor;vertical-align:-1px}
 #clock{font-variant-numeric:tabular-nums;font-weight:600;font-size:13px}
 .batt{width:26px;height:12px;border:1.5px solid #555;border-radius:3px;position:relative;flex:none}
 .batt::after{content:"";position:absolute;right:-5px;top:2px;width:3px;height:6px;background:#555;border-radius:0 2px 2px 0}
@@ -48,7 +48,7 @@ body[data-screen=sepia] #statusbar{background:linear-gradient(#faf2e2,#e4d3b4);c
 .row{min-height:38px;padding-top:5px;padding-bottom:5px;display:flex;align-items:center;gap:8px;padding:0 12px;font-size:17px;font-weight:600;white-space:nowrap;cursor:pointer}
 .row .sub{display:block;font-size:12px;font-weight:500;opacity:.6;overflow:hidden;text-overflow:ellipsis}
 .row .txt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
-.row .chev{opacity:0;font-size:18px}
+.row .chev{opacity:0;flex:none;width:8px;height:8px;margin-right:3px;border-top:2.5px solid currentColor;border-right:2.5px solid currentColor;transform:rotate(45deg)}
 .row.sel{background:linear-gradient(#7db3f0,#2f6fd6);color:#fff}
 body[data-screen=dark] .row.sel{background:linear-gradient(#5b8def,#2456c4)}
 body[data-screen=mono] .row.sel{background:#2c4420;color:#d8e8c4}
@@ -78,7 +78,6 @@ body[data-screen=sepia] .row.sel{background:linear-gradient(#c99a5b,#9a6c33)}
 #embedDock.show{visibility:visible}
 #embedDock iframe,#spotifyEmbed{width:100%;height:100%;border:0;display:block}
 .empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:24px;text-align:center}
-.empty .note{font-size:52px;opacity:.35;line-height:1}
 .empty h2{font-size:20px}
 .empty p{opacity:.6;font-size:14px;line-height:1.45}
 .about{padding:16px;font-size:15px;line-height:1.55;overflow:hidden}
@@ -95,10 +94,14 @@ body[data-wheel=match] #wheel{background:radial-gradient(circle at 38% 32%,rgba(
 body[data-wheel=black] #wheel .lbl{color:#b9bcc2}
 body[data-wheel=chrome] #wheel .lbl,body[data-wheel=silver] #wheel .lbl{color:#5d646c}
 body[data-wheel=match] #wheel .lbl{color:rgba(255,255,255,.85);text-shadow:0 1px 2px rgba(0,0,0,.35)}
-#lblMenu{left:50%;top:11%;font-size:15px}
-#lblPrev{left:12%;top:50%;font-size:17px}
-#lblNext{left:88%;top:50%;font-size:17px}
-#lblPlay{left:50%;top:89%;font-size:15px}
+#lblMenu{left:50%;top:11%;font-size:15px;text-shadow:0 1px 0 rgba(255,255,255,.45)}
+body[data-wheel=black] #lblMenu{text-shadow:0 1px 0 rgba(0,0,0,.65)}
+#lblPrev{left:12%;top:50%}
+#lblNext{left:88%;top:50%}
+#lblPlay{left:50%;top:89%}
+#wheel .lbl svg{display:block;fill:currentColor;filter:drop-shadow(0 1px 0 rgba(255,255,255,.5))}
+body[data-wheel=black] #wheel .lbl svg{filter:drop-shadow(0 1px 0 rgba(0,0,0,.65))}
+body[data-wheel=match] #wheel .lbl svg{filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
 #centerBtn{position:absolute;left:50%;top:50%;width:37%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:0;cursor:pointer;background:radial-gradient(circle at 40% 34%,rgba(255,255,255,.95),rgba(210,214,219,.9) 62%,rgba(175,180,187,.95));box-shadow:inset 0 1px 3px rgba(255,255,255,.9),inset 0 -3px 7px rgba(0,0,0,.2),0 1px 4px rgba(0,0,0,.25)}
 body[data-wheel=black] #centerBtn{background:radial-gradient(circle at 40% 34%,#55555b,#2e2e33 62%,#1b1b1f)}
 body[data-wheel=chrome] #centerBtn{background:radial-gradient(circle at 40% 34%,#ffffff,#c3ccd3 55%,#8b959f)}
@@ -112,14 +115,14 @@ body[data-wheel=match] #centerBtn{background:radial-gradient(circle at 40% 34%,r
 <body data-body="chrome" data-wheel="chrome" data-screen="classic">
 <div id="device">
   <div id="screenWrap"><div id="screen">
-    <div id="statusbar"><span id="playState">&#9654;</span><span class="title" id="sbTitle">iPod</span><span id="clock"></span><span class="batt"><i></i></span></div>
+    <div id="statusbar"><span id="playState"></span><span class="title" id="sbTitle">iPod</span><span id="clock"></span><span class="batt"><i></i></span></div>
     <div id="view"></div><div id="embedDock"><div id="spotifyEmbed"></div></div>
   </div></div>
   <div id="wheelZone"><div id="wheel">
     <span class="lbl" id="lblMenu">MENU</span>
-    <span class="lbl" id="lblPrev">&#10073;&#9664;&#9664;</span>
-    <span class="lbl" id="lblNext">&#9654;&#9654;&#10073;</span>
-    <span class="lbl" id="lblPlay">&#9654;&#10073;&#10073;</span>
+    <span class="lbl" id="lblPrev" aria-hidden="true"><svg width="34" height="15" viewBox="0 0 30 14"><rect x="0" y="1" width="3" height="12"/><polygon points="15,1 15,13 4,7"/><polygon points="28,1 28,13 17,7"/></svg></span>
+    <span class="lbl" id="lblNext" aria-hidden="true"><svg width="34" height="15" viewBox="0 0 30 14"><polygon points="2,1 2,13 13,7"/><polygon points="15,1 15,13 26,7"/><rect x="27" y="1" width="3" height="12"/></svg></span>
+    <span class="lbl" id="lblPlay" aria-hidden="true"><svg width="29" height="15" viewBox="0 0 26 14"><polygon points="0,1 0,13 11,7"/><rect x="15" y="1" width="3.5" height="12"/><rect x="21.5" y="1" width="3.5" height="12"/></svg></span>
     <button id="centerBtn" aria-label="Select"></button>
   </div></div>
 </div>
@@ -202,7 +205,7 @@ function createController(){
     var d=e&&e.data;if(!d)return;
     playing=!d.isPaused;
     var ps=document.getElementById("playState");
-    if(ps&&nowPlaying)ps.innerHTML=playing?"&#9654;":'<span class="pauseIcon"></span>';
+    if(ps&&nowPlaying)ps.innerHTML=playing?'<span class="playIcon"></span>':'<span class="pauseIcon"></span>';
     if(d.duration>0&&d.position>=d.duration-600&&d.isPaused&&endedGuard!==embedUri){
      endedGuard=embedUri;skipTrack(1);
     }
@@ -252,7 +255,7 @@ function shufflePlay(){
 function render(){
  var s=cur();sbTitle.textContent=s.title;
  document.getElementById("embedDock").classList.toggle("show",s.kind==="np"&&!!nowPlaying);
- document.getElementById("playState").innerHTML=!nowPlaying?"":(playing?"&#9654;":'<span class="pauseIcon"></span>');
+ document.getElementById("playState").innerHTML=!nowPlaying?"":(playing?'<span class="playIcon"></span>':'<span class="pauseIcon"></span>');
  if(s.kind==="menu")renderMenu(s);
  else if(s.kind==="list")renderList(s);
  else if(s.kind==="flow")renderFlow(s);
@@ -261,7 +264,7 @@ function render(){
 }
 function listHTML(items,sel,split){
  var h=items.map(function(it,i){
-   return '<div class="row'+(i===sel?" sel":"")+'" data-i="'+i+'"><span class="txt">'+esc(it.label)+(it.sub?'<span class="sub">'+esc(it.sub)+"</span>":"")+'</span>'+(it.val?'<span class="val">'+esc(it.val)+"</span>":"")+'<span class="chev">&#8250;</span></div>';
+   return '<div class="row'+(i===sel?" sel":"")+'" data-i="'+i+'"><span class="txt">'+esc(it.label)+(it.sub?'<span class="sub">'+esc(it.sub)+"</span>":"")+'</span>'+(it.val?'<span class="val">'+esc(it.val)+"</span>":"")+'<span class="chev"></span></div>';
  }).join("");
  return '<div class="list" id="listEl">'+h+"</div>";
 }
@@ -322,7 +325,7 @@ function renderNP(s){
  '</div></div>';
 }
 function renderAbout(s){
- view.innerHTML='<div class="about"><b>iPod</b><br><br>'+PLAYLISTS.length+' playlists &middot; '+allSongs.length+' songs<br><br>Scroll the wheel in a circle. Center selects, MENU goes back. Songs play right here on the screen.<br><br>For true full screen: open this page in Safari, tap Share, then Add to Home Screen. Launch it from there and it fills the whole phone.</div>';
+ view.innerHTML='<div class="about"><b>iPod</b><br><br>'+PLAYLISTS.length+' playlists, '+allSongs.length+' songs<br><br>Scroll the wheel in a circle. Center selects, MENU goes back. Songs play right here on the screen.<br><br>For true full screen: open this page in Safari, tap Share, then Add to Home Screen. Launch it from there and it fills the whole phone.</div>';
 }
 /* screens */
 function mainMenu(){
