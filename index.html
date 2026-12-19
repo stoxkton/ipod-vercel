@@ -116,6 +116,61 @@ body[data-wheel=match] #centerBtn{background:radial-gradient(circle at 40% 34%,r
 #centerBtn:active{filter:brightness(.88)}
 #centerBtn:focus{outline:none}
 #wheel.pressing{filter:brightness(.94)}
+
+/* customizable theme (CSS vars set by applyTheme) */
+:root{--t-body:#c9d1d8;--t-body2:#7e8891;--t-wheel:#c3ccd3;--t-center:#d7dde3;--t-screen:#fff;--t-text:#111;--t-accent:#2f6fd6;--t-accent-text:#fff;--t-status:#d9dde2;--t-status-text:#222;--t-wheel-text:#5d646c;--device-bg:linear-gradient(115deg,#f4f6f8,#aeb6bd 22%,#eef1f4 40%,#7e8891 58%,#dfe5ea 76%,#98a2ab);--wheel-bg:conic-gradient(from 210deg,#f6f8fa,#a7b0b8 18%,#eef2f5 36%,#7d868f 54%,#e2e8ed 72%,#99a3ac 88%,#f6f8fa);--center-bg:radial-gradient(circle at 40% 34%,#fff,#c3ccd3 55%,#8b959f);--screen-bg:#fff;--status-bg:linear-gradient(#fdfdfd,#d9dde2);--sel-bg:linear-gradient(#7db3f0,#2f6fd6);--screen-font:"Helvetica Neue",Helvetica,Arial,sans-serif}
+body[data-custom="1"] #device{background:var(--device-bg)}
+body[data-custom="1"] #screen{background:var(--t-screen)}
+body[data-custom="1"] #statusbar{background:var(--status-bg);color:var(--t-status-text)}
+body[data-custom="1"] #view{background:var(--screen-bg);color:var(--t-text);font-family:var(--screen-font)}
+body[data-custom="1"] .row.sel{background:var(--sel-bg);color:var(--t-accent-text)}
+body[data-custom="1"] #npProgFill{background:var(--t-accent)}
+body[data-custom="1"] #wheel{background:var(--wheel-bg)}
+body[data-custom="1"] #wheel .lbl{color:var(--t-wheel-text)}
+body[data-custom="1"] #centerBtn{background:var(--center-bg)}
+/* theme editor */
+.themeEditor{position:absolute;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding:0 12px 20px;scrollbar-width:none}
+.themeEditor::-webkit-scrollbar{display:none}
+.themeSticky{position:sticky;top:0;z-index:2;background:var(--screen-bg);padding:10px 0 0}
+.mini{height:88px;border-radius:14px;background:var(--device-bg);display:flex;align-items:center;gap:14px;padding:12px 16px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
+.miniScreen{flex:1;height:64px;border-radius:7px;background:var(--screen-bg);color:var(--t-text);overflow:hidden;border:1.5px solid rgba(0,0,0,.45)}
+.miniStatus{height:15px;background:var(--status-bg);color:var(--t-status-text);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:9px}
+.miniRow{padding:4px 7px;font-weight:700;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.miniRow.sel{background:var(--sel-bg);color:var(--t-accent-text)}
+.miniWheel{width:64px;height:64px;border-radius:50%;background:var(--wheel-bg);position:relative;flex:none;box-shadow:inset 0 1px 2px rgba(255,255,255,.6),0 1px 4px rgba(0,0,0,.25)}
+.miniWheel span{position:absolute;left:50%;top:10%;transform:translateX(-50%);font-size:7px;font-weight:800;letter-spacing:.08em;color:var(--t-wheel-text)}
+.miniCenter{position:absolute;left:50%;top:50%;width:24px;height:24px;transform:translate(-50%,-50%);border-radius:50%;background:var(--center-bg);box-shadow:inset 0 -2px 4px rgba(0,0,0,.18)}
+.themeNow{font-size:12.5px;font-weight:700;text-align:center;background:var(--screen-bg);padding:7px 0 8px;border-bottom:1px solid rgba(128,128,128,.3)}
+.themeHead{font-size:12.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;opacity:.55;margin:18px 2px 8px}
+.presetGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.preset{border:1.5px solid rgba(128,128,128,.45);background:transparent;color:inherit;border-radius:11px;padding:7px 6px 6px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;text-align:center}
+.preset .sw{display:block;height:30px;border-radius:7px;margin-bottom:5px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15);position:relative;overflow:hidden}
+.preset .sw i{position:absolute;left:0;right:0;bottom:0;height:7px;display:block}
+.preset.on{border-color:var(--t-accent);box-shadow:0 0 0 1.5px var(--t-accent)}
+.seg{display:flex;border:1.5px solid rgba(128,128,128,.45);border-radius:10px;overflow:hidden}
+.seg button{flex:1;padding:10px 2px;background:transparent;border:0;color:inherit;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.seg button.on{background:var(--sel-bg);color:var(--t-accent-text)}
+.colorRow{display:flex;align-items:center;gap:10px;padding:8px 2px;border-bottom:1px solid rgba(128,128,128,.28);cursor:pointer}
+.colorRow .cl{flex:1;min-width:0}
+.colorRow .cl b{display:block;font-size:15.5px}
+.colorRow .cl small{opacity:.6;font-size:12px}
+.colorRow .hex{font-size:12.5px;font-weight:700;opacity:.65;font-variant-numeric:tabular-nums;text-transform:uppercase}
+.colorRow input[type=color]{-webkit-appearance:none;appearance:none;width:54px;height:40px;border:1.5px solid rgba(128,128,128,.5);border-radius:10px;padding:0;background:none;cursor:pointer;flex:none}
+.colorRow input[type=color]::-webkit-color-swatch-wrapper{padding:3px}
+.colorRow input[type=color]::-webkit-color-swatch{border:0;border-radius:7px}
+.colorRow input[type=color]::-moz-color-swatch{border:0;border-radius:7px}
+.colorRow.disabled{opacity:.38}
+.themeReset{width:100%;margin-top:22px;padding:13px;border-radius:11px;border:1.5px solid #e5484d;background:transparent;color:#e5484d;font:inherit;font-size:15px;font-weight:800;cursor:pointer}
+.themeNote{font-size:12.5px;line-height:1.45;opacity:.65;margin-top:10px;text-align:center}
+/* reset confirm */
+.confirm{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:22px 18px;text-align:center}
+.confirm h2{font-size:20px;margin-bottom:10px}
+.confirm p{font-size:14px;line-height:1.55;opacity:.72}
+.confirmBtns{display:flex;flex-direction:column;gap:10px;margin-top:20px}
+.confirmBtns button{padding:13px;border-radius:11px;border:1.5px solid rgba(128,128,128,.45);background:transparent;color:inherit;font:inherit;font-size:15.5px;font-weight:800;cursor:pointer}
+.confirmBtns button.danger{color:#e5484d}
+.confirmBtns button.sel{background:var(--sel-bg);color:var(--t-accent-text);border-color:transparent}
+.confirmBtns button.danger.sel{background:linear-gradient(#f0655f,#c92a2a);color:#fff}
 @media (min-width:700px){#device{padding-left:22vw;padding-right:22vw}#wheel{width:min(38dvh,340px)}}
 @media (max-height:640px){.row{font-size:16px}#wheel{width:min(62vw,42dvh,270px)}}
 </style>
@@ -141,11 +196,111 @@ var PALETTES=[["#e0483f","#7d1410"],["#2456a0","#0e2c5c"],["#2f7d3c","#14401d"],
 function cover(i){var p=PALETTES[i%PALETTES.length];return "linear-gradient(150deg,"+p[0]+","+p[1]+")"}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function fmt(ms){var s=Math.round(ms/1000);return Math.floor(s/60)+":"+("0"+(s%60)).slice(-2)}
-/* settings */
-var settings={body:"chrome",wheel:"chrome",screen:"classic",icon:"black",haptics:true,sound:true};
-try{var saved=JSON.parse(localStorage.getItem("ipod-settings")||"null");if(saved)for(var k in settings)if(k in saved)settings[k]=saved[k]}catch(e){}
+/* settings + fully customizable theme.
+   A theme is a finish (chrome/gradient/solid), a screen font, and a
+   color for every part. Presets fill all of it in; changing anything
+   by hand makes it Custom. Saved in localStorage with the rest. */
+var COLOR_KEYS=["body","body2","wheel","center","screen","text","accent","accentText","status","statusText","wheelText"];
+function P(id,label,finish,font,body,body2,wheel,center,screen,text,accent,accentText,status,statusText,wheelText){
+ return{id:id,label:label,theme:{preset:id,finish:finish,font:font,colors:{body:body,body2:body2,wheel:wheel,center:center,screen:screen,text:text,accent:accent,accentText:accentText,status:status,statusText:statusText,wheelText:wheelText}}};
+}
+var THEME_PRESETS=[
+ P("chrome","Chrome","chrome","classic","#c9d1d8","#7e8891","#c3ccd3","#d7dde3","#ffffff","#111111","#2f6fd6","#ffffff","#d9dde2","#222222","#5d646c"),
+ P("black","Black","gradient","classic","#2c2c30","#101012","#26262a","#333338","#ffffff","#111111","#2f6fd6","#ffffff","#d9dde2","#222222","#b9bcc2"),
+ P("white","White","gradient","classic","#f4f4f6","#dcdde0","#eef0f2","#ffffff","#ffffff","#111111","#2f6fd6","#ffffff","#d9dde2","#222222","#8a8f96"),
+ P("silver","Silver","gradient","classic","#dfe2e5","#b8bcc0","#c9ccd0","#e8eaec","#ffffff","#111111","#2f6fd6","#ffffff","#d9dde2","#222222","#6d7278"),
+ P("red","Red","gradient","classic","#c1272d","#8f161c","#f2f2f4","#ffffff","#ffffff","#1a1112","#c1272d","#ffffff","#f3d9da","#5c1013","#8a8f96"),
+ P("blue","Blue","gradient","classic","#2b5ea7","#1a4484","#eef0f2","#ffffff","#ffffff","#101820","#2456a0","#ffffff","#d7e3f2","#173a66","#7d8794"),
+ P("green","Green","gradient","classic","#358544","#22622e","#eef0f2","#ffffff","#ffffff","#101a12","#2f7d3c","#ffffff","#d9ecdd","#1d4a27","#7d8a7f"),
+ P("pink","Pink","gradient","classic","#e98bb4","#c95583","#fff0f5","#ffffff","#ffffff","#241118","#d14d85","#ffffff","#fbe3ee","#6e2443","#b06a87"),
+ P("purple","Purple","gradient","classic","#6d47b8","#4a2f86","#efe9fa","#ffffff","#ffffff","#171126","#5f3da3","#ffffff","#e2d8f5","#3d216e","#8a7aa8"),
+ P("midnight","Midnight","gradient","classic","#17181c","#050506","#232329","#2e2e35","#101114","#f2f2f4","#3b82f6","#ffffff","#1d1e22","#f2f2f4","#a7abb3"),
+ P("mono","Mono LCD","gradient","mono","#b9c9a4","#93a97c","#c8d6b8","#dbe8ca","#c8d6b8","#1d2a16","#2c4420","#d8e8c4","#b3c69b","#1d2a16","#44543a"),
+ P("sepia","Sepia","gradient","serif","#e8d9bd","#cbb489","#f0e4cb","#faf2e2","#f4ead8","#3a2c1c","#9a6c33","#fff8ec","#e4d3b4","#3a2c1c","#8a7350"),
+ P("sunset","Sunset","gradient","classic","#f08a4b","#c93b6e","#2b2135","#3a2c47","#fff7f0","#331c22","#e05260","#ffffff","#fde3d3","#6e2b1f","#d8c9e8"),
+ P("ocean","Ocean","gradient","classic","#1f8a8c","#0c4547","#e6f4f4","#ffffff","#f2fbfb","#0d2f30","#12808a","#ffffff","#d3ecec","#0c4547","#6d8a8b")
+];
+function presetById(id){for(var i=0;i<THEME_PRESETS.length;i++)if(THEME_PRESETS[i].id===id)return THEME_PRESETS[i];return null}
+function clone(o){return JSON.parse(JSON.stringify(o))}
+var DEFAULT_SETTINGS={body:"chrome",wheel:"chrome",screen:"classic",icon:"black",haptics:true,sound:true,theme:clone(THEME_PRESETS[0].theme)};
+var settings=clone(DEFAULT_SETTINGS);
+function isHex(v){return typeof v==="string"&&/^#[0-9a-fA-F]{6}$/.test(v)}
+function sanitizeTheme(th){
+ if(!th||typeof th!=="object"||!th.colors)return null;
+ var out=clone(DEFAULT_SETTINGS.theme);
+ if(["chrome","gradient","solid"].indexOf(th.finish)>-1)out.finish=th.finish;
+ if(["classic","mono","serif","rounded"].indexOf(th.font)>-1)out.font=th.font;
+ COLOR_KEYS.forEach(function(k){if(isHex(th.colors[k]))out.colors[k]=th.colors[k].toLowerCase()});
+ out.preset=presetById(th.preset)?th.preset:"custom";
+ return out;
+}
+/* migrate the old body/wheel/screen picks into a custom theme */
+function legacyTheme(sv){
+ var bodies={white:["#ececee","#dcdde0"],black:["#2c2c30","#101012"],chrome:["#c9d1d8","#7e8891"],silver:["#dfe2e5","#b8bcc0"],red:["#c1272d","#8f161c"],blue:["#2b5ea7","#1a4484"],green:["#358544","#22622e"],pink:["#e98bb4","#c95583"],purple:["#6d47b8","#4a2f86"]};
+ var wheels={white:["#eef0f2","#ffffff","#8a8f96"],black:["#26262a","#333338","#b9bcc2"],chrome:["#c3ccd3","#d7dde3","#5d646c"],silver:["#c9ccd0","#e8eaec","#6d7278"]};
+ var screens={classic:["#ffffff","#111111","#2f6fd6","#ffffff","#d9dde2","#222222","classic"],dark:["#101114","#f2f2f4","#2456c4","#ffffff","#17181b","#f2f2f4","classic"],mono:["#c8d6b8","#1d2a16","#2c4420","#d8e8c4","#b3c69b","#1d2a16","mono"],sepia:["#f4ead8","#3a2c1c","#9a6c33","#ffffff","#e4d3b4","#3a2c1c","serif"]};
+ var b=bodies[sv.body]||bodies.chrome,w=wheels[sv.wheel],sc=screens[sv.screen]||screens.classic;
+ if(!w)w=[b[0],b[0],"#ffffff"]; /* wheel "match" */
+ return{preset:"custom",finish:(sv.body==="chrome"||sv.wheel==="chrome")?"chrome":"gradient",font:sc[6],
+  colors:{body:b[0],body2:b[1],wheel:w[0],center:w[1],screen:sc[0],text:sc[1],accent:sc[2],accentText:sc[3],status:sc[4],statusText:sc[5],wheelText:w[2]}};
+}
+try{
+ var saved=JSON.parse(localStorage.getItem("ipod-settings")||"null");
+ if(saved){
+  ["body","wheel","screen","icon"].forEach(function(k){if(typeof saved[k]==="string")settings[k]=saved[k]});
+  ["haptics","sound"].forEach(function(k){if(typeof saved[k]==="boolean")settings[k]=saved[k]});
+  var st=sanitizeTheme(saved.theme);
+  if(st)settings.theme=st;
+  else if(saved.body!=="chrome"||saved.wheel!=="chrome"||saved.screen!=="classic")settings.theme=legacyTheme(saved);
+ }
+}catch(e){}
 function saveSettings(){try{localStorage.setItem("ipod-settings",JSON.stringify(settings))}catch(e){}}
-var themeColors={white:"#ececee",black:"#171719",chrome:"#c9d1d8",silver:"#c3c7cb",red:"#b01e24",blue:"#2456a0",green:"#2f7d3c",pink:"#e2739f",purple:"#5f3da3"};
+function shade(hex,amt){ /* amt -100..100: darken..lighten */
+ var n=parseInt(hex.slice(1),16),r=n>>16&255,g=n>>8&255,b=n&255,t=amt<0?0:255,p=Math.abs(amt)/100;
+ function f(v){return Math.round((t-v)*p+v)}
+ return "#"+((1<<24)+(f(r)<<16)+(f(g)<<8)+f(b)).toString(16).slice(1);
+}
+var SCREEN_FONTS={classic:'"Helvetica Neue",Helvetica,Arial,sans-serif',mono:'"Courier New",Courier,monospace',serif:'Georgia,"Times New Roman",serif',rounded:'ui-rounded,"SF Pro Rounded","Helvetica Neue",sans-serif'};
+function applyTheme(){
+ var th=settings.theme,c=th.colors,root=document.documentElement.style;
+ COLOR_KEYS.forEach(function(k){root.setProperty("--t-"+k.replace(/([A-Z])/g,"-$1").toLowerCase(),c[k])});
+ var deviceBg,wheelBg,centerBg,statusBg,screenBg,selBg;
+ if(th.finish==="solid"){
+  deviceBg=c.body;wheelBg=c.wheel;centerBg=c.center;statusBg=c.status;screenBg=c.screen;selBg=c.accent;
+ }else if(th.finish==="chrome"){
+  deviceBg="linear-gradient(115deg,"+shade(c.body,72)+" 0%,"+c.body+" 22%,"+shade(c.body,58)+" 40%,"+c.body2+" 58%,"+shade(c.body,42)+" 76%,"+shade(c.body2,18)+" 100%)";
+  wheelBg="conic-gradient(from 210deg,"+shade(c.wheel,66)+","+shade(c.wheel,-14)+" 18%,"+shade(c.wheel,52)+" 36%,"+shade(c.wheel,-30)+" 54%,"+shade(c.wheel,38)+" 72%,"+shade(c.wheel,-6)+" 88%,"+shade(c.wheel,66)+")";
+  centerBg="radial-gradient(circle at 40% 34%,"+shade(c.center,70)+","+c.center+" 55%,"+shade(c.center,-26)+")";
+  statusBg="linear-gradient("+shade(c.status,62)+","+c.status+")";
+  screenBg="linear-gradient("+shade(c.screen,10)+","+c.screen+" 42%)";
+  selBg="linear-gradient("+shade(c.accent,34)+","+shade(c.accent,-8)+")";
+ }else{
+  deviceBg="linear-gradient(160deg,"+shade(c.body,26)+","+c.body+" 52%,"+c.body2+")";
+  wheelBg="radial-gradient(circle at 38% 32%,"+shade(c.wheel,34)+","+c.wheel+" 58%,"+shade(c.wheel,-16)+")";
+  centerBg="radial-gradient(circle at 40% 34%,"+shade(c.center,42)+","+c.center+" 62%,"+shade(c.center,-14)+")";
+  statusBg="linear-gradient("+shade(c.status,44)+","+c.status+")";
+  screenBg="linear-gradient("+shade(c.screen,8)+","+c.screen+" 42%)";
+  selBg="linear-gradient("+shade(c.accent,30)+","+shade(c.accent,-6)+")";
+ }
+ root.setProperty("--device-bg",deviceBg);root.setProperty("--wheel-bg",wheelBg);
+ root.setProperty("--center-bg",centerBg);root.setProperty("--status-bg",statusBg);
+ root.setProperty("--screen-bg",screenBg);root.setProperty("--sel-bg",selBg);
+ root.setProperty("--screen-font",SCREEN_FONTS[th.font]||SCREEN_FONTS.classic);
+ document.body.dataset.custom="1";
+ document.body.style.background=c.body;
+ document.getElementById("themeColor").setAttribute("content",c.body);
+}
+function matchPreset(){
+ var th=settings.theme;th.preset="custom";
+ for(var i=0;i<THEME_PRESETS.length;i++){
+  var p=THEME_PRESETS[i].theme;
+  if(p.finish!==th.finish||p.font!==th.font)continue;
+  var same=true;
+  for(var j=0;j<COLOR_KEYS.length;j++)if(p.colors[COLOR_KEYS[j]]!==th.colors[COLOR_KEYS[j]]){same=false;break}
+  if(same){th.preset=THEME_PRESETS[i].id;break}
+ }
+}
+function themeLabel(){var p=presetById(settings.theme.preset);return p?p.label:"Custom"}
 
 /* app icon variants: minimal black/chrome, drawn on canvas so the
    preview, favicon, apple-touch-icon and manifest all match */
@@ -194,7 +349,7 @@ function applyAppIcon(){
 }
 function applySettings(){
  document.body.dataset.body=settings.body;document.body.dataset.wheel=settings.wheel;document.body.dataset.screen=settings.screen;
- document.getElementById("themeColor").setAttribute("content",themeColors[settings.body]||"#d7dade");
+ applyTheme();
  applyAppIcon();
  saveSettings();
 }
@@ -225,7 +380,13 @@ var stack=[],nowPlaying=null,playing=false;
 var queue=[],queueIdx=0;
 var view=document.getElementById("view"),sbTitle=document.getElementById("sbTitle");
 function push(screen){stack.push(screen);render()}
-function pop(){if(stack.length>1){stack.pop();render()}}
+function pop(){
+ if(stack.length<=1)return;
+ stack.pop();
+ var s=cur();
+ if(s&&s.kind==="list"&&s.title==="Settings")stack[stack.length-1]=settingsMenu(s.sel);
+ render();
+}
 function cur(){return stack[stack.length-1]}
 /* ---------- YouTube full-song playback ----------
    Full songs play in a YouTube embed inside Now Playing (right side,
@@ -391,6 +552,8 @@ function render(){
  else if(s.kind==="np")renderNP(s);
  else if(s.kind==="about")renderAbout(s);
  else if(s.kind==="icons")renderIcons(s);
+ else if(s.kind==="theme")renderTheme(s);
+ else if(s.kind==="confirm")renderConfirm(s);
 }
 function listHTML(items,sel,split){
  var h=items.map(function(it,i){
@@ -505,7 +668,7 @@ function mainMenu(){
   {label:"Cover Flow",sub:"Flip through playlists",pi:3,go:function(){return{kind:"flow",title:"Cover Flow",sel:0}}},
   {label:"Shuffle Songs",sub:allSongs.length+" songs",pi:0,act:shufflePlay},
   {label:"Now Playing",sub:nowPlaying?nowPlaying.t:"Nothing yet",pi:nowPlaying?nowPlaying.pi:6,go:function(){return{kind:"np",title:"Now Playing"}}},
-  {label:"Settings",sub:"Themes, app icon, haptics",pi:7,go:settingsMenu},
+  {label:"Settings",sub:"Theme, app icon, haptics",pi:7,go:settingsMenu},
   {label:"About",sub:"Full screen setup",pi:10,go:function(){return{kind:"about",title:"About"}}}
  ]};
 }
@@ -545,14 +708,111 @@ function songsMenu(){
    return{label:s.t,sub:s.a,val:fmt(s.d),act:function(){playTrack(s,s.pi,sorted,i)}};
  })};
 }
-var BODY_THEMES=["white","black","chrome","silver","red","blue","green","pink","purple"];
-var WHEEL_THEMES=["white","black","chrome","silver","match"];
-var SCREEN_THEMES=["classic","dark","mono","sepia"];
 function cap(s){return s.charAt(0).toUpperCase()+s.slice(1)}
-function themeMenu(title,key,options){
- return {kind:"list",title:title,sel:Math.max(0,options.indexOf(settings[key])),items:options.map(function(o){
-   return{label:cap(o),val:settings[key]===o?"On":"",act:function(){settings[key]=o;applySettings();tick(true);stack[stack.length-1]=themeMenu(title,key,options);render()}};
- })};
+/* ---- theme editor ---- */
+var COLOR_FIELDS=[
+ ["body","Body","Main shell color"],
+ ["body2","Body End","Where the gradient / chrome ends"],
+ ["wheel","Click Wheel","The big wheel"],
+ ["center","Center Button","Middle of the wheel"],
+ ["screen","Screen","Screen background"],
+ ["text","Text","Words on the screen"],
+ ["accent","Highlight","Selected row and progress bar"],
+ ["accentText","Highlight Text","Words on the highlight"],
+ ["status","Status Bar","Top bar of the screen"],
+ ["statusText","Status Text","Title and clock up top"],
+ ["wheelText","Wheel Labels","MENU and the wheel symbols"]
+];
+function themeScreen(){return{kind:"theme",title:"Customize Theme",sel:0,_scroll:0}}
+function segHTML(group,options,current){
+ return '<div class="seg">'+options.map(function(o){
+  return '<button type="button" data-seg="'+group+'" data-val="'+o[0]+'" class="'+(current===o[0]?"on":"")+'">'+o[1]+"</button>";
+ }).join("")+"</div>";
+}
+function renderTheme(s){
+ var th=settings.theme,c=th.colors;
+ var presets=THEME_PRESETS.map(function(pr){
+  var pc=pr.theme.colors;
+  return '<button type="button" class="preset'+(th.preset===pr.id?" on":"")+'" data-preset="'+pr.id+'">'
+   +'<span class="sw" style="background:linear-gradient(135deg,'+pc.body+' 55%,'+pc.wheel+' 55%)"><i style="background:'+pc.accent+'"></i></span>'
+   +esc(pr.label)+"</button>";
+ }).join("");
+ var colors=COLOR_FIELDS.map(function(f){
+  var dis=(f[0]==="body2"&&th.finish==="solid");
+  return '<label class="colorRow'+(dis?" disabled":"")+'"><span class="cl"><b>'+f[1]+"</b><small>"+f[2]
+   +(dis?" — pick Gradient or Chrome to use it":"")+'</small></span>'
+   +'<span class="hex" data-hex="'+f[0]+'">'+c[f[0]]+"</span>"
+   +'<input type="color" data-color="'+f[0]+'" value="'+c[f[0]]+'"'+(dis?" disabled":"")+' aria-label="'+f[1]+' color"></label>';
+ }).join("");
+ view.innerHTML='<div class="themeEditor" id="themeEditor">'
+  +'<div class="themeSticky"><div class="mini"><div class="miniScreen"><div class="miniStatus">iPod</div>'
+  +'<div class="miniRow">Music</div><div class="miniRow sel">Cover Flow</div></div>'
+  +'<div class="miniWheel"><span>MENU</span><div class="miniCenter"></div></div></div>'
+  +'<div class="themeNow" id="themeNow">'+esc(themeLabel())+' &middot; live preview, saved as you pick</div></div>'
+  +'<div class="themeHead">Presets</div><div class="presetGrid">'+presets+"</div>"
+  +'<div class="themeHead">Finish</div>'
+  +segHTML("finish",[["chrome","Chrome"],["gradient","Gradient"],["solid","Solid"]],th.finish)
+  +'<div class="themeHead">Screen Font</div>'
+  +segHTML("font",[["classic","Classic"],["rounded","Rounded"],["serif","Serif"],["mono","Mono"]],th.font)
+  +'<div class="themeHead">Colors</div>'+colors
+  +'<button type="button" class="themeReset" id="themeResetBtn">Reset to Default Settings</button>'
+  +'<div class="themeNote">Scroll with the wheel or swipe. MENU goes back.</div>'
+  +"</div>";
+ var ed=document.getElementById("themeEditor");
+ ed.scrollTop=s._scroll||0;
+ ed.addEventListener("scroll",function(){s._scroll=ed.scrollTop});
+ function rerender(){s._scroll=ed.scrollTop;render()}
+ ed.querySelectorAll("[data-preset]").forEach(function(b){
+  b.addEventListener("click",function(){
+   var pr=presetById(b.dataset.preset);if(!pr)return;
+   settings.theme=clone(pr.theme);applyTheme();saveSettings();tick(true);rerender();
+  });
+ });
+ ed.querySelectorAll("[data-seg]").forEach(function(b){
+  b.addEventListener("click",function(){
+   settings.theme[b.dataset.seg]=b.dataset.val;matchPreset();
+   applyTheme();saveSettings();tick(true);rerender();
+  });
+ });
+ ed.querySelectorAll("input[data-color]").forEach(function(inp){
+  inp.addEventListener("input",function(){
+   settings.theme.colors[inp.dataset.color]=inp.value.toLowerCase();
+   matchPreset();applyTheme();saveSettings();
+   var hex=ed.querySelector('[data-hex="'+inp.dataset.color+'"]');
+   if(hex)hex.textContent=inp.value;
+   var now=document.getElementById("themeNow");
+   if(now)now.innerHTML=esc(themeLabel())+" &middot; live preview, saved as you pick";
+   ed.querySelectorAll("[data-preset]").forEach(function(b){
+    b.classList.toggle("on",b.dataset.preset===settings.theme.preset);
+   });
+  });
+  inp.addEventListener("change",function(){tick(true)});
+ });
+ document.getElementById("themeResetBtn").addEventListener("click",function(){
+  tick(true);push(confirmScreen());
+ });
+}
+/* ---- reset to default settings ---- */
+function confirmScreen(){return{kind:"confirm",title:"Reset Settings",sel:0}}
+function renderConfirm(s){
+ view.innerHTML='<div class="confirm"><h2>Reset everything?</h2>'
+  +"<p>Theme, app icon, haptics, and click sound go back to the defaults — Chrome theme, Black icon, haptics and sound on. Your music does not change.</p>"
+  +'<div class="confirmBtns">'
+  +'<button type="button" data-c="0" class="'+(s.sel===0?"sel":"")+'">Cancel</button>'
+  +'<button type="button" data-c="1" class="danger'+(s.sel===1?" sel":"")+'">Reset to Default</button>'
+  +"</div></div>";
+ view.querySelectorAll("[data-c]").forEach(function(b){
+  b.addEventListener("click",function(){s.sel=+b.dataset.c;activate(s)});
+ });
+}
+function doReset(){
+ settings=clone(DEFAULT_SETTINGS);
+ applySettings();tick(true);
+ stack.pop(); /* drop the confirm screen */
+ for(var i=0;i<stack.length;i++){
+  if(stack[i].kind==="list"&&stack[i].title==="Settings")stack[i]=settingsMenu(stack[i].sel);
+ }
+ render();
 }
 function iconMenu(sel){
  return {kind:"icons",title:"App Icon",sel:sel==null?Math.max(0,ICON_VARIANTS.map(function(v){return v.id}).indexOf(settings.icon)):sel,
@@ -561,21 +821,21 @@ function iconMenu(sel){
     act:function(){settings.icon=v.id;applySettings();tick(true);stack[stack.length-1]=iconMenu(i);render()}};
   })};
 }
-function settingsMenu(){
- return {kind:"list",title:"Settings",sel:0,items:[
-  {label:"Body Theme",val:cap(settings.body),go:function(){return themeMenu("Body Theme","body",BODY_THEMES)}},
-  {label:"Wheel Theme",val:cap(settings.wheel),go:function(){return themeMenu("Wheel Theme","wheel",WHEEL_THEMES)}},
-  {label:"Screen Theme",val:cap(settings.screen),go:function(){return themeMenu("Screen Theme","screen",SCREEN_THEMES)}},
+function settingsMenu(sel){
+ return {kind:"list",title:"Settings",sel:sel||0,items:[
+  {label:"Customize Theme",sub:"Presets, colors, finish, font",val:themeLabel(),go:themeScreen},
   {label:"App Icon",val:iconVariant(settings.icon).label,go:function(){return iconMenu()}},
-  {label:"Haptics",val:settings.haptics?"On":"Off",act:function(){settings.haptics=!settings.haptics;applySettings();tick(true);stack[stack.length-1]=settingsMenu();render()}},
-  {label:"Click Sound",val:settings.sound?"On":"Off",act:function(){settings.sound=!settings.sound;applySettings();tick(true);stack[stack.length-1]=settingsMenu();render()}}
+  {label:"Haptics",val:settings.haptics?"On":"Off",act:function(){settings.haptics=!settings.haptics;applySettings();tick(true);stack[stack.length-1]=settingsMenu(2);render()}},
+  {label:"Click Sound",val:settings.sound?"On":"Off",act:function(){settings.sound=!settings.sound;applySettings();tick(true);stack[stack.length-1]=settingsMenu(3);render()}},
+  {label:"Reset to Default",sub:"Theme, icon, haptics, sound",go:confirmScreen}
  ]};
 }
 function activate(s){
  tick(true);
  if(s.kind==="flow"){playPlaylist(PLAYLISTS[s.sel],s.sel);return}
  if(s.kind==="np"){togglePlay();return}
- if(s.kind==="about")return;
+ if(s.kind==="about"||s.kind==="theme")return;
+ if(s.kind==="confirm"){if(s.sel===1)doReset();else pop();return}
  var it=s.items[s.sel];if(!it)return;
  if(it.act)it.act();
  else if(it.go)push(it.go());
@@ -584,7 +844,12 @@ function activate(s){
 function move(dir){
  var s=cur();
  if(s.kind==="np"||s.kind==="about")return;
- var max=(s.kind==="flow"?PLAYLISTS.length:s.items.length)-1;
+ if(s.kind==="theme"){
+  var ed=document.getElementById("themeEditor");
+  if(ed){var before=ed.scrollTop;ed.scrollTop+=dir*110;if(ed.scrollTop!==before)tick(false)}
+  return;
+ }
+ var max=(s.kind==="flow"?PLAYLISTS.length:(s.kind==="confirm"?2:s.items.length))-1;
  var next=Math.min(max,Math.max(0,s.sel+dir));
  if(next!==s.sel){s.sel=next;tick(false);render()}
 }
@@ -642,6 +907,7 @@ view.addEventListener("pointermove",function(e){
 view.addEventListener("pointerup",function(){touchY=null;touchX=null});
 /* keyboard */
 document.addEventListener("keydown",function(e){
+ if(e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
  if(e.key===" "){e.preventDefault();togglePlay()}
  else if(cur()&&cur().kind==="np"&&e.key==="ArrowRight")skipTrack(1);
  else if(cur()&&cur().kind==="np"&&e.key==="ArrowLeft")skipTrack(-1);
@@ -654,7 +920,10 @@ document.addEventListener("keydown",function(e){
 ["gesturestart","gesturechange","dblclick","contextmenu"].forEach(function(ev){
  document.addEventListener(ev,function(e){e.preventDefault()},{passive:false});
 });
-document.addEventListener("touchmove",function(e){e.preventDefault()},{passive:false});
+document.addEventListener("touchmove",function(e){
+ if(e.target&&e.target.closest&&e.target.closest(".themeEditor"))return;
+ e.preventDefault();
+},{passive:false});
 /* clock */
 function clock(){
  var d=new Date(),h=d.getHours()%12||12;
