@@ -36,6 +36,27 @@ body[data-body=purple] #device{background:linear-gradient(160deg,#8a63c9,#5f3da3
 #statusbar .title{flex:1;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #playState{width:16px;text-align:left}.pauseIcon{display:inline-block;width:9px;height:11px;border-left:3px solid currentColor;border-right:3px solid currentColor;vertical-align:-1px}.playIcon{display:inline-block;width:0;height:0;border-top:5.5px solid transparent;border-bottom:5.5px solid transparent;border-left:9px solid currentColor;vertical-align:-1px}
 #clock{font-variant-numeric:tabular-nums;font-weight:600;font-size:13px}
+/* tiny search: faint magnifier in the status-bar corner, generous tap target */
+#searchBtn{flex:none;width:22px;height:30px;margin-left:-5px;margin-right:-7px;display:flex;align-items:center;justify-content:center;background:none;border:0;color:inherit;opacity:.4;cursor:pointer;padding:0}
+#searchBtn:active{opacity:.85}
+#searchBtn.on{opacity:.8}
+#searchBtn:focus-visible{outline:2px solid currentColor;outline-offset:-2px;border-radius:4px}
+#searchBtn svg{display:block}
+#searchView{position:absolute;left:0;right:0;top:30px;bottom:0;z-index:4;display:none;flex-direction:column;background:var(--screen-bg);color:var(--t-text);font-family:var(--screen-font)}
+#searchView.show{display:flex}
+.searchBar{flex:none;display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid rgba(128,128,128,.35)}
+.searchField{flex:1;min-width:0;display:flex;align-items:center;gap:6px;border:1px solid rgba(128,128,128,.5);border-radius:8px;padding:0 8px;background:rgba(128,128,128,.12)}
+.searchField>svg{flex:none;opacity:.45;display:block}
+#searchInput{flex:1;min-width:0;border:0;background:transparent;color:inherit;font:inherit;font-size:16px;padding:7px 0;outline:none;user-select:text;-webkit-user-select:text;-webkit-appearance:none;appearance:none}
+#searchInput::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+#searchInput::placeholder{color:inherit;opacity:.45}
+#searchClear{flex:none;border:0;background:rgba(128,128,128,.35);color:inherit;width:17px;height:17px;border-radius:50%;font-size:12px;line-height:1;cursor:pointer;display:none;align-items:center;justify-content:center;padding:0}
+#searchClear.show{display:flex}
+#searchCancel{flex:none;border:0;background:none;color:var(--t-accent);font:inherit;font-size:15px;font-weight:600;cursor:pointer;padding:4px 2px}
+#searchResults{flex:1;min-height:0;position:relative;overflow:hidden}
+.searchHint{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:24px;text-align:center}
+.searchHint b{font-size:17px}
+.searchHint span{opacity:.55;font-size:13.5px;line-height:1.45}
 #view{flex:1;min-height:0;position:relative;overflow:hidden;background:#fff;color:#111}
 body[data-screen=dark] #view{background:#101114;color:#f2f2f4}
 body[data-screen=dark] #statusbar{background:linear-gradient(#2c2d31,#17181b);color:#f2f2f4;border-color:#000}
@@ -178,7 +199,7 @@ body[data-custom="1"] #centerBtn{background:var(--center-bg)}
 <body data-body="chrome" data-wheel="chrome" data-screen="classic">
 <div id="device">
   <div id="screenWrap"><div id="screen">
-    <div id="statusbar"><span id="playState"></span><span class="title" id="sbTitle">iPod</span><span id="clock"></span></div>
+    <div id="statusbar"><span id="playState"></span><span class="title" id="sbTitle">iPod</span><span id="clock"></span><button id="searchBtn" type="button" aria-label="Search"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="5" cy="5" r="3.4"/><line x1="7.6" y1="7.6" x2="11" y2="11" stroke-linecap="round"/></svg></button></div>
     <div id="view"></div><div id="embedDock"><iframe id="ytFrame" title="YouTube player" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
   </div></div>
   <div id="wheelZone"><div id="wheel">
@@ -546,7 +567,10 @@ function render(){
  var s=cur();sbTitle.textContent=s.title;
  document.getElementById("embedDock").classList.toggle("show",s.kind==="np"&&!!nowPlaying);
  document.getElementById("playState").innerHTML=!nowPlaying?"":(playing?'<span class="playIcon"></span>':'<span class="pauseIcon"></span>');
- if(s.kind==="menu")renderMenu(s);
+ document.getElementById("searchBtn").classList.toggle("on",s.kind==="search");
+ if(s.kind!=="search")hideSearch();
+ if(s.kind==="search")renderSearch(s);
+ else if(s.kind==="menu")renderMenu(s);
  else if(s.kind==="list")renderList(s);
  else if(s.kind==="flow")renderFlow(s);
  else if(s.kind==="np")renderNP(s);
@@ -555,11 +579,11 @@ function render(){
  else if(s.kind==="theme")renderTheme(s);
  else if(s.kind==="confirm")renderConfirm(s);
 }
-function listHTML(items,sel,split){
+function listHTML(items,sel,id){
  var h=items.map(function(it,i){
    return '<div class="row'+(i===sel?" sel":"")+'" data-i="'+i+'">'+(it.icon?'<img class="iconPrev" src="'+it.icon+'" alt="">':"")+'<span class="txt">'+esc(it.label)+(it.sub?'<span class="sub">'+esc(it.sub)+"</span>":"")+'</span>'+(it.val?'<span class="val">'+esc(it.val)+"</span>":"")+'<span class="chev"></span></div>';
  }).join("");
- return '<div class="list" id="listEl">'+h+"</div>";
+ return '<div class="list" id="'+(id||"listEl")+'">'+h+"</div>";
 }
 function bindRows(s){
  var rows=view.querySelectorAll(".row");
@@ -571,8 +595,8 @@ function bindRows(s){
  });
  scrollSel(s);
 }
-function scrollSel(s){
- var el=document.getElementById("listEl");if(!el||!el.parentElement)return;
+function scrollSel(s,el){
+ el=el||document.getElementById("listEl");if(!el||!el.parentElement)return;
  var viewH=el.parentElement.clientHeight;
  var count=el.children.length;
  if(!viewH||!count)return;
@@ -659,7 +683,7 @@ function renderNP(s){
  updateProgress();
 }
 function renderAbout(s){
- view.innerHTML='<div class="about"><b>iPod</b><br><br>'+PLAYLISTS.length+' playlists, '+allSongs.length+' songs<br><br>Scroll the wheel in a circle. Center selects, MENU goes back. Full songs play right here on the screen, on YouTube — ads may play. On iPhone, tap the video once for sound; the wheel pauses, skips, and goes back.<br><br>For true full screen: open this page in Safari, tap Share, then Add to Home Screen. Launch it from there and it fills the whole phone.</div>';
+ view.innerHTML='<div class="about"><b>iPod</b><br><br>'+PLAYLISTS.length+' playlists, '+allSongs.length+' songs<br><br>Scroll the wheel in a circle. Center selects, MENU goes back. Tap the tiny magnifier in the top corner to search. Full songs play right here on the screen, on YouTube — ads may play. On iPhone, tap the video once for sound; the wheel pauses, skips, and goes back.<br><br>For true full screen: open this page in Safari, tap Share, then Add to Home Screen. Launch it from there and it fills the whole phone.</div>';
 }
 /* screens */
 function mainMenu(){
@@ -708,6 +732,162 @@ function songsMenu(){
    return{label:s.t,sub:s.a,val:fmt(s.d),act:function(){playTrack(s,s.pi,sorted,i)}};
  })};
 }
+/* ---- search ----
+   A faint magnifier in the status-bar corner opens this. The search
+   screen is a persistent overlay (not rebuilt into #view) so the
+   input keeps focus and the keyboard stays up while typing and
+   while the wheel moves the selection. */
+var searchEls=null,searchSwipeMoved=false,uniqueSongs=null;
+function normText(s){
+ s=String(s).toLowerCase();
+ if(s.normalize)s=s.normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+ return s.replace(/[^a-z0-9]+/g," ").trim();
+}
+function searchScore(q,toks,primary,hay){
+ for(var i=0;i<toks.length;i++)if(hay.indexOf(toks[i])<0)return -1;
+ var sc=0;
+ if(primary===q)sc+=100;
+ else if(primary.indexOf(q)===0)sc+=60;
+ else if(primary.indexOf(q)>-1)sc+=35;
+ var words=primary.split(" ");
+ toks.forEach(function(tok){
+  var wordStart=false;
+  for(var j=0;j<words.length;j++)if(words[j].indexOf(tok)===0){wordStart=true;break}
+  if(wordStart)sc+=8;
+  else if(primary.indexOf(tok)>-1)sc+=4;
+  else sc+=1;
+ });
+ return sc;
+}
+function dedupedSongs(){
+ if(uniqueSongs)return uniqueSongs;
+ var seen={};uniqueSongs=[];
+ allSongs.forEach(function(s){
+  var k=normText(s.t)+"|"+normText(s.a);
+  if(!seen[k]){seen[k]=1;uniqueSongs.push(s)}
+ });
+ return uniqueSongs;
+}
+function searchResults(query){
+ var q=normText(query);
+ if(!q)return[];
+ var toks=q.split(" ");
+ function ranked(list){
+  return list.filter(function(x){return x.sc>=0})
+   .sort(function(a,b){return b.sc-a.sc||a.item.label.localeCompare(b.item.label)})
+   .map(function(x){return x.item});
+ }
+ var pls=ranked(PLAYLISTS.map(function(p,i){
+  var name=normText(p.name);
+  return{sc:searchScore(q,toks,name,name),
+   item:{label:p.name,sub:"Playlist · "+p.tracks.length+" songs",act:function(){playPlaylist(p,i)}}};
+ })).slice(0,4);
+ var arts=ranked(artists.map(function(a){
+  var name=normText(a);
+  return{sc:searchScore(q,toks,name,name),
+   item:{label:a,sub:"Artist · "+artistMap[a].length+" songs",
+    act:function(){playTrack(artistMap[a][0],artistMap[a][0].pi,artistMap[a],0)}}};
+ })).slice(0,4);
+ var songHits=dedupedSongs().map(function(s){
+  var title=normText(s.t),artist=normText(s.a);
+  var sc=searchScore(q,toks,title,title+" "+artist+" "+normText(s.pl));
+  if(sc>=0&&artist.indexOf(q)===0)sc+=25;
+  return{sc:sc,song:s};
+ }).filter(function(x){return x.sc>=0})
+  .sort(function(a,b){return b.sc-a.sc||a.song.t.localeCompare(b.song.t)})
+  .slice(0,60);
+ var queue=songHits.map(function(x){return x.song});
+ var songs=songHits.map(function(x,i){
+  var s=x.song;
+  return{label:s.t,sub:s.a+" · "+s.pl,val:fmt(s.d),
+   act:function(){playTrack(s,s.pi,queue,i)}};
+ });
+ return pls.concat(arts).concat(songs);
+}
+function buildSearch(){
+ if(searchEls)return searchEls;
+ var wrap=document.createElement("div");
+ wrap.id="searchView";
+ wrap.innerHTML='<div class="searchBar"><div class="searchField">'
+  +'<svg width="13" height="13" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="5" cy="5" r="3.4"/><line x1="7.6" y1="7.6" x2="11" y2="11" stroke-linecap="round"/></svg>'
+  +'<input id="searchInput" type="search" placeholder="Songs, artists, playlists" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="Search songs, artists, and playlists">'
+  +'<button id="searchClear" type="button" aria-label="Clear search">&times;</button></div>'
+  +'<button id="searchCancel" type="button">Cancel</button></div>'
+  +'<div id="searchResults"></div>';
+ document.getElementById("screen").appendChild(wrap);
+ searchEls={wrap:wrap,input:wrap.querySelector("#searchInput"),
+  clear:wrap.querySelector("#searchClear"),results:wrap.querySelector("#searchResults")};
+ var input=searchEls.input;
+ input.addEventListener("input",function(){
+  var s=cur();if(!s||s.kind!=="search")return;
+  s.query=input.value;s.items=searchResults(s.query);s.sel=0;s._first=0;
+  updateSearch(s);
+ });
+ input.addEventListener("keydown",function(e){
+  var s=cur();if(!s||s.kind!=="search")return;
+  if(e.key==="Enter"){e.preventDefault();if(s.items.length)activate(s)}
+  else if(e.key==="ArrowDown"){e.preventDefault();move(1)}
+  else if(e.key==="ArrowUp"){e.preventDefault();move(-1)}
+  else if(e.key==="Escape"){e.preventDefault();pop()}
+ });
+ searchEls.clear.addEventListener("click",function(){
+  input.value="";
+  input.dispatchEvent(new Event("input",{bubbles:true}));
+  input.focus();
+ });
+ wrap.querySelector("#searchCancel").addEventListener("click",function(){tick(true);pop()});
+ /* swipe the results to move the selection, like the other lists */
+ var touchY=null;
+ searchEls.results.addEventListener("pointerdown",function(e){touchY=e.clientY;searchSwipeMoved=false});
+ searchEls.results.addEventListener("pointermove",function(e){
+  if(touchY==null)return;
+  if(Math.abs(e.clientY-touchY)>34){move(e.clientY<touchY?1:-1);touchY=e.clientY;searchSwipeMoved=true}
+ });
+ searchEls.results.addEventListener("pointerup",function(){touchY=null});
+ return searchEls;
+}
+function hideSearch(){
+ if(!searchEls)return;
+ searchEls.wrap.classList.remove("show");
+ if(document.activeElement===searchEls.input)searchEls.input.blur();
+}
+function updateSearch(s){
+ var els=buildSearch();
+ els.clear.classList.toggle("show",!!s.query);
+ if(!s.query){
+  els.results.innerHTML='<div class="searchHint"><b>Search</b><span>'
+   +dedupedSongs().length+" songs, "+artists.length+" artists, "+PLAYLISTS.length
+   +" playlists.<br>Tap a result to play it.</span></div>";
+  return;
+ }
+ if(!s.items.length){
+  els.results.innerHTML='<div class="searchHint"><b>No results</b><span>Nothing matches &ldquo;'
+   +esc(s.query)+'&rdquo;.</span></div>';
+  return;
+ }
+ els.results.innerHTML=listHTML(s.items,s.sel,"searchList");
+ els.results.querySelectorAll(".row").forEach(function(r){
+  r.addEventListener("click",function(){
+   if(searchSwipeMoved){searchSwipeMoved=false;return}
+   s.sel=+r.dataset.i;activate(s);
+  });
+ });
+ scrollSel(s,document.getElementById("searchList"));
+}
+function renderSearch(s){
+ var els=buildSearch();
+ els.wrap.classList.add("show");
+ if(els.input.value!==s.query)els.input.value=s.query;
+ updateSearch(s);
+}
+function openSearch(){
+ var s=cur();
+ tick(true);
+ if(s&&s.kind==="search"){buildSearch().input.focus();return}
+ push({kind:"search",title:"Search",sel:0,query:"",items:[]});
+ buildSearch().input.focus();
+}
+document.getElementById("searchBtn").addEventListener("click",openSearch);
 function cap(s){return s.charAt(0).toUpperCase()+s.slice(1)}
 /* ---- theme editor ---- */
 var COLOR_FIELDS=[
@@ -850,6 +1030,7 @@ function move(dir){
   return;
  }
  var max=(s.kind==="flow"?PLAYLISTS.length:(s.kind==="confirm"?2:s.items.length))-1;
+ if(max<0)return;
  var next=Math.min(max,Math.max(0,s.sel+dir));
  if(next!==s.sel){s.sel=next;tick(false);render()}
 }
@@ -931,7 +1112,7 @@ function clock(){
 }
 clock();setInterval(clock,15000);
 var resizeT=null;
-function onResize(){clearTimeout(resizeT);resizeT=setTimeout(function(){var s=cur();if(s&&(s.kind==="list"||s.kind==="menu"))render()},60)}
+function onResize(){clearTimeout(resizeT);resizeT=setTimeout(function(){var s=cur();if(s&&(s.kind==="list"||s.kind==="menu"||s.kind==="search"))render()},60)}
 window.addEventListener("resize",onResize);
 window.addEventListener("orientationchange",onResize);
 if(window.visualViewport)window.visualViewport.addEventListener("resize",onResize);
