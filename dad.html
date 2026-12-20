@@ -419,6 +419,7 @@ body[data-custom="1"] #centerBtn{background-image:var(--center-bg);background-si
 .gMusic{background:linear-gradient(#ffb03a,#f97300 60%,#e65c00)}
 .gPhotos{background:linear-gradient(#7ec8f7,#dff3ff)}
 .gMessages{background:linear-gradient(#9be15d,#3fae1f 60%,#2b8a12)}
+.gSafari{background:linear-gradient(#fdfdfe,#c7ccd4)}
 .gClock{background:radial-gradient(circle at 50% 42%,#4a4a4f,#050506 78%)}
 .gCal{background:linear-gradient(#ffffff,#ececf0);color:#111}
 .gCalc{background:linear-gradient(#55555c,#17171a)}
@@ -438,8 +439,8 @@ body[data-custom="1"] #centerBtn{background-image:var(--center-bg);background-si
 .miniTxt span{display:block;font-size:11.5px;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
 .miniBtn{flex:none;width:38px;height:38px;border:0;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
 .miniBtn:active{background:rgba(255,255,255,.34)}
-.homeDock{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:10px 14px 14px;background:linear-gradient(rgba(255,255,255,.30),rgba(255,255,255,.10) 46%,rgba(0,0,0,.20));box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(0,0,0,.25);-webkit-backdrop-filter:blur(10px) saturate(1.3);backdrop-filter:blur(10px) saturate(1.3)}
-.homeDock .appGlyph{-webkit-box-reflect:below 2px linear-gradient(transparent 74%,rgba(255,255,255,.26))}
+.homeDock{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:10px 10px 14px;background:linear-gradient(rgba(255,255,255,.30),rgba(255,255,255,.10) 46%,rgba(0,0,0,.20));box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(0,0,0,.25);-webkit-backdrop-filter:blur(10px) saturate(1.3);backdrop-filter:blur(10px) saturate(1.3)}
+.homeDock .appGlyph{width:min(52px,13.5vw);height:min(52px,13.5vw);border-radius:10px;-webkit-box-reflect:below 2px linear-gradient(transparent 74%,rgba(255,255,255,.26))}
 .homeDock .appLbl{display:none}
 /* generic app sheet */
 .appSheet{position:absolute;inset:0;display:flex;flex-direction:column;background:#f2f2f7;color:#111;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
@@ -545,7 +546,7 @@ body[data-custom="1"] #centerBtn{background-image:var(--center-bg);background-si
 .wpConfirm button{flex:1;border:0;border-radius:11px;padding:12px;font:inherit;font-size:15px;font-weight:800;cursor:pointer;background:rgba(128,128,128,.18);color:inherit}
 .wpConfirm button.wpConfirmDel{background:#e5484d;color:#fff}
 .wpPreviewHint{text-align:center;font-size:12.5px;font-weight:700;color:#2f6fd6;margin:0 16px 8px}.wpMsg{margin:10px 16px 0;font-size:13px;line-height:1.45;color:#2f7d3c;text-align:center;min-height:18px}
-@media (max-height:640px){.appGlyph{width:50px;height:50px;border-radius:11px}.homeGrid{gap:12px 6px;padding-top:13px}.calcVal{font-size:42px}.bigTime{font-size:46px}}
+@media (max-height:640px){.appGlyph{width:50px;height:50px;border-radius:11px}.homeDock .appGlyph{width:46px;height:46px}.homeGrid{gap:12px 6px;padding-top:13px}.calcVal{font-size:42px}.bigTime{font-size:46px}}
 @media (prefers-reduced-motion:reduce){.homeScreen *{transition:none!important}}
 @media (min-width:700px){#device{padding-left:22vw;padding-right:22vw}#wheel{width:min(38dvh,340px)}}
 @media (max-height:640px){.row{font-size:16px}#wheel{width:min(62vw,42dvh,270px)}}
@@ -1667,6 +1668,11 @@ function appGlyph(id){
  if(id==="duolingo"){
   return '<span class="appGlyph gDuolingo"><svg viewBox="0 0 58 58" aria-hidden="true"><defs><radialGradient id="duoBg" cx=".5" cy=".36" r=".95"><stop offset="0" stop-color="#7ed321"/><stop offset="1" stop-color="#2f7d02"/></radialGradient><linearGradient id="duoBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a5e86b"/><stop offset="1" stop-color="#58cc02"/></linearGradient><linearGradient id="duoBeak" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb03a"/><stop offset="1" stop-color="#f07800"/></linearGradient></defs><rect width="58" height="58" fill="url(#duoBg)"/><ellipse cx="12.5" cy="37" rx="7" ry="13.5" fill="#3f8f02" transform="rotate(18 12.5 37)"/><ellipse cx="45.5" cy="37" rx="7" ry="13.5" fill="#3f8f02" transform="rotate(-18 45.5 37)"/><polygon points="15,14 20,6 23,15" fill="#3f8f02"/><polygon points="43,14 38,6 35,15" fill="#3f8f02"/><ellipse cx="29" cy="32.5" rx="19" ry="21.5" fill="url(#duoBody)" stroke="#2f7d02" stroke-width="1"/><ellipse cx="29" cy="27" rx="15" ry="13" fill="#f7f3d8"/><ellipse cx="29" cy="45" rx="10" ry="7.6" fill="#eaf7c8"/><path d="M22.5 42.5q3.2 2.4 6.5 0q3.3 2.4 6.5 0M23.5 47q2.7 2 5.5 0q2.8 2 5.5 0" fill="none" stroke="#b9d98a" stroke-width="1.3" stroke-linecap="round"/><circle cx="22" cy="25" r="6.6" fill="#ffffff" stroke="#d8d2b0" stroke-width=".8"/><circle cx="36" cy="25" r="6.6" fill="#ffffff" stroke="#d8d2b0" stroke-width=".8"/><circle cx="22.6" cy="25.6" r="3.1" fill="#1c2b12"/><circle cx="36.6" cy="25.6" r="3.1" fill="#1c2b12"/><circle cx="21.4" cy="24.2" r="1.15" fill="#ffffff"/><circle cx="35.4" cy="24.2" r="1.15" fill="#ffffff"/><path d="M23.8 31.2h10.4L29 37.4z" fill="url(#duoBeak)" stroke="#c26100" stroke-width=".8" stroke-linejoin="round"/><ellipse cx="20.5" cy="54.6" rx="5.2" ry="2.5" fill="url(#duoBeak)"/><ellipse cx="37.5" cy="54.6" rx="5.2" ry="2.5" fill="url(#duoBeak)"/></svg></span>';
  }
+ if(id==="safari"){
+  var ticks="";
+  for(i=0;i<60;i++){var major=i%15===0,mid=i%5===0;ticks+='<line x1="29" y1="'+(major?6.2:(mid?7.4:8.4))+'" x2="29" y2="10.6" stroke="#ffffff" stroke-width="'+(major?2:(mid?1.3:.8))+'" stroke-linecap="round" opacity="'+(major?1:.85)+'" transform="rotate('+(i*6)+' 29 29)"/>'}
+  return '<span class="appGlyph gSafari"><svg viewBox="0 0 58 58" aria-hidden="true"><defs><linearGradient id="sfBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdfdfe"/><stop offset=".55" stop-color="#dde1e7"/><stop offset="1" stop-color="#b9bfc9"/></linearGradient><linearGradient id="sfRing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f5f7"/><stop offset=".5" stop-color="#8f96a1"/><stop offset="1" stop-color="#e3e6ea"/></linearGradient><radialGradient id="sfFace" cx=".42" cy=".34" r=".95"><stop offset="0" stop-color="#a8dcff"/><stop offset=".45" stop-color="#2f8fe8"/><stop offset="1" stop-color="#0a3f8f"/></radialGradient><linearGradient id="sfRed" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#c01f16"/><stop offset="1" stop-color="#f0564a"/></linearGradient><linearGradient id="sfWhite" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cfd8e4"/></linearGradient></defs><rect width="58" height="58" fill="url(#sfBg)"/><circle cx="29" cy="30.2" r="24.6" fill="rgba(20,30,50,.28)"/><circle cx="29" cy="29" r="24.6" fill="url(#sfRing)"/><circle cx="29" cy="29" r="22.9" fill="url(#sfFace)" stroke="rgba(4,32,80,.55)" stroke-width=".8"/>'+ticks+'<g font-family="Helvetica Neue,Arial,sans-serif" font-size="6.4" font-weight="800" fill="#ffffff" text-anchor="middle"><text x="29" y="17.2">N</text><text x="44.6" y="31.2">E</text><text x="29" y="47">S</text><text x="13.4" y="31.2">W</text></g><g stroke="rgba(4,32,80,.45)" stroke-width=".7" stroke-linejoin="round"><polygon points="43.5,14.5 32.5,32.5 25.5,25.5" fill="url(#sfRed)"/><polygon points="14.5,43.5 25.5,25.5 32.5,32.5" fill="url(#sfWhite)"/></g><circle cx="29" cy="29" r="3.1" fill="#f4f5f7" stroke="#5c6470" stroke-width="1"/><circle cx="29" cy="29" r="1.2" fill="#8f96a1"/><ellipse cx="20.5" cy="13.5" rx="13" ry="6" fill="#ffffff" opacity=".30" transform="rotate(-24 20.5 13.5)"/></svg></span>';
+ }
  if(id==="settings"){
   var g1=gearPath(23,31,17.5,9),g2=gearPath(42.5,16.5,11,8),g3=gearPath(44,43,9.5,8);
   return '<span class="appGlyph gSettings"><svg viewBox="0 0 58 58" aria-hidden="true"><defs><linearGradient id="setBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2e4e9"/><stop offset=".55" stop-color="#b4b9c2"/><stop offset="1" stop-color="#828893"/></linearGradient><linearGradient id="setG1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6d747f"/><stop offset="1" stop-color="#2b2f36"/></linearGradient><linearGradient id="setG2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c3c8d1"/><stop offset="1" stop-color="#767d89"/></linearGradient><linearGradient id="setG3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#98a0ab"/><stop offset="1" stop-color="#4c525c"/></linearGradient></defs><rect width="58" height="58" fill="url(#setBg)"/><g fill="rgba(20,24,32,.32)" transform="translate(0 1.5)"><path d="'+g2+'"/><path d="'+g3+'"/><path d="'+g1+'"/></g><path d="'+g2+'" fill="url(#setG2)" stroke="rgba(255,255,255,.5)" stroke-width=".7"/><path d="'+g3+'" fill="url(#setG3)" stroke="rgba(255,255,255,.45)" stroke-width=".7"/><path d="'+g1+'" fill="url(#setG1)" stroke="rgba(255,255,255,.45)" stroke-width=".8"/><circle cx="42.5" cy="16.5" r="4" fill="#dfe2e8" stroke="#565d68" stroke-width="1"/><circle cx="44" cy="43" r="3.3" fill="#cfd3da" stroke="#3c424c" stroke-width="1"/><circle cx="23" cy="31" r="8.6" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="1.6"/><circle cx="23" cy="31" r="5.2" fill="#cfd3da" stroke="#191d24" stroke-width="1.2"/><circle cx="23" cy="31" r="2" fill="#565d68"/></svg></span>';
@@ -1677,15 +1683,16 @@ var HOME_APPS=[
  {id:"clock",label:"Clock"},{id:"calendar",label:"Calendar"},{id:"calculator",label:"Calculator"},{id:"muse",label:"Muse"},
  {id:"spotify",label:"Spotify"},{id:"youtube",label:"YouTube"},{id:"instagram",label:"Instagram"},{id:"duolingo",label:"Duolingo"}
 ];
-var DOCK_APPS=["music","photos","messages","settings"];
+var DOCK_APPS=["music","photos","safari","messages","settings"];
 var SHORTCUTS={
  spotify:{scheme:"spotify:",web:"https://open.spotify.com"},
  youtube:{scheme:"youtube://",web:"https://www.youtube.com"},
  instagram:{scheme:"instagram://",web:"https://www.instagram.com"},
- duolingo:{scheme:"duolingo://",web:"https://www.duolingo.com"}
+ duolingo:{scheme:"duolingo://",web:"https://www.duolingo.com"},
+ safari:{scheme:"x-safari-https://ipod-vercel.vercel.app/",web:"https://ipod-vercel.vercel.app/"}
 };
 function appLabel(id){
- var dockLabels={music:"Music",photos:"Photos",messages:"Messages",settings:"Settings"};
+ var dockLabels={music:"Music",photos:"Photos",safari:"Safari",messages:"Messages",settings:"Settings"};
  if(dockLabels[id])return dockLabels[id];
  for(var i=0;i<HOME_APPS.length;i++)if(HOME_APPS[i].id===id)return HOME_APPS[i].label;
  return id;
@@ -1726,7 +1733,7 @@ function homeIconBtn(app,i,sel,dock){
  var inner=appGlyph(app.id)+(dock?"":'<span class="appLbl">'+app.label+"</span>");
  if(app.id==="messages")return '<a href="sms:" class="appIconBtn'+(i===sel?" sel":"")+'" data-app="messages" data-i="'+i+'" aria-label="Open Messages">'+inner+"</a>";
  if(app.id==="muse")return '<a href="hatch://" class="appIconBtn'+(i===sel?" sel":"")+'" data-app="muse" data-i="'+i+'" aria-label="Open Muse">'+inner+"</a>";
- if(SHORTCUTS[app.id])return '<a href="'+SHORTCUTS[app.id].scheme+'" class="appIconBtn'+(i===sel?" sel":"")+'" data-app="'+app.id+'" data-i="'+i+'" aria-label="Open '+app.label+'">'+inner+"</a>";
+ if(SHORTCUTS[app.id])return '<a href="'+SHORTCUTS[app.id].scheme+'" class="appIconBtn'+(i===sel?" sel":"")+'" data-app="'+app.id+'" data-i="'+i+'" aria-label="'+(app.id==="safari"?"Open iPod in Safari for picture in picture":"Open "+app.label)+'">'+inner+"</a>";
  return '<button type="button" class="appIconBtn'+(i===sel?" sel":"")+'" data-app="'+app.id+'" data-i="'+i+'" aria-label="Open '+app.label+'">'+inner+"</button>";
 }
 function renderHome(s){
