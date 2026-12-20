@@ -259,7 +259,9 @@ body[data-screen=sepia] #npProgFill{background:#9a6c33}
 .sbSheen{background:conic-gradient(from 196deg,transparent 0deg,rgba(255,255,255,.085) 34deg,rgba(255,255,255,.02) 68deg,transparent 104deg,transparent 180deg,rgba(255,255,255,.05) 214deg,rgba(255,255,255,.012) 244deg,transparent 282deg),radial-gradient(circle closest-side,transparent 52%,rgba(255,255,255,.026) 78%,transparent 94%);filter:blur(5px);z-index:3}
 .sbSheenSpin{background:conic-gradient(from 0deg,transparent 0 44deg,rgba(255,255,255,.04) 72deg,transparent 104deg,transparent 224deg,rgba(255,255,255,.03) 252deg,transparent 284deg);filter:blur(4px);animation:sbSpin 11s linear infinite;z-index:3;will-change:transform}
 .sbArm{position:absolute;left:90%;top:9%;width:68%;height:calc(var(--sb)*.07);margin-top:calc(var(--sb)*-.035);transform-origin:0 50%;transform:rotate(90deg);transition:none;will-change:transform;z-index:5;pointer-events:none;filter:drop-shadow(calc(var(--sb)*.011) calc(var(--sb)*-.011) calc(var(--sb)*.009) rgba(0,0,0,.55))}
-.sbTube{position:absolute;left:0;right:8%;top:50%;height:calc(var(--sb)*.016);min-height:5px;transform:translateY(-50%);border-radius:99px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.045) 0 1px,transparent 1px 3px),linear-gradient(180deg,#e6e9ec 0%,#b4bac1 24%,#767d86 52%,#c9ced4 76%,#43484f 100%);box-shadow:inset 0 1px 1px rgba(255,255,255,.75),inset 0 -1px 2px rgba(0,0,0,.6)}
+/* the tube runs past the needle point, underneath the headshell, so
+   the rod visibly enters the headshell body with no gap at any angle */
+.sbTube{position:absolute;left:0;right:-1.5%;top:50%;height:calc(var(--sb)*.016);min-height:5px;transform:translateY(-50%);border-radius:99px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.045) 0 1px,transparent 1px 3px),linear-gradient(180deg,#e6e9ec 0%,#b4bac1 24%,#767d86 52%,#c9ced4 76%,#43484f 100%);box-shadow:inset 0 1px 1px rgba(255,255,255,.75),inset 0 -1px 2px rgba(0,0,0,.6)}
 .sbStub{position:absolute;right:99%;top:50%;width:8%;height:calc(var(--sb)*.011);min-height:4px;transform:translateY(-50%);background:linear-gradient(180deg,#d7dbe0,#7d848d 55%,#3c4046)}
 .sbCounter{position:absolute;left:-15.5%;top:50%;width:9.5%;height:calc(var(--sb)*.054);transform:translateY(-50%);border-radius:calc(var(--sb)*.012);background:linear-gradient(180deg,rgba(255,255,255,.32),transparent 34%,rgba(0,0,0,.55) 88%),repeating-linear-gradient(90deg,#26272c 0 3px,#4a4c53 3px 5px,#141518 5px 8px);box-shadow:inset 0 1px 1px rgba(255,255,255,.35),inset 0 -2px 4px rgba(0,0,0,.7)}
 .sbCollar{position:absolute;left:-1.5%;top:50%;width:6.5%;height:calc(var(--sb)*.034);transform:translateY(-50%);border-radius:calc(var(--sb)*.008);background:linear-gradient(180deg,#55585f,#17181b 52%,#33353b);box-shadow:inset 0 1px 1px rgba(255,255,255,.4)}
@@ -307,7 +309,11 @@ body[data-screen=sepia] #npProgFill{background:#9a6c33}
 #standby.isLandscape .sbCounter{left:-11.5%;width:7.5%;height:5.4dvh;border-radius:1.2dvh}
 #standby.isLandscape .sbCollar{height:3.4dvh;border-radius:.8dvh}
 #standby.isLandscape .sbLift{height:max(2px,.6dvh)}
-#standby.isLandscape .sbHead{height:4.8dvh;margin-left:-6dvh;margin-top:-2.4dvh}
+/* margin-left is a share of the arm's width: -11.89% puts the
+   headshell's rotation origin exactly on the needle (82% along the
+   14.5%-wide shell), so its rear end reaches back to meet the tube
+   instead of floating away from it */
+#standby.isLandscape .sbHead{height:4.8dvh;margin-left:-11.89%;margin-top:-2.4dvh}
 #standby.isLandscape .sbNeedle{width:1.6dvh;height:1.6dvh}
 #standby.isLandscape .sbPivot{position:fixed;left:118dvh;top:12dvh;width:12dvh;box-shadow:0 4px 12px rgba(58,48,32,.4),inset 0 0 0 1px rgba(255,255,255,.15),inset 0 0 0 1.6dvh rgba(0,0,0,.34)}
 #standby.isLandscape .sbMeta{left:auto;right:calc(env(safe-area-inset-right,0px) + 22px);bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 18px);transform:none;width:min(44vw,380px);justify-content:flex-end;text-align:right;padding:0;font-size:11.5px}
@@ -3003,7 +3009,7 @@ sbPicture.addEventListener("error",function(){sbPicture.style.display="none"});
       when the track actually changes or repeats. Entering standby
       snaps straight to the current groove. Pausing freezes it. */
 var sbProg={key:null,shown:0,target:0,anchorCur:0,anchorAt:0,lastReport:null,
- wasPlaying:false,raf:0,lastFrame:0,snap:true,returning:false,geom:null,geomKey:"",angle:null};
+ wasPlaying:false,raf:0,lastFrame:0,snap:true,returning:false,geom:null,geomKey:"",angle:null,resetAt:0};
 function sbClamp(v,lo,hi){return Math.max(lo,Math.min(hi,v))}
 function sbTrackKey(){return nowPlaying?((nowPlaying.y||"")+"|"+nowPlaying.t+"|"+nowPlaying.a):""}
 function sbDuration(){
@@ -3021,22 +3027,31 @@ function sbTargetPct(now){
 }
 function sbAnchor(now){
  var key=sbTrackKey(),dur=sbDuration();
+ /* just after a track change the embed can still report the old
+    song's time for a moment; ignore those stale reports so the
+    needle really does start on the outer edge of the new song */
+ var stale=sbProg.resetAt&&now-sbProg.resetAt<2000&&playerCur>2.5;
  if(key!==sbProg.key){
   /* new track (or first): re-anchor at its start; sweep back to the
      edge if standby is already up, otherwise snap so the next
      sideways turn lands in the right groove */
   sbProg.key=key;
-  sbProg.anchorCur=dur>0?sbClamp(playerCur,0,dur):Math.max(0,playerCur);
+  sbProg.anchorCur=stale?0:(dur>0?sbClamp(playerCur,0,dur):Math.max(0,playerCur));
   sbProg.anchorAt=now;sbProg.lastReport=playerCur;sbProg.wasPlaying=playing;
   if(!standbyOn||sbProg.snap){sbProg.shown=sbTargetPct(now);sbProg.returning=false}
   else sbProg.returning=true;
   return;
  }
  if(playerCur!==sbProg.lastReport){
-  /* repeat of the same song: time fell back to ~0 from near the end */
-  if(playerCur<1.5&&sbProg.shown>0.85&&dur>0&&sbProg.anchorCur>dur*0.7)sbProg.returning=true;
-  sbProg.anchorCur=dur>0?sbClamp(playerCur,0,dur):Math.max(0,playerCur);
-  sbProg.anchorAt=now;sbProg.lastReport=playerCur;
+  if(stale){
+   sbProg.anchorCur=0;sbProg.anchorAt=now;sbProg.lastReport=playerCur;
+  }else{
+   /* a big jump either way is a scrub or a repeat: sweep the needle
+      to the new groove instead of holding the old one */
+   if(Math.abs(playerCur-sbProg.anchorCur)>4)sbProg.returning=true;
+   sbProg.anchorCur=dur>0?sbClamp(playerCur,0,dur):Math.max(0,playerCur);
+   sbProg.anchorAt=now;sbProg.lastReport=playerCur;
+  }
  }
  if(playing!==sbProg.wasPlaying){
   if(!playing)sbProg.anchorCur=sbInterpolatedCur(now); /* freeze in the groove */
@@ -3047,7 +3062,9 @@ function sbAnchor(now){
 function resetStandbyProgress(){
  if(typeof sbProg==="undefined"||!sbProg)return;
  sbProg.key=null;sbProg.lastReport=null;
- if(!standbyOn)sbProg.snap=true;
+ sbProg.resetAt=(window.performance&&performance.now)?performance.now():Date.now();
+ /* new song: lift and sweep back to the outer edge groove */
+ if(!standbyOn)sbProg.snap=true;else sbProg.returning=true;
 }
 function sbAngleForR(g,r){
  var cosD=sbClamp((g.L*g.L+g.d*g.d-r*r)/(2*g.L*g.d),-1,1);
@@ -3073,8 +3090,10 @@ function sbGeometry(){
  var dx=cx-px,dy=cy-py,d=Math.sqrt(dx*dx+dy*dy);
  if(!R||!L||!d)return null;
  var labelR=R*(landscape?0.28:0.40);
- var outer=Math.min(R*0.94,d+L-1);
- var inner=Math.max(labelR*1.15,Math.abs(d-L)+R*0.02);
+ /* start on the lead-in groove right at the record's edge, ride
+    inward to the last groove before the label */
+ var outer=Math.min(R*0.965,d+L-1);
+ var inner=Math.max(labelR*1.15,R*0.44,Math.abs(d-L)+R*0.02);
  if(inner>outer)inner=outer;
  var g={cx:cx,cy:cy,R:R,px:px,py:py,L:L,dx:dx,dy:dy,d:d,outer:outer,inner:inner};
  g.angOuter=sbAngleForR(g,outer);
