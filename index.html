@@ -220,25 +220,33 @@ body[data-screen=sepia] #npProgFill{background:#9a6c33}
 #standby.isPaused #sbPaused{display:inline-flex}
 @media (prefers-reduced-motion:reduce){.sbRecord,.sbSheenSpin{animation-duration:14s}.sbStage,.sbArm{transition:none}}
 /* sideways standby, per his drawing: the vinyl is oversized — wider than the
-   screen is tall — centered side to side but sitting low, so the label rests
-   near the bottom third and the bottom of the record runs off screen while
-   the top arc spans the width. It spins clockwise (top moving right). The
-   tonearm pivots in the top-right corner and angles down-left, needle riding
-   the upper-right grooves. Plain dark background, tiny title top-left. */
-#standby.isLandscape{--sb:min(104vw,225dvh);background:#050506;padding:0}
-#standby.isLandscape .sbStage{position:absolute;left:50%;top:71dvh;width:var(--sb);height:var(--sb);margin-left:calc(var(--sb)/-2);margin-top:calc(var(--sb)/-2);transform:none;transition:none}
+   screen is tall — sitting low and a touch left, so the label rests near
+   the bottom third and the bottom of the record runs off screen while the
+   top arc spans most of the width. It spins clockwise (top moving right).
+   Like a real turntable, the tonearm pivot/base sits OFF the record, in
+   the top-right corner on plain background with a visible gap to the
+   record's edge; only the arm, headshell and needle reach over the
+   grooves. Plain dark background, tiny title top-left. */
+#standby.isLandscape{--sb:min(100vw,215dvh);background:#050506;padding:0}
+#standby.isLandscape .sbStage{position:absolute;left:48vw;top:73dvh;width:var(--sb);height:var(--sb);margin-left:calc(var(--sb)/-2);margin-top:calc(var(--sb)/-2);transform:none;transition:none}
 #standby.isLandscape .sbShadow{display:none}
-#standby.isLandscape .sbLabel{inset:35.5%}
-/* arm + pivot are pinned to the screen corner, not the oversized stage */
-#standby.isLandscape .sbArm{position:fixed;left:calc(100vw - env(safe-area-inset-right,0px) - 7.5vw);top:12dvh;width:24vw;height:7dvh;margin-top:-3.5dvh;filter:drop-shadow(4px 8px 5px rgba(0,0,0,.6))}
+/* label a little smaller than before, still prominent: 28% of the record's
+   diameter, in line with a real LP label's share of the disc */
+#standby.isLandscape .sbLabel{inset:36%}
+/* arm + pivot are pinned to the screen corner, not the oversized stage,
+   and not offset by the right safe-area inset: the notch sits mid-edge,
+   so the corner itself is clear, and subtracting the inset would push
+   the pivot back onto the record when he rotates notch-side right. The
+   longer arm keeps the needle on the outer-to-inner grooves as it drifts */
+#standby.isLandscape .sbArm{position:fixed;left:92.8vw;top:11dvh;width:26vw;height:7dvh;margin-top:-3.5dvh;filter:drop-shadow(4px 8px 5px rgba(0,0,0,.6))}
 #standby.isLandscape .sbTube{height:max(5px,1.7dvh)}
 #standby.isLandscape .sbStub{height:max(4px,1.1dvh)}
-#standby.isLandscape .sbCounter{height:5.4dvh;border-radius:1.2dvh}
+#standby.isLandscape .sbCounter{left:-11.5%;width:7.5%;height:5.4dvh;border-radius:1.2dvh}
 #standby.isLandscape .sbCollar{height:3.4dvh;border-radius:.8dvh}
 #standby.isLandscape .sbLift{height:max(2px,.6dvh)}
 #standby.isLandscape .sbHead{height:4.8dvh;margin-left:-2.9vw;margin-top:-2.4dvh}
 #standby.isLandscape .sbNeedle{width:1.6dvh;height:1.6dvh}
-#standby.isLandscape .sbPivot{position:fixed;left:calc(100vw - env(safe-area-inset-right,0px) - 7.5vw);top:12dvh;width:13dvh;box-shadow:0 4px 12px rgba(0,0,0,.7),inset 0 0 0 1px rgba(255,255,255,.15),inset 0 0 0 1.6dvh rgba(0,0,0,.34)}
+#standby.isLandscape .sbPivot{position:fixed;left:92.8vw;top:11dvh;width:12dvh;box-shadow:0 4px 12px rgba(0,0,0,.7),inset 0 0 0 1px rgba(255,255,255,.15),inset 0 0 0 1.6dvh rgba(0,0,0,.34)}
 #standby.isLandscape .sbMeta{left:calc(env(safe-area-inset-left,0px) + 18px);right:auto;bottom:auto;top:calc(env(safe-area-inset-top,0px) + 14px);transform:none;width:min(38vw,320px);justify-content:flex-start;text-align:left;padding:0;font-size:11px;text-shadow:0 1px 6px rgba(0,0,0,.9)}
 #standby.isLandscape #sbSong{max-width:22vw}
 #standby.isLandscape #sbArtist{max-width:14vw}
