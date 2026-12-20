@@ -182,15 +182,18 @@ body[data-screen=sepia] #npProgFill{background:#9a6c33}
 #embedDock{position:absolute;left:46%;right:0;top:30px;bottom:0;z-index:2;background:#000;visibility:hidden;overflow:hidden}
 #embedDock.show{visibility:visible}
 #embedDock iframe{position:absolute;left:0;top:0;width:200%;height:200%;transform:scale(.5);transform-origin:0 0;border:0;display:block;background:#000}
-/* picture-in-picture: small drawn button over the video's top corner */
-#pipBtn{position:absolute;top:8px;right:8px;z-index:3;display:none;align-items:center;gap:5px;padding:6px 9px;border:0;border-radius:999px;background:rgba(0,0,0,.55);color:#fff;font:inherit;font-size:11px;font-weight:700;letter-spacing:.04em;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
+/* picture-in-picture: one big tap target over the video's top corner (48px tall) */
+#pipVideo{position:absolute;left:0;top:0;width:160px;height:160px;opacity:.01;pointer-events:none}
+#pipBtn{position:absolute;top:10px;right:10px;z-index:3;display:none;align-items:center;justify-content:center;gap:7px;min-width:148px;min-height:48px;padding:13px 18px;border:0;border-radius:999px;background:rgba(0,0,0,.62);color:#fff;font:inherit;font-size:14px;font-weight:800;letter-spacing:.02em;cursor:pointer;touch-action:manipulation;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),0 2px 10px rgba(0,0,0,.35)}
 #embedDock.show #pipBtn{display:flex}
 #pipBtn:active{background:rgba(0,0,0,.8)}
 #pipBtn:focus-visible{outline:2px solid #fff;outline-offset:2px}
 #pipBtn svg{display:block}
-#pipTip{position:absolute;left:8px;right:8px;bottom:8px;z-index:3;display:none;padding:9px 11px;border-radius:10px;background:rgba(0,0,0,.78);color:#fff;font-size:11.5px;line-height:1.5;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+#pipTip{position:absolute;left:8px;right:8px;bottom:8px;z-index:3;display:none;max-height:calc(100% - 76px);overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding:12px 13px;border-radius:12px;background:rgba(0,0,0,.86);color:#fff;font-size:12.5px;line-height:1.5;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
 #pipTip.show{display:block}
-#pipTip b{display:block;font-size:12px;margin-bottom:2px}
+#pipTip>b{display:block;font-size:13px;margin-bottom:4px}
+#pipTip ol{margin:2px 0 6px 18px}
+#pipTip li{margin:3px 0}
 .empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:24px;text-align:center}
 .empty h2{font-size:20px}
 .empty p{opacity:.6;font-size:14px;line-height:1.45}
@@ -548,7 +551,7 @@ body[data-custom="1"] #centerBtn{background-image:var(--center-bg);background-si
 <div id="device">
   <div id="screenWrap"><div id="screen">
     <div id="statusbar"><span id="playState"></span><span class="title" id="sbTitle">iPod</span><span id="clock"></span><button id="searchBtn" type="button" aria-label="Search"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="5" cy="5" r="3.4"/><line x1="7.6" y1="7.6" x2="11" y2="11" stroke-linecap="round"/></svg></button></div>
-    <div id="view"></div><div id="embedDock"><iframe id="ytFrame" title="YouTube player" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen autopictureinpicture referrerpolicy="strict-origin-when-cross-origin"></iframe><button id="pipBtn" type="button" aria-label="Picture in picture"><svg width="17" height="13" viewBox="0 0 20 15" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="1" y="1" width="18" height="13" rx="2.5"/><rect x="10.5" y="7.5" width="7" height="5" rx="1" fill="currentColor" stroke="none"/></svg>PiP</button><div id="pipTip" role="status"><b>Keep it playing in a floating window</b>Swipe home while the song is playing. First turn on iPhone Settings &gt; General &gt; Picture in Picture &gt; Start PiP Automatically.</div></div>
+    <div id="view"></div><div id="embedDock"><video id="pipVideo" playsinline muted loop autopictureinpicture aria-hidden="true"></video><iframe id="ytFrame" title="YouTube player" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen autopictureinpicture referrerpolicy="strict-origin-when-cross-origin"></iframe><button id="pipBtn" type="button" aria-label="Float video in picture in picture"><svg width="22" height="16" viewBox="0 0 20 15" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="1" y="1" width="18" height="13" rx="2.5"/><rect x="10.5" y="7.5" width="7" height="5" rx="1" fill="currentColor" stroke="none"/></svg>Float (PiP)</button><div id="pipTip" role="status"><b>Keep it playing in a floating window</b>Tap Float (PiP) once, then swipe home. Also turn on iPhone Settings &gt; General &gt; Picture in Picture &gt; Start PiP Automatically.</div></div>
   </div></div>
   <div id="wheelZone"><div id="wheel">
     <span class="lbl" id="lblMenu">MENU</span>
@@ -918,47 +921,172 @@ function ytSrc(vid){
  return src;
 }
 /* ---------- picture in picture ----------
-   The song is a cross-origin YouTube embed, so the <video> inside it is
-   unreachable from here. What we can do: ask the iframe itself for PiP
-   where the browser exposes it, keep playsinline=1 so inline playback
-   (and iOS auto-PiP on swipe-home) keeps working, allow picture-in-picture
-   + fullscreen on the embed, and publish Media Session metadata so the
-   floating window / lock screen shows the song with working controls.
-   When the browser blocks a direct request, show the swipe-home tip. */
-var pipBtn=document.getElementById("pipBtn"),pipTip=document.getElementById("pipTip");
+   One tap on Float (PiP): first ask the YouTube iframe itself
+   (requestPictureInPicture / webkitSetPresentationMode where the browser
+   exposes them on the frame). iOS usually refuses those on a cross-origin
+   iframe -- the <video> inside YouTube is unreachable -- so the fallback
+   that actually floats on iPhone is our own <video> element (#pipVideo)
+   streaming the album art from a canvas. iOS will put that element in
+   PiP, which keeps this page alive in the background so the YouTube
+   song keeps playing; its play/pause controls drive the song too.
+   If even that is blocked (the Home Screen / standalone app can block
+   PiP where Safari allows it), show the exact Safari steps in-app. */
+var IS_STANDALONE=(window.navigator.standalone===true)||!!(window.matchMedia&&(window.matchMedia("(display-mode: standalone)").matches||window.matchMedia("(display-mode: fullscreen)").matches));
+var pipBtn=document.getElementById("pipBtn"),pipTip=document.getElementById("pipTip"),pipVideo=document.getElementById("pipVideo");
+var pipCanvas=document.createElement("canvas");pipCanvas.width=512;pipCanvas.height=512;
+var pipCtx=null;try{pipCtx=pipCanvas.getContext("2d")}catch(e){}
+var pipStream=null,pipDrawTimer=null,pipArtImg=null,pipArtSrc="",pipSyncing=false;
+function pipInPiP(){
+ return !!(document.pictureInPictureElement||(pipVideo&&pipVideo.webkitPresentationMode==="picture-in-picture")||ytFrame.webkitPresentationMode==="picture-in-picture");
+}
+function drawPipFrame(){
+ if(!pipCtx)return;
+ var g=pipCtx.createLinearGradient(0,0,0,512);g.addColorStop(0,"#26262b");g.addColorStop(1,"#0a0a0c");
+ pipCtx.fillStyle=g;pipCtx.fillRect(0,0,512,512);
+ if(pipArtImg&&pipArtImg.complete&&pipArtImg.naturalWidth){
+  try{pipCtx.drawImage(pipArtImg,0,0,512,512)}catch(e){}
+ }
+ pipCtx.fillStyle="rgba(0,0,0,.62)";pipCtx.fillRect(0,392,512,120);
+ /* little equalizer so the stream always has fresh frames */
+ var t=Date.now()/280;
+ pipCtx.fillStyle="#fff";
+ for(var i=0;i<5;i++){var h=14+Math.abs(Math.sin(t+i*1.3))*30;pipCtx.fillRect(28+i*16,470-h,9,h)}
+ pipCtx.font="700 30px Helvetica, Arial, sans-serif";
+ var title=nowPlaying?nowPlaying.t:"iPod";
+ while(title.length>4&&pipCtx.measureText(title).width>330)title=title.slice(0,-2);
+ pipCtx.fillText(title,126,448);
+ pipCtx.font="500 24px Helvetica, Arial, sans-serif";pipCtx.globalAlpha=.75;
+ var artist=nowPlaying?nowPlaying.a:"";
+ while(artist.length>4&&pipCtx.measureText(artist).width>330)artist=artist.slice(0,-2);
+ pipCtx.fillText(artist,126,484);pipCtx.globalAlpha=1;
+}
+/* Pre-warm the PiP video when a track starts, so by the time Float is
+   tapped it is already playing and iOS accepts the presentation-mode
+   switch inside that same tap. */
+function ensurePipVideo(){
+ try{
+  if(!pipVideo||!pipCanvas.captureStream)return false;
+  var art=nowPlaying?artFor(nowPlaying):"";
+  if(art&&art!==pipArtSrc){
+   pipArtSrc=art;pipArtImg=new Image();pipArtImg.crossOrigin="anonymous";
+   pipArtImg.onload=drawPipFrame;
+   pipArtImg.onerror=function(){pipArtImg=null;drawPipFrame()};
+   pipArtImg.src=art;
+  }
+  drawPipFrame();
+  if(!pipStream){pipStream=pipCanvas.captureStream(5);pipVideo.srcObject=pipStream}
+  if(!pipDrawTimer)pipDrawTimer=setInterval(drawPipFrame,500);
+  if(playing&&pipVideo.paused){var pr=pipVideo.play();if(pr&&pr.catch)pr.catch(function(){})}
+  return true;
+ }catch(e){return false}
+}
+function syncPipVideo(){
+ if(!pipStream||!pipVideo)return;
+ if(playing&&intendedPlaying){if(!pipDrawTimer)pipDrawTimer=setInterval(drawPipFrame,500)}
+ else if(!pipInPiP()&&pipDrawTimer){clearInterval(pipDrawTimer);pipDrawTimer=null}
+ pipSyncing=true;
+ try{
+  if(playing&&intendedPlaying){if(pipVideo.paused){var pr=pipVideo.play();if(pr&&pr.catch)pr.catch(function(){})}}
+  else if(!pipVideo.paused)pipVideo.pause();
+ }catch(e){}
+ setTimeout(function(){pipSyncing=false},60);
+}
+if(pipVideo){
+ /* PiP window controls drive the actual song */
+ pipVideo.addEventListener("pause",function(){
+  if(pipSyncing||!pipInPiP()||!nowPlaying||!playing)return;
+  intendedPlaying=false;playing=false;ytCommand("pauseVideo");updatePlayIcon();syncStandbyState();
+ });
+ pipVideo.addEventListener("play",function(){
+  if(pipSyncing||!pipInPiP()||!nowPlaying||playing)return;
+  intendedPlaying=true;playing=true;unmuteAndPlay();updatePlayIcon();syncStandbyState();
+ });
+ pipVideo.addEventListener("enterpictureinpicture",function(){pipEntered()});
+ pipVideo.addEventListener("webkitpresentationmodechanged",function(){
+  if(pipVideo.webkitPresentationMode==="picture-in-picture")pipEntered();
+ });
+}
+function pipEntered(){
+ hidePipTip();
+ var h=document.getElementById("npHint");
+ if(h)h.textContent="Floating \u2014 swipe home and the song keeps playing. Swipe the little window to the edge to hide it.";
+}
 function showPipTip(){
+ if(IS_STANDALONE){
+  pipTip.innerHTML="<b>PiP is blocked in the Home Screen app</b>"+
+   "<ol><li>Open this same iPod page in <b>Safari</b> \u2014 not the Home Screen icon.</li>"+
+   "<li>Play a song and tap the video once for sound.</li>"+
+   "<li>Tap <b>Float (PiP)</b> once.</li>"+
+   "<li>Swipe home. The floating window keeps the song playing \u2014 swipe it to the edge to hide it.</li></ol>"+
+   "Also turn on iPhone Settings &gt; General &gt; Picture in Picture &gt; Start PiP Automatically. Tap to close.";
+ }else{
+  pipTip.innerHTML="<b>One more try</b>"+
+   "<ol><li>Make sure the song is playing with sound \u2014 tap the video once.</li>"+
+   "<li>Tap <b>Float (PiP)</b> again.</li>"+
+   "<li>Or swipe home while it plays.</li></ol>"+
+   "Turn on iPhone Settings &gt; General &gt; Picture in Picture &gt; Start PiP Automatically. Tap to close.";
+ }
  pipTip.classList.add("show");
  var h=document.getElementById("npHint");
- if(h)h.textContent="Swipe home while it plays for PiP. Turn on Settings > General > Picture in Picture > Start PiP Automatically.";
+ if(h)h.textContent=IS_STANDALONE?"Home Screen app blocks PiP \u2014 open this page in Safari, play a song, tap Float (PiP).":"Tap Float (PiP) once, then swipe home to keep it playing.";
 }
 function hidePipTip(){pipTip.classList.remove("show")}
+function tryLocalPip(){
+ if(!ensurePipVideo()){showPipTip();return}
+ try{
+  if(pipVideo.requestPictureInPicture){
+   var req=pipVideo.requestPictureInPicture();
+   if(req&&req.then)req.then(pipEntered,showPipTip);
+   else setTimeout(function(){if(pipInPiP())pipEntered();else showPipTip()},450);
+   return;
+  }
+ }catch(e){}
+ try{
+  if(pipVideo.webkitSetPresentationMode&&(!pipVideo.webkitSupportsPresentationMode||pipVideo.webkitSupportsPresentationMode("picture-in-picture"))){
+   pipVideo.webkitSetPresentationMode("picture-in-picture");
+   setTimeout(function(){if(pipInPiP())pipEntered();else showPipTip()},500);
+   return;
+  }
+ }catch(e){}
+ showPipTip();
+}
 function tryPiP(){
  tick(false);
  if(nowPlaying&&(!playing||!soundOn)){intendedPlaying=true;playing=true;unmuteAndPlay();updatePlayIcon()}
+ /* already floating: tap again to bring it back inline */
  try{
   if(document.pictureInPictureElement&&document.exitPictureInPicture){
    var ex=document.exitPictureInPicture();
    if(ex&&ex.catch)ex.catch(function(){});
    hidePipTip();return;
   }
+  if(pipVideo&&pipVideo.webkitPresentationMode==="picture-in-picture"&&pipVideo.webkitSetPresentationMode){
+   pipVideo.webkitSetPresentationMode("inline");hidePipTip();return;
+  }
+  if(ytFrame.webkitPresentationMode==="picture-in-picture"&&ytFrame.webkitSetPresentationMode){
+   ytFrame.webkitSetPresentationMode("inline");hidePipTip();return;
+  }
+ }catch(e){}
+ /* 1) the YouTube iframe itself, where the browser allows it */
+ try{
   if(ytFrame.requestPictureInPicture){
    var req=ytFrame.requestPictureInPicture();
-   if(req&&req.then)req.then(hidePipTip,showPipTip);else hidePipTip();
-   return;
+   if(req&&req.then){req.then(pipEntered,tryLocalPip);return}
   }
-  if(ytFrame.webkitSetPresentationMode){
+ }catch(e){}
+ try{
+  if(ytFrame.webkitSetPresentationMode&&(!ytFrame.webkitSupportsPresentationMode||ytFrame.webkitSupportsPresentationMode("picture-in-picture"))){
    ytFrame.webkitSetPresentationMode("picture-in-picture");
-   setTimeout(function(){
-    if(ytFrame.webkitPresentationMode!=="picture-in-picture")showPipTip();else hidePipTip();
-   },600);
+   setTimeout(function(){if(pipInPiP())pipEntered();else tryLocalPip()},400);
    return;
   }
  }catch(e){}
- showPipTip();
+ /* 2) our own album-art video, the element iOS actually floats */
+ tryLocalPip();
 }
 pipBtn.addEventListener("click",tryPiP);
 pipTip.addEventListener("click",hidePipTip);
-ytFrame.addEventListener("enterpictureinpicture",hidePipTip);
+ytFrame.addEventListener("enterpictureinpicture",pipEntered);
 function updateMediaSession(){
  if(!("mediaSession" in navigator)||!nowPlaying)return;
  try{
@@ -1009,11 +1137,12 @@ function updatePlayIcon(){
  if(ps)ps.innerHTML=!nowPlaying?"":(playing?'<span class="playIcon"></span>':'<span class="pauseIcon"></span>');
  var hp=document.getElementById("homePlayIcon");
  if(hp)hp.innerHTML=playing?'<span class="pauseIcon"></span>':'<span class="playIcon"></span>';
+ syncPipVideo();
 }
 function hintText(){
  if(nowPlaying&&!nowPlaying.y)return "Could not find this song on YouTube. Skipping.";
  if(!soundOn)return "Tap the video once for sound. Spin the wheel to scrub.";
- return "Spin the wheel to scrub through the song. Ads may play.";
+ return "Tap Float (PiP) once, then swipe home to keep it playing. Spin the wheel to scrub.";
 }
 function updateHint(){
  var h=document.getElementById("npHint");
@@ -1080,7 +1209,7 @@ function setTrack(track,pi,q,qi){
  },2500);
  if(q&&q.length){queue=q;queueIdx=(qi!=null?qi:0)}
  intendedPlaying=true;playing=true;playerCur=0;playerDur=(track.d||0)/1000;resetStandbyProgress();
- hidePipTip();updateMediaSession();updateStandbyTrack();
+ hidePipTip();updateMediaSession();updateStandbyTrack();ensurePipVideo();
  if(track.y){loadVideo(track.y)}
  else{
   errorStreak++;
@@ -1364,7 +1493,7 @@ function renderNP(s){
  updateProgress();
 }
 function renderAbout(s){
- view.innerHTML='<div class="about"><b>iPod</b><br><br>'+PLAYLISTS.length+' playlists, '+allSongs.length+' songs<br><br>This is your Home Screen: tap an app to open it, MENU walks back here. Music is the classic click-wheel iPod. Change the background in Settings, under Wallpaper \u2014 tap Add my photo to use your own photos, they stay saved in My Wallpapers. Calendar shows your synced events with dots on busy days, Messages jumps straight to your iPhone Messages app, and Muse opens the Muse app. Scroll the wheel in a circle, center selects. Tap the tiny magnifier in the top corner to search. Full songs play right here on the screen, on YouTube — ads may play. On iPhone, tap the video once for sound; in Now Playing, spin the wheel in a circle to scrub through the song, and the wheel also pauses, skips, and goes back. Music keeps playing while you use the other apps. Turn your phone sideways while a song plays and standby takes over: a spinning vinyl with the album as its label. Turn it back upright to wake.<br><br>For true full screen: open this page in Safari, tap Share, then Add to Home Screen. Launch it from there and it fills the whole phone.</div>';
+ view.innerHTML='<div class="about"><b>iPod</b><br><br>'+PLAYLISTS.length+' playlists, '+allSongs.length+' songs<br><br>This is your Home Screen: tap an app to open it, MENU walks back here. Music is the classic click-wheel iPod. Change the background in Settings, under Wallpaper \u2014 tap Add my photo to use your own photos, they stay saved in My Wallpapers. Calendar shows your synced events with dots on busy days, Messages jumps straight to your iPhone Messages app, and Muse opens the Muse app. Scroll the wheel in a circle, center selects. Tap the tiny magnifier in the top corner to search. Full songs play right here on the screen, on YouTube — ads may play. On iPhone, tap the video once for sound; in Now Playing, spin the wheel in a circle to scrub through the song, and the wheel also pauses, skips, and goes back. Music keeps playing while you use the other apps. In Now Playing, tap Float (PiP) once, then swipe home and the song keeps playing in a floating window \u2014 swipe that window to the edge to hide it. If you opened this from the Home Screen and PiP is blocked, open the same page in Safari, play a song, and tap Float (PiP) there. Turn your phone sideways while a song plays and standby takes over: a spinning vinyl with the album as its label. Turn it back upright to wake.<br><br>For true full screen: open this page in Safari, tap Share, then Add to Home Screen. Launch it from there and it fills the whole phone.</div>';
 }
 /* ---------- iPod touch Home Screen + apps ----------
    The Home Screen is the root of the navigation stack: tap an icon
