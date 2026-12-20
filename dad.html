@@ -405,7 +405,7 @@ body[data-custom="1"] #centerBtn{background-image:var(--center-bg);background-si
 .homeScreen{position:absolute;inset:0;display:flex;flex-direction:column;background-size:cover;background-position:center;background-repeat:no-repeat;background-color:#0b3d78;color:#fff;overflow:hidden}
 .homeScreen::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.10),transparent 22%,transparent 72%,rgba(0,0,0,.22));pointer-events:none}
 .homeGrid{position:relative;flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,1fr);align-content:start;gap:18px 6px;padding:20px 14px 6px}
-.appIconBtn{border:0;background:none;color:#fff;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px;padding:2px 0;-webkit-tap-highlight-color:transparent}
+.appIconBtn{border:0;background:none;text-decoration:none;color:#fff;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px;padding:2px 0;-webkit-tap-highlight-color:transparent}
 .appIconBtn:active .appGlyph{filter:brightness(.72)}
 .appIconBtn.sel .appGlyph{box-shadow:0 0 0 2.5px #fff,0 5px 14px rgba(0,0,0,.45)}
 .appGlyph{position:relative;width:58px;height:58px;flex:none;border-radius:13px;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,.38),inset 0 0 0 1px rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center}
@@ -414,7 +414,7 @@ body[data-custom="1"] #centerBtn{background-image:var(--center-bg);background-si
 .appLbl{font-size:11.5px;font-weight:600;line-height:1.1;text-shadow:0 1px 4px rgba(0,0,0,.75),0 0 8px rgba(0,0,0,.35);white-space:nowrap}
 .gMusic{background:linear-gradient(160deg,#fc6a5b,#e8262f 58%,#c40f2e)}
 .gPhotos{background:linear-gradient(160deg,#ffffff,#e8e9ee)}
-.gNotes{background:linear-gradient(#f7d54d 0 26%,#fdfdf8 26%)}
+.gMessages{background:linear-gradient(160deg,#6ee86e,#1ec95c 55%,#0aa84f)}
 .gClock{background:linear-gradient(160deg,#2c2c30,#050506)}
 .gCal{background:linear-gradient(160deg,#ffffff,#ececf0);color:#111;flex-direction:column;gap:0}
 .gCal .calDow{font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#e8262f;margin-top:7px;position:relative;z-index:1}
@@ -464,17 +464,6 @@ body[data-custom="1"] #centerBtn{background-image:var(--center-bg);background-si
 .photoBar button{flex:1;border:0;border-radius:11px;padding:12px 4px;font:inherit;font-size:14px;font-weight:800;cursor:pointer;background:rgba(255,255,255,.16);color:#fff}
 .photoBar button.primary{background:#2f6fd6}
 .photoBar button:active{filter:brightness(1.35)}
-/* Notes */
-.noteRow{display:flex;align-items:center;gap:10px;width:100%;border:0;border-bottom:1px solid rgba(128,128,128,.22);background:transparent;color:inherit;font:inherit;text-align:left;padding:13px 16px;cursor:pointer}
-.noteRow:active{background:rgba(128,128,128,.14)}
-.noteRow .nTxt{flex:1;min-width:0}
-.noteRow b{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.noteRow span{display:block;font-size:12.5px;color:#8a8a92;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.noteDel{flex:none;border:0;background:none;color:#e5484d;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;padding:8px 2px}.noteShare{flex:none;border:0;background:none;color:#2f6fd6;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;padding:8px 2px}
-.notesEmpty{padding:44px 28px;text-align:center;color:#8a8a92;font-size:14.5px;line-height:1.55}
-.noteEditorWrap{flex:1;min-height:0;display:flex;flex-direction:column;background:#fdfdf4;background-image:repeating-linear-gradient(transparent 0 30px,rgba(47,111,214,.14) 30px 31px)}
-#noteText{flex:1;min-height:0;width:100%;border:0;background:transparent;resize:none;outline:none;padding:10px 18px 18px;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:17px;line-height:31px;color:#222;user-select:text;-webkit-user-select:text;touch-action:pan-y}
-.noteDate{flex:none;text-align:center;font-size:12px;color:#9a9aa2;padding:9px 0 0}
 /* Clock */
 .clockFaceWrap{display:flex;flex-direction:column;align-items:center;padding:16px 16px 8px}
 .clockDigital{font-size:52px;font-weight:200;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.1;margin-top:14px}
@@ -1375,7 +1364,7 @@ function renderNP(s){
  updateProgress();
 }
 function renderAbout(s){
- view.innerHTML='<div class="about"><b>iPod</b><br><br>'+PLAYLISTS.length+' playlists, '+allSongs.length+' songs<br><br>This is your Home Screen: tap an app to open it, MENU walks back here. Music is the classic click-wheel iPod. Change the background in the Wallpaper app \u2014 tap Add my photo to use your own photos, they stay saved in My Wallpapers. Calendar shows your synced events with dots on busy days, and Notes saves on this iPod with a Share button to send a note to Messages, Mail, or Apple Notes. Scroll the wheel in a circle, center selects. Tap the tiny magnifier in the top corner to search. Full songs play right here on the screen, on YouTube — ads may play. On iPhone, tap the video once for sound; in Now Playing, spin the wheel in a circle to scrub through the song, and the wheel also pauses, skips, and goes back. Music keeps playing while you use the other apps. Turn your phone sideways while a song plays and standby takes over: a spinning vinyl with the album as its label. Turn it back upright to wake.<br><br>For true full screen: open this page in Safari, tap Share, then Add to Home Screen. Launch it from there and it fills the whole phone.</div>';
+ view.innerHTML='<div class="about"><b>iPod</b><br><br>'+PLAYLISTS.length+' playlists, '+allSongs.length+' songs<br><br>This is your Home Screen: tap an app to open it, MENU walks back here. Music is the classic click-wheel iPod. Change the background in the Wallpaper app \u2014 tap Add my photo to use your own photos, they stay saved in My Wallpapers. Calendar shows your synced events with dots on busy days, and Messages jumps straight to your iPhone Messages app. Scroll the wheel in a circle, center selects. Tap the tiny magnifier in the top corner to search. Full songs play right here on the screen, on YouTube — ads may play. On iPhone, tap the video once for sound; in Now Playing, spin the wheel in a circle to scrub through the song, and the wheel also pauses, skips, and goes back. Music keeps playing while you use the other apps. Turn your phone sideways while a song plays and standby takes over: a spinning vinyl with the album as its label. Turn it back upright to wake.<br><br>For true full screen: open this page in Safari, tap Share, then Add to Home Screen. Launch it from there and it fills the whole phone.</div>';
 }
 /* ---------- iPod touch Home Screen + apps ----------
    The Home Screen is the root of the navigation stack: tap an icon
@@ -1482,7 +1471,7 @@ function appGlyph(id){
   for(var i=0;i<8;i++)petals+='<ellipse cx="24" cy="13.5" rx="4.6" ry="9.5" fill="'+cols[i]+'" opacity=".82" transform="rotate('+(i*45)+' 24 24)"/>';
   return '<span class="appGlyph gPhotos"><svg width="40" height="40" viewBox="0 0 48 48" aria-hidden="true">'+petals+'</svg></span>';
  }
- if(id==="notes")return '<span class="appGlyph gNotes"><svg width="36" height="36" viewBox="0 0 48 48" aria-hidden="true"><g stroke="#c9c9cf" stroke-width="2.6" stroke-linecap="round"><line x1="10" y1="24" x2="38" y2="24"/><line x1="10" y1="32" x2="38" y2="32"/><line x1="10" y1="40" x2="29" y2="40"/></g></svg></span>';
+ if(id==="messages")return '<span class="appGlyph gMessages"><svg width="40" height="40" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5c10.5 0 19 7.6 19 17s-8.5 17-19 17c-2 0-4-.3-5.8-.9L8 43l2.4-7.6C7.3 32.5 5 27.6 5 22 5 12.6 13.5 5 24 5z" fill="#fff"/></svg></span>';
  if(id==="clock"){
   var hA=((d.getHours()%12)+d.getMinutes()/60)*30,mA=d.getMinutes()*6;
   return '<span class="appGlyph gClock"><svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19" fill="#fff"/><g stroke="#111" stroke-linecap="round"><line x1="24" y1="24" x2="24" y2="13.5" stroke-width="3.4" transform="rotate('+hA+' 24 24)"/><line x1="24" y1="24" x2="24" y2="9.5" stroke-width="2.4" transform="rotate('+mA+' 24 24)"/></g><circle cx="24" cy="24" r="2.2" fill="#f59e0b"/></svg></span>';
@@ -1498,10 +1487,10 @@ function appGlyph(id){
  return '<span class="appGlyph"></span>';
 }
 var HOME_APPS=[
- {id:"music",label:"Music"},{id:"photos",label:"Photos"},{id:"notes",label:"Notes"},{id:"clock",label:"Clock"},
+ {id:"music",label:"Music"},{id:"photos",label:"Photos"},{id:"messages",label:"Messages"},{id:"clock",label:"Clock"},
  {id:"calendar",label:"Calendar"},{id:"calculator",label:"Calculator"},{id:"wallpaper",label:"Wallpaper"},{id:"settings",label:"Settings"}
 ];
-var DOCK_APPS=["music","photos","notes","settings"];
+var DOCK_APPS=["music","photos","messages","settings"];
 function appLabel(id){for(var i=0;i<HOME_APPS.length;i++)if(HOME_APPS[i].id===id)return HOME_APPS[i].label;return id}
 function homeScreen(sel){return{kind:"home",title:"",sel:sel||0}}
 function openApp(id){
@@ -1509,7 +1498,7 @@ function openApp(id){
  if(id==="music"){push(mainMenu());return}
  if(id==="settings"){push(settingsMenu());return}
  if(id==="photos"){push({kind:"app",app:"photos",title:"Photos",sel:0,detail:null});return}
- if(id==="notes"){push({kind:"app",app:"notes",title:"Notes",sel:0,noteId:null});return}
+ if(id==="messages"){window.location.href="sms:";return}
  if(id==="clock"){push({kind:"app",app:"clock",title:"Clock",sel:0,tab:"clock"});return}
  if(id==="calendar"){var n=new Date();push({kind:"app",app:"calendar",title:"Calendar",sel:0,y:n.getFullYear(),m:n.getMonth(),picked:n.toDateString()});return}
  if(id==="calculator"){push({kind:"app",app:"calculator",title:"Calculator",sel:18});return}
@@ -1517,8 +1506,9 @@ function openApp(id){
 }
 function wallpaperScreen(){var items=wallpaperItems(),sel=0;for(var i=0;i<items.length;i++)if(items[i].value===wallpaper)sel=i;return{kind:"app",app:"wallpaper",title:"Wallpaper",sel:sel,msg:"",confirmDelete:null}}
 function homeIconBtn(app,i,sel,dock){
- return '<button type="button" class="appIconBtn'+(i===sel?" sel":"")+'" data-app="'+app.id+'" data-i="'+i+'" aria-label="Open '+app.label+'">'
-  +appGlyph(app.id)+(dock?"":'<span class="appLbl">'+app.label+"</span>")+"</button>";
+ var inner=appGlyph(app.id)+(dock?"":'<span class="appLbl">'+app.label+"</span>");
+ if(app.id==="messages")return '<a href="sms:" class="appIconBtn'+(i===sel?" sel":"")+'" data-app="messages" data-i="'+i+'" aria-label="Open Messages">'+inner+"</a>";
+ return '<button type="button" class="appIconBtn'+(i===sel?" sel":"")+'" data-app="'+app.id+'" data-i="'+i+'" aria-label="Open '+app.label+'">'+inner+"</button>";
 }
 function renderHome(s){
  var grid=HOME_APPS.map(function(a,i){return homeIconBtn(a,i,s.sel,false)}).join("");
@@ -1541,7 +1531,7 @@ function renderHome(s){
   +'<div class="homeDock">'+dock+'</div></div>';
  applyWallpaperTo(document.getElementById("homeScreen"));
  view.querySelectorAll(".appIconBtn").forEach(function(b){
-  b.addEventListener("click",function(){s.sel=+b.dataset.i;openApp(b.dataset.app)});
+  b.addEventListener("click",function(){s.sel=+b.dataset.i;if(b.dataset.app==="messages"){tick(true);return}openApp(b.dataset.app)});
  });
  var mp=document.getElementById("miniPlay");
  if(mp){
@@ -1594,124 +1584,6 @@ function renderPhotos(s){
  sc.addEventListener("scroll",function(){s._scroll=sc.scrollTop});
  view.querySelectorAll(".photoCell").forEach(function(c){
   c.addEventListener("click",function(){tick(true);s.sel=+c.dataset.i;s.detail=s.sel;render()});
- });
-}
-/* ---- Notes ---- */
-function loadNotes(){
- try{
-  var n=JSON.parse(localStorage.getItem("ipod-notes")||"[]");
-  return Array.isArray(n)?n.filter(function(x){return x&&typeof x.text==="string"}):[];
- }catch(e){return[]}
-}
-var notes=loadNotes();
-function saveNotes(){try{localStorage.setItem("ipod-notes",JSON.stringify(notes))}catch(e){}}
-function noteTitle(text){
- var lines=text.split("\n");
- for(var i=0;i<lines.length;i++)if(lines[i].trim())return lines[i].trim().slice(0,60);
- return "New Note";
-}
-function noteDate(ts){
- var d=new Date(ts),now=new Date();
- var sameDay=d.toDateString()===now.toDateString();
- var time=(d.getHours()%12||12)+":"+("0"+d.getMinutes()).slice(-2)+" "+(d.getHours()<12?"AM":"PM");
- return sameDay?time:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][d.getMonth()]+" "+d.getDate()+", "+d.getFullYear();
-}
-function copyNoteText(text,done){
- function fallback(){
-  try{
-   var ta=document.createElement("textarea");
-   ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
-   document.body.appendChild(ta);ta.focus();ta.select();
-   var ok=document.execCommand("copy");
-   document.body.removeChild(ta);done(!!ok);
-  }catch(e){done(false)}
- }
- if(navigator.clipboard&&navigator.clipboard.writeText){
-  navigator.clipboard.writeText(text).then(function(){done(true)},fallback);
- }else fallback();
-}
-function shareNote(note,btn,foot){
- tick(true);
- var text=(note.text||"").trim();
- if(!text){if(foot)foot.textContent="Write something first, then share it.";return}
- var title=noteTitle(note.text);
- function copied(ok){
-  if(btn){var old=btn.textContent;btn.textContent=ok?"Copied":"Copy failed";
-   setTimeout(function(){if(document.body.contains(btn))btn.textContent=old},1600)}
-  if(foot)foot.textContent=ok?"Copied — paste it anywhere, including Apple Notes.":"Could not copy here. Select the text and copy it by hand.";
- }
- if(navigator.share){
-  navigator.share({title:title,text:note.text}).then(function(){
-   if(foot)foot.textContent="Shared.";
-  },function(err){
-   if(err&&err.name==="AbortError")return; /* user closed the share sheet */
-   copyNoteText(note.text,copied);
-  });
- }else copyNoteText(note.text,copied);
-}
-function pruneEmptyNotes(){
- var before=notes.length;
- notes=notes.filter(function(n){return n.text.trim()});
- if(notes.length!==before)saveNotes();
-}
-function renderNotes(s){
- if(s.noteId!=null){
-  var note=null;
-  for(var i=0;i<notes.length;i++)if(notes[i].id===s.noteId)note=notes[i];
-  if(note){
-   view.innerHTML='<div class="appSheet"><div class="appHead"><button type="button" class="headBtn" id="noteBack">&#8249; Notes</button><h2></h2>'
-    +'<button type="button" class="headBtn" id="noteShare">Share</button>'
-    +'<button type="button" class="headBtn" id="noteDone">Done</button></div>'
-    +'<div class="noteEditorWrap"><div class="noteDate">'+noteDate(note.updated)+'</div>'
-    +'<textarea id="noteText" placeholder="Start writing..." aria-label="Note text"></textarea></div>'
-    +'<div class="appFoot" id="noteFoot">Saved on this iPod as you type. Share sends it to Messages, Mail, or Apple Notes.</div></div>';
-   var ta=document.getElementById("noteText");
-   ta.value=note.text;
-   ta.addEventListener("input",function(){note.text=ta.value;note.updated=Date.now();saveNotes()});
-   var back=function(){tick(true);pruneEmptyNotes();s.noteId=null;render()};
-   document.getElementById("noteBack").addEventListener("click",back);
-   document.getElementById("noteDone").addEventListener("click",back);
-   document.getElementById("noteShare").addEventListener("click",function(){
-    shareNote(note,this,document.getElementById("noteFoot"));
-   });
-   return;
-  }
-  s.noteId=null;
- }
- var rows=notes.slice().sort(function(a,b){return b.updated-a.updated}).map(function(n){
-  var rest=n.text.split("\n").slice(1).join(" ").trim();
-  return '<div class="noteRow" data-id="'+n.id+'" role="button" tabindex="0" aria-label="Open note '+esc(noteTitle(n.text))+'"><div class="nTxt"><b>'+esc(noteTitle(n.text))+'</b><span>'+noteDate(n.updated)+(rest?" &middot; "+esc(rest.slice(0,70)):"")+'</span></div>'
-   +'<button type="button" class="noteShare" data-share="'+n.id+'" aria-label="Share note">Share</button>'
-   +'<button type="button" class="noteDel" data-del="'+n.id+'" aria-label="Delete note">Delete</button></div>';
- }).join("");
- view.innerHTML='<div class="appSheet"><div class="appHead"><h2>Notes</h2><button type="button" class="headBtn" id="noteNew" aria-label="New note"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button></div>'
-  +'<div class="appScroll">'+(rows||'<div class="notesEmpty">No notes yet.<br>Tap the pencil to write your first one.</div>')+'</div>'
-  +'<div class="appFoot">'+notes.length+(notes.length===1?" note":" notes")+' &middot; MENU goes Home</div></div>';
- document.getElementById("noteNew").addEventListener("click",function(){
-  tick(true);
-  var n={id:Date.now(),text:"",updated:Date.now()};
-  notes.unshift(n);saveNotes();s.noteId=n.id;render();
-  var ta=document.getElementById("noteText");if(ta)ta.focus();
- });
- view.querySelectorAll(".noteRow").forEach(function(r){
-  r.addEventListener("click",function(e){
-   if(e.target.closest("[data-del]")||e.target.closest("[data-share]"))return;
-   tick(true);s.noteId=+r.dataset.id;render();
-  });
- });
- view.querySelectorAll("[data-share]").forEach(function(b){
-  b.addEventListener("click",function(){
-   var n=null;
-   for(var i=0;i<notes.length;i++)if(notes[i].id===+b.dataset.share)n=notes[i];
-   if(n)shareNote(n,b,null);
-  });
- });
- view.querySelectorAll("[data-del]").forEach(function(b){
-  b.addEventListener("click",function(){
-   tick(true);
-   notes=notes.filter(function(n){return n.id!==+b.dataset.del});
-   saveNotes();render();
-  });
  });
 }
 /* ---- Clock: time, stopwatch, timer ---- */
@@ -2277,7 +2149,6 @@ function renderWallpaper(s){
 }
 function renderApp(s){
  if(s.app==="photos")renderPhotos(s);
- else if(s.app==="notes")renderNotes(s);
  else if(s.app==="clock")renderClock(s);
  else if(s.app==="calendar")renderCalendar(s);
  else if(s.app==="calculator")renderCalculator(s);
@@ -2312,17 +2183,6 @@ function appActivate(s){
   var k=CALC_KEYS[Math.min(CALC_KEYS.length-1,Math.max(0,s.sel||0))];
   if(k){calcKey(k[0]);render()}
   return;
- }
- if(s.app==="notes"){
-  if(s.noteId!=null){pruneEmptyNotes();s.noteId=null;render();return}
-  if(notes.length){
-   var newest=notes.slice().sort(function(a,b){return b.updated-a.updated})[0];
-   s.noteId=newest.id;render();
-  }else{
-   var nn={id:Date.now(),text:"",updated:Date.now()};
-   notes.unshift(nn);saveNotes();s.noteId=nn.id;render();
-   var ta=document.getElementById("noteText");if(ta)ta.focus();
-  }
  }
 }
 function appMove(s,dir){
@@ -2364,12 +2224,6 @@ function appMove(s,dir){
   var j=Math.min(2,Math.max(0,i+dir));
   if(j!==i){tick(false);s.tab=tabs[j];render()}
   return;
- }
- if(s.app==="notes"){
-  var ta=document.getElementById("noteText");
-  if(ta){ta.scrollTop+=dir*90;return}
-  var sc=view.querySelector(".appScroll");
-  if(sc)sc.scrollTop+=dir*90;
  }
 }
 /* screens */
@@ -2701,7 +2555,7 @@ function renderTheme(s){
 function confirmScreen(){return{kind:"confirm",title:"Reset Settings",sel:0}}
 function renderConfirm(s){
  view.innerHTML='<div class="confirm"><h2>Reset everything?</h2>'
-  +"<p>Theme, wallpaper, app icon, haptics, and click sound go back to the defaults — Chrome theme, Aqua wallpaper, Classic wheel, Black vinyl, Black icon, haptics and sound on. Your music and notes do not change.</p>"
+  +"<p>Theme, wallpaper, app icon, haptics, and click sound go back to the defaults — Chrome theme, Aqua wallpaper, Classic wheel, Black vinyl, Black icon, haptics and sound on. Your music does not change.</p>"
   +'<div class="confirmBtns">'
   +'<button type="button" data-c="0" class="'+(s.sel===0?"sel":"")+'">Cancel</button>'
   +'<button type="button" data-c="1" class="danger'+(s.sel===1?" sel":"")+'">Reset to Default</button>'
