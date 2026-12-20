@@ -293,7 +293,255 @@ var PLAYLISTS=(function(){
   var ph={t:'Paste a playlist link to start',a:'Tap your avatar, top left',d:180000,u:'',y:'',c:''};
   return [0,1,2,3,4,5].map(function(i){return {name:i===0?'Add your music':'Waiting for playlists',url:'',tracks:[ph]};});
 })();
-/* data helpers *//* data helpers */
+var PALETTES=[["#e0483f","#7d1410"],["#2456a0","#0e2c5c"],["#2f7d3c","#14401d"],["#8a63c9","#3d216e"],["#e2739f","#8c2f57"],["#d98a2b","#7d4a0d"],["#1f8a8c","#0c4547"],["#44484f","#14161a"],["#c9a227","#6e5607"],["#5b7fae","#263e5c"],["#a03d63","#521a30"],["#3f7d5a","#173d2a"],["#6b4a2f","#33200f"],["#2b4acb","#101f63"],["#8c2f2f","#451212"],["#527a2b","#263d0f"]];
+function cover(i){var p=PALETTES[i%PALETTES.length];return "linear-gradient(150deg,"+p[0]+","+p[1]+")"}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function fmt(ms){var s=Math.round(ms/1000);return Math.floor(s/60)+":"+("0"+(s%60)).slice(-2)}
+/* settings + fully customizable theme.
+   A theme is a finish (chrome/gradient/solid), a wheel style, a screen
+   font, and a color for every part. Presets fill all of it in (Classic
+   wheel); changing anything by hand makes it Custom. The wheel style
+   only changes how the wheel/center colors are rendered, so those
+   colors stay customizable under every style. Saved in localStorage. */
+var COLOR_KEYS=["body","body2","wheel","center","screen","text","accent","accentText","status","statusText","wheelText"];
+var WHEEL_STYLES=["classic","chrome","matte","glossy","ring","dots","vinyl"];
+function P(id,label,finish,font,body,body2,wheel,center,screen,text,accent,accentText,status,statusText,wheelText){
+ return{id:id,label:label,theme:{preset:id,finish:finish,wheelStyle:"classic",font:font,colors:{body:body,body2:body2,wheel:wheel,center:center,screen:screen,text:text,accent:accent,accentText:accentText,status:status,statusText:statusText,wheelText:wheelText}}};
+}
+var THEME_PRESETS=[
+ P("chrome","Chrome","chrome","classic","#c9d1d8","#7e8891","#c3ccd3","#d7dde3","#ffffff","#111111","#2f6fd6","#ffffff","#d9dde2","#222222","#5d646c"),
+ P("black","Black","gradient","classic","#2c2c30","#101012","#26262a","#333338","#ffffff","#111111","#2f6fd6","#ffffff","#d9dde2","#222222","#b9bcc2"),
+ P("white","White","gradient","classic","#f4f4f6","#dcdde0","#eef0f2","#ffffff","#ffffff","#111111","#2f6fd6","#ffffff","#d9dde2","#222222","#8a8f96"),
+ P("silver","Silver","gradient","classic","#dfe2e5","#b8bcc0","#c9ccd0","#e8eaec","#ffffff","#111111","#2f6fd6","#ffffff","#d9dde2","#222222","#6d7278"),
+ P("red","Red","gradient","classic","#c1272d","#8f161c","#f2f2f4","#ffffff","#ffffff","#1a1112","#c1272d","#ffffff","#f3d9da","#5c1013","#8a8f96"),
+ P("blue","Blue","gradient","classic","#2b5ea7","#1a4484","#eef0f2","#ffffff","#ffffff","#101820","#2456a0","#ffffff","#d7e3f2","#173a66","#7d8794"),
+ P("green","Green","gradient","classic","#358544","#22622e","#eef0f2","#ffffff","#ffffff","#101a12","#2f7d3c","#ffffff","#d9ecdd","#1d4a27","#7d8a7f"),
+ P("pink","Pink","gradient","classic","#e98bb4","#c95583","#fff0f5","#ffffff","#ffffff","#241118","#d14d85","#ffffff","#fbe3ee","#6e2443","#b06a87"),
+ P("purple","Purple","gradient","classic","#6d47b8","#4a2f86","#efe9fa","#ffffff","#ffffff","#171126","#5f3da3","#ffffff","#e2d8f5","#3d216e","#8a7aa8"),
+ P("midnight","Midnight","gradient","classic","#17181c","#050506","#232329","#2e2e35","#101114","#f2f2f4","#3b82f6","#ffffff","#1d1e22","#f2f2f4","#a7abb3"),
+ P("mono","Mono LCD","gradient","mono","#b9c9a4","#93a97c","#c8d6b8","#dbe8ca","#c8d6b8","#1d2a16","#2c4420","#d8e8c4","#b3c69b","#1d2a16","#44543a"),
+ P("sepia","Sepia","gradient","serif","#e8d9bd","#cbb489","#f0e4cb","#faf2e2","#f4ead8","#3a2c1c","#9a6c33","#fff8ec","#e4d3b4","#3a2c1c","#8a7350"),
+ P("sunset","Sunset","gradient","classic","#f08a4b","#c93b6e","#2b2135","#3a2c47","#fff7f0","#331c22","#e05260","#ffffff","#fde3d3","#6e2b1f","#d8c9e8"),
+ P("ocean","Ocean","gradient","classic","#1f8a8c","#0c4547","#e6f4f4","#ffffff","#f2fbfb","#0d2f30","#12808a","#ffffff","#d3ecec","#0c4547","#6d8a8b")
+];
+function presetById(id){for(var i=0;i<THEME_PRESETS.length;i++)if(THEME_PRESETS[i].id===id)return THEME_PRESETS[i];return null}
+function clone(o){return JSON.parse(JSON.stringify(o))}
+var DEFAULT_SETTINGS={body:"chrome",wheel:"chrome",screen:"classic",icon:"black",haptics:true,sound:true,theme:clone(THEME_PRESETS[0].theme)};
+var settings=clone(DEFAULT_SETTINGS);
+function isHex(v){return typeof v==="string"&&/^#[0-9a-fA-F]{6}$/.test(v)}
+function sanitizeTheme(th){
+ if(!th||typeof th!=="object"||!th.colors)return null;
+ var out=clone(DEFAULT_SETTINGS.theme);
+ if(["chrome","gradient","solid"].indexOf(th.finish)>-1)out.finish=th.finish;
+ if(WHEEL_STYLES.indexOf(th.wheelStyle)>-1)out.wheelStyle=th.wheelStyle;
+ if(["classic","mono","serif","rounded"].indexOf(th.font)>-1)out.font=th.font;
+ COLOR_KEYS.forEach(function(k){if(isHex(th.colors[k]))out.colors[k]=th.colors[k].toLowerCase()});
+ out.preset=presetById(th.preset)?th.preset:"custom";
+ return out;
+}
+/* migrate the old body/wheel/screen picks into a custom theme */
+function legacyTheme(sv){
+ var bodies={white:["#ececee","#dcdde0"],black:["#2c2c30","#101012"],chrome:["#c9d1d8","#7e8891"],silver:["#dfe2e5","#b8bcc0"],red:["#c1272d","#8f161c"],blue:["#2b5ea7","#1a4484"],green:["#358544","#22622e"],pink:["#e98bb4","#c95583"],purple:["#6d47b8","#4a2f86"]};
+ var wheels={white:["#eef0f2","#ffffff","#8a8f96"],black:["#26262a","#333338","#b9bcc2"],chrome:["#c3ccd3","#d7dde3","#5d646c"],silver:["#c9ccd0","#e8eaec","#6d7278"]};
+ var screens={classic:["#ffffff","#111111","#2f6fd6","#ffffff","#d9dde2","#222222","classic"],dark:["#101114","#f2f2f4","#2456c4","#ffffff","#17181b","#f2f2f4","classic"],mono:["#c8d6b8","#1d2a16","#2c4420","#d8e8c4","#b3c69b","#1d2a16","mono"],sepia:["#f4ead8","#3a2c1c","#9a6c33","#ffffff","#e4d3b4","#3a2c1c","serif"]};
+ var b=bodies[sv.body]||bodies.chrome,w=wheels[sv.wheel],sc=screens[sv.screen]||screens.classic;
+ if(!w)w=[b[0],b[0],"#ffffff"]; /* wheel "match" */
+ return{preset:"custom",finish:(sv.body==="chrome"||sv.wheel==="chrome")?"chrome":"gradient",wheelStyle:"classic",font:sc[6],
+  colors:{body:b[0],body2:b[1],wheel:w[0],center:w[1],screen:sc[0],text:sc[1],accent:sc[2],accentText:sc[3],status:sc[4],statusText:sc[5],wheelText:w[2]}};
+}
+try{
+ var saved=JSON.parse(localStorage.getItem("ipod-settings")||"null");
+ if(saved){
+  ["body","wheel","screen","icon"].forEach(function(k){if(typeof saved[k]==="string")settings[k]=saved[k]});
+  ["haptics","sound"].forEach(function(k){if(typeof saved[k]==="boolean")settings[k]=saved[k]});
+  var st=sanitizeTheme(saved.theme);
+  if(st)settings.theme=st;
+  else if(saved.body!=="chrome"||saved.wheel!=="chrome"||saved.screen!=="classic")settings.theme=legacyTheme(saved);
+ }
+}catch(e){}
+matchPreset();
+function saveSettings(){try{localStorage.setItem("ipod-settings",JSON.stringify(settings))}catch(e){}}
+function shade(hex,amt){ /* amt -100..100: darken..lighten */
+ var n=parseInt(hex.slice(1),16),r=n>>16&255,g=n>>8&255,b=n&255,t=amt<0?0:255,p=Math.abs(amt)/100;
+ function f(v){return Math.round((t-v)*p+v)}
+ return "#"+((1<<24)+(f(r)<<16)+(f(g)<<8)+f(b)).toString(16).slice(1);
+}
+var SCREEN_FONTS={classic:'"Helvetica Neue",Helvetica,Arial,sans-serif',mono:'"Courier New",Courier,monospace',serif:'Georgia,"Times New Roman",serif',rounded:'ui-rounded,"SF Pro Rounded","Helvetica Neue",sans-serif'};
+function lum(hex){var n=parseInt(hex.slice(1),16);return (0.299*(n>>16&255)+0.587*(n>>8&255)+0.114*(n&255))/255}
+/* How the wheel + center colors render under each wheel style.
+   Classic follows the theme finish, exactly as before; the other
+   styles ignore finish and restyle the same two colors. Radial stop
+   percentages run to the farthest corner, so the visible edge of a
+   circle sits at ~70.7% — the Ring/Vinyl stops are figured from that. */
+var WHEEL_SHADOW="0 2px 8px rgba(0,0,0,.28),inset 0 1px 2px rgba(255,255,255,.7),inset 0 -2px 5px rgba(0,0,0,.18)";
+var CENTER_SHADOW="inset 0 1px 3px rgba(255,255,255,.9),inset 0 -3px 7px rgba(0,0,0,.2),0 1px 4px rgba(0,0,0,.25)";
+function wheelStyleBg(style,th){
+ var c=th.colors,w=c.wheel,ct=c.center;
+ var out={wheel:"",center:"",wheelSize:"auto",centerSize:"auto",wheelShadow:WHEEL_SHADOW,centerShadow:CENTER_SHADOW};
+ if(style==="chrome"){
+  out.wheel="radial-gradient(circle at 50% 50%,rgba(255,255,255,.28),rgba(0,0,0,0) 46%,rgba(0,0,0,.22) 70%),"
+   +"conic-gradient(from 210deg,"+shade(w,72)+","+shade(w,-22)+" 16%,"+shade(w,58)+" 34%,"+shade(w,-38)+" 52%,"+shade(w,44)+" 70%,"+shade(w,-12)+" 86%,"+shade(w,72)+")";
+  out.center="radial-gradient(circle at 40% 32%,rgba(255,255,255,.55),rgba(255,255,255,0) 52%),"
+   +"conic-gradient(from 30deg,"+shade(ct,66)+","+shade(ct,-20)+" 22%,"+shade(ct,50)+" 42%,"+shade(ct,-32)+" 62%,"+shade(ct,38)+" 82%,"+shade(ct,66)+")";
+ }else if(style==="matte"){
+  out.wheel="linear-gradient(160deg,"+shade(w,5)+","+shade(w,-5)+")";
+  out.center="linear-gradient(160deg,"+shade(ct,4)+","+shade(ct,-6)+")";
+  out.wheelShadow="0 1px 4px rgba(0,0,0,.22),inset 0 0 0 1px rgba(0,0,0,.09)";
+  out.centerShadow="inset 0 0 0 1px rgba(0,0,0,.10),0 1px 2px rgba(0,0,0,.18)";
+ }else if(style==="glossy"){
+  out.wheel="radial-gradient(ellipse 92% 56% at 50% -4%,rgba(255,255,255,.78),rgba(255,255,255,.16) 46%,rgba(255,255,255,0) 62%),"
+   +"radial-gradient(circle at 38% 30%,"+shade(w,40)+","+w+" 56%,"+shade(w,-22)+")";
+  out.center="radial-gradient(ellipse 88% 58% at 50% -6%,rgba(255,255,255,.9),rgba(255,255,255,.2) 48%,rgba(255,255,255,0) 64%),"
+   +"radial-gradient(circle at 40% 34%,"+shade(ct,46)+","+ct+" 60%,"+shade(ct,-18)+")";
+ }else if(style==="ring"){
+  /* transparent middle: the body shows through between center and band */
+  out.wheel="radial-gradient(circle at 50% 50%,rgba(0,0,0,0) 0 42.5%,rgba(255,255,255,.55) 43%,"
+   +shade(w,28)+" 44.5%,"+w+" 56%,"+shade(w,-20)+" 69%,"+shade(w,-26)+" 70.7%)";
+  out.center="radial-gradient(circle at 40% 34%,"+shade(ct,42)+","+ct+" 60%,"+shade(ct,-16)+")";
+  out.wheelShadow="0 2px 8px rgba(0,0,0,.28)";
+ }else if(style==="dots"){
+  var dot=lum(w)>0.55?shade(w,-44):shade(w,50);
+  out.wheel="radial-gradient(circle,"+dot+" 0 30%,rgba(0,0,0,0) 33%),"
+   +"radial-gradient(circle at 38% 32%,"+shade(w,26)+","+w+" 58%,"+shade(w,-12)+")";
+  out.wheelSize="10% 10%,auto";
+  out.center="radial-gradient(circle at 40% 34%,"+shade(ct,42)+","+ct+" 62%,"+shade(ct,-14)+")";
+ }else if(style==="vinyl"){
+  var base=shade(w,-26),groove=shade(w,-44),ridge=shade(w,-13);
+  out.wheel="conic-gradient(from 205deg,rgba(255,255,255,0),rgba(255,255,255,.16) 11%,rgba(255,255,255,0) 23%,rgba(255,255,255,0) 54%,rgba(255,255,255,.11) 67%,rgba(255,255,255,0) 79%),"
+   +"repeating-radial-gradient(circle at 50% 50%,"+base+" 0 2.1%,"+groove+" 2.1% 2.9%,"+ridge+" 2.9% 3.4%)";
+  /* center becomes the record label, in the center color, with a hole */
+  out.center="radial-gradient(circle at 50% 50%,"+shade(ct,-58)+" 0 8%,rgba(255,255,255,.35) 8.8% 10%,"
+   +ct+" 11% 56%,"+shade(ct,-24)+" 57% 60%,"+ct+" 61% 68%,"+shade(ct,-18)+" 70.7%)";
+  out.centerShadow="inset 0 0 0 1px rgba(0,0,0,.16),0 1px 3px rgba(0,0,0,.3)";
+ }else{ /* classic: follow the finish, as the wheel always has */
+  if(th.finish==="solid"){
+   out.wheel="linear-gradient("+w+","+w+")";out.center="linear-gradient("+ct+","+ct+")";
+  }else if(th.finish==="chrome"){
+   out.wheel="conic-gradient(from 210deg,"+shade(w,66)+","+shade(w,-14)+" 18%,"+shade(w,52)+" 36%,"+shade(w,-30)+" 54%,"+shade(w,38)+" 72%,"+shade(w,-6)+" 88%,"+shade(w,66)+")";
+   out.center="radial-gradient(circle at 40% 34%,"+shade(ct,70)+","+ct+" 55%,"+shade(ct,-26)+")";
+  }else{
+   out.wheel="radial-gradient(circle at 38% 32%,"+shade(w,34)+","+w+" 58%,"+shade(w,-16)+")";
+   out.center="radial-gradient(circle at 40% 34%,"+shade(ct,42)+","+ct+" 62%,"+shade(ct,-14)+")";
+  }
+ }
+ return out;
+}
+function applyTheme(){
+ var th=settings.theme,c=th.colors,root=document.documentElement.style;
+ COLOR_KEYS.forEach(function(k){root.setProperty("--t-"+k.replace(/([A-Z])/g,"-$1").toLowerCase(),c[k])});
+ var deviceBg,statusBg,screenBg,selBg;
+ if(th.finish==="solid"){
+  deviceBg="linear-gradient("+c.body+","+c.body+")";statusBg=c.status;screenBg=c.screen;selBg=c.accent;
+ }else if(th.finish==="chrome"){
+  deviceBg="linear-gradient(115deg,"+shade(c.body,72)+" 0%,"+c.body+" 22%,"+shade(c.body,58)+" 40%,"+c.body2+" 58%,"+shade(c.body,42)+" 76%,"+shade(c.body2,18)+" 100%)";
+  statusBg="linear-gradient("+shade(c.status,62)+","+c.status+")";
+  screenBg="linear-gradient("+shade(c.screen,10)+","+c.screen+" 42%)";
+  selBg="linear-gradient("+shade(c.accent,34)+","+shade(c.accent,-8)+")";
+ }else{
+  deviceBg="linear-gradient(180deg,"+shade(c.body,26)+" 0%,"+c.body+" 52%,"+c.body2+" 100%)";
+  statusBg="linear-gradient("+shade(c.status,44)+","+c.status+")";
+  screenBg="linear-gradient("+shade(c.screen,8)+","+c.screen+" 42%)";
+  selBg="linear-gradient("+shade(c.accent,30)+","+shade(c.accent,-6)+")";
+ }
+ var wb=wheelStyleBg(th.wheelStyle,th);
+ root.setProperty("--device-bg",deviceBg);root.setProperty("--wheel-bg",wb.wheel);
+ root.setProperty("--wheel-bg-size",wb.wheelSize);root.setProperty("--wheel-shadow",wb.wheelShadow);
+ root.setProperty("--center-bg",wb.center);root.setProperty("--center-bg-size",wb.centerSize);
+ root.setProperty("--center-shadow",wb.centerShadow);root.setProperty("--status-bg",statusBg);
+ root.setProperty("--screen-bg",screenBg);root.setProperty("--sel-bg",selBg);
+ root.setProperty("--screen-font",SCREEN_FONTS[th.font]||SCREEN_FONTS.classic);
+ document.body.dataset.custom="1";
+ /* paint the full gradient on html+body so it covers the safe areas too;
+    backgroundImage (not the shorthand) keeps the fixed 100lvh sizing in CSS */
+ document.documentElement.style.backgroundImage=deviceBg;
+ document.body.style.backgroundImage=deviceBg;
+ /* theme-color can only be one solid color: use the gradient's top-edge
+    color so the status-bar area blends into the theme */
+ var edge=th.finish==="solid"?c.body:(th.finish==="chrome"?shade(c.body,58):shade(c.body,26));
+ document.getElementById("themeColor").setAttribute("content",edge);
+}
+function matchPreset(){
+ var th=settings.theme;th.preset="custom";
+ for(var i=0;i<THEME_PRESETS.length;i++){
+  var p=THEME_PRESETS[i].theme;
+  if(p.finish!==th.finish||p.font!==th.font||p.wheelStyle!==th.wheelStyle)continue;
+  var same=true;
+  for(var j=0;j<COLOR_KEYS.length;j++)if(p.colors[COLOR_KEYS[j]]!==th.colors[COLOR_KEYS[j]]){same=false;break}
+  if(same){th.preset=THEME_PRESETS[i].id;break}
+ }
+}
+function themeLabel(){var p=presetById(settings.theme.preset);return p?p.label:"Custom"}
+
+/* app icon variants: minimal black/chrome, drawn on canvas so the
+   preview, favicon, apple-touch-icon and manifest all match */
+var ICON_VARIANTS=[
+ {id:"black",label:"Black",sub:"Black background, chrome iPod",bg:["#26262b","#050506"],body:["#f4f6f8","#9aa3ab"],detail:"#0a0a0c",glyph:"#e8ecef",theme:"#050506"},
+ {id:"chrome",label:"Chrome",sub:"Chrome background, black iPod",bg:["#f6f8fa","#8f979f"],body:["#2c2c30","#050506"],detail:["#eef1f4","#aeb6bd"],glyph:"#0a0a0c",theme:"#c9d1d8"},
+ {id:"clearLight",label:"Clear Light",sub:"No background, light iPod",bg:null,body:["#f4f6f8","#9aa3ab"],detail:"#0a0a0c",glyph:"#e8ecef",theme:"#0a0a0c"},
+ {id:"clearDark",label:"Clear Dark",sub:"No background, black iPod",bg:null,body:["#2c2c30","#050506"],detail:["#eef1f4","#aeb6bd"],glyph:"#0a0a0c",theme:"#f2f2f2"},
+ {id:"mono",label:"Monochrome",sub:"Flat white, for tinted icons",bg:null,body:"#ffffff",detail:"#000000",glyph:"#ffffff",theme:"#000000"}
+];
+function iconVariant(id){for(var i=0;i<ICON_VARIANTS.length;i++)if(ICON_VARIANTS[i].id===id)return ICON_VARIANTS[i];return ICON_VARIANTS[0]}
+var iconCache={};
+function iconData(id,size){
+ var key=id+"@"+size;if(iconCache[key])return iconCache[key];
+ var v=iconVariant(id),c=document.createElement("canvas");c.width=c.height=size;
+ var x=c.getContext("2d");x.scale(size/512,size/512);
+ function fill(spec,y0,y1){if(!spec)return null;if(typeof spec==="string")return spec;var g=x.createLinearGradient(0,y0,512,y1);g.addColorStop(0,spec[0]);g.addColorStop(1,spec[1]);return g}
+ function rr(a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()}
+ if(v.bg){x.fillStyle=fill(v.bg,0,512);x.fillRect(0,0,512,512)}
+ var bodyFill=fill(v.body,56,456),detailFill=fill(v.detail,88,410);
+ x.fillStyle=bodyFill;rr(156,56,200,400,36);x.fill();
+ x.fillStyle=detailFill;rr(182,88,148,132,10);x.fill();
+ x.fillStyle=v.glyph;
+ [[198,116,92],[198,146,62],[198,176,78]].forEach(function(b){rr(b[0],b[1],b[2],11,5.5);x.fill()});
+ x.fillStyle=detailFill;x.beginPath();x.arc(256,332,78,0,7);x.fill();
+ x.fillStyle=bodyFill;x.beginPath();x.arc(256,332,27,0,7);x.fill();
+ x.fillStyle=v.glyph;x.font="700 17px Helvetica,Arial,sans-serif";x.textAlign="center";x.textBaseline="middle";
+ try{x.letterSpacing="3px"}catch(e){}
+ x.fillText("MENU",256,282);
+ function tri(cx,cy,dir){x.beginPath();x.moveTo(cx+9*dir,cy-9);x.lineTo(cx+9*dir,cy+9);x.lineTo(cx-9*dir,cy);x.closePath();x.fill()}
+ x.fillRect(186,323,4,18);tri(202,332,1);tri(220,332,1);
+ tri(292,332,-1);tri(310,332,-1);x.fillRect(322,323,4,18);
+ tri(240,382,-1);x.fillRect(254,373,5,18);x.fillRect(264,373,5,18);
+ return iconCache[key]=c.toDataURL("image/png");
+}
+function applyAppIcon(){
+ var v=iconVariant(settings.icon);settings.icon=v.id;
+ document.querySelectorAll('link[rel="icon"],link[rel="apple-touch-icon"],link[rel="manifest"]').forEach(function(l){l.remove()});
+ function link(rel,href,attrs){var l=document.createElement("link");l.rel=rel;l.href=href;for(var k in attrs)l.setAttribute(k,attrs[k]);document.head.appendChild(l)}
+ link("icon",iconData(v.id,192),{type:"image/png",sizes:"192x192"});
+ link("apple-touch-icon",iconData(v.id,180),{sizes:"180x180"});
+ var manifest={name:"iPod",short_name:"iPod",display:"standalone",orientation:"portrait",
+  background_color:v.theme,theme_color:v.theme,start_url:".",
+  icons:[{src:iconData(v.id,512),sizes:"512x512",type:"image/png",purpose:v.id==="mono"?"any monochrome":"any maskable"}]};
+ link("manifest","data:application/manifest+json,"+encodeURIComponent(JSON.stringify(manifest)),{});
+}
+function applySettings(){
+ document.body.dataset.body=settings.body;document.body.dataset.wheel=settings.wheel;document.body.dataset.screen=settings.screen;
+ applyTheme();
+ applyAppIcon();
+ saveSettings();
+}
+/* haptics + click */
+var audioCtx=null;
+function tick(strong){
+ if(settings.haptics){
+   if(navigator.vibrate)navigator.vibrate(strong?18:6);
+   try{var sw=document.getElementById("hapticSwitch");sw.checked=!sw.checked}catch(e){}
+ }
+ if(settings.sound){
+   try{
+     if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+     if(audioCtx.state==="suspended")audioCtx.resume();
+     var o=audioCtx.createOscillator(),g=audioCtx.createGain();
+     o.frequency.value=strong?1400:1900;g.gain.setValueAtTime(strong?.06:.035,audioCtx.currentTime);
+     g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+.03);
+     o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+.035);
+   }catch(e){}
+ }
+}
+/* data helpers */
 var allSongs=[];PLAYLISTS.forEach(function(p,pi){p.tracks.forEach(function(t){allSongs.push({t:t.t,a:t.a,d:t.d,u:t.u,y:t.y,c:t.c,pl:p.name,pi:pi})})});
 var artistMap={};allSongs.forEach(function(s){s.a.split(",").forEach(function(a){a=a.trim();if(a){(artistMap[a]=artistMap[a]||[]).push(s)}})});
 /* Per-track album art: every track carries its own Spotify cover (c),
