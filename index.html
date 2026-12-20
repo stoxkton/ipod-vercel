@@ -1494,6 +1494,23 @@ var HOME_APPS=[
 var DOCK_APPS=["music","photos","messages","settings"];
 function appLabel(id){for(var i=0;i<HOME_APPS.length;i++)if(HOME_APPS[i].id===id)return HOME_APPS[i].label;return id}
 function homeScreen(sel){return{kind:"home",title:"",sel:sel||0}}
+var museOpening=false;
+function openMuse(){
+ if(museOpening)return;
+ museOpening=true;
+ var left=false;
+ function markLeft(){if(document.hidden)left=true}
+ function markPageHide(){left=true}
+ document.addEventListener("visibilitychange",markLeft);
+ window.addEventListener("pagehide",markPageHide);
+ setTimeout(function(){
+  document.removeEventListener("visibilitychange",markLeft);
+  window.removeEventListener("pagehide",markPageHide);
+  museOpening=false;
+  if(!left&&!document.hidden)window.location.href="https://muse.ai";
+ },1200);
+ window.location.href="hatch://";
+}
 function openApp(id){
  tick(true);
  if(id==="music"){push(mainMenu());return}
@@ -1503,13 +1520,13 @@ function openApp(id){
  if(id==="clock"){push({kind:"app",app:"clock",title:"Clock",sel:0,tab:"clock"});return}
  if(id==="calendar"){var n=new Date();push({kind:"app",app:"calendar",title:"Calendar",sel:0,y:n.getFullYear(),m:n.getMonth(),picked:n.toDateString()});return}
  if(id==="calculator"){push({kind:"app",app:"calculator",title:"Calculator",sel:18});return}
- if(id==="muse"){window.location.href="https://muse.ai";return}
+ if(id==="muse"){openMuse();return}
 }
 function wallpaperScreen(){var items=wallpaperItems(),sel=0;for(var i=0;i<items.length;i++)if(items[i].value===wallpaper)sel=i;return{kind:"app",app:"wallpaper",title:"Wallpaper",sel:sel,msg:"",confirmDelete:null}}
 function homeIconBtn(app,i,sel,dock){
  var inner=appGlyph(app.id)+(dock?"":'<span class="appLbl">'+app.label+"</span>");
  if(app.id==="messages")return '<a href="sms:" class="appIconBtn'+(i===sel?" sel":"")+'" data-app="messages" data-i="'+i+'" aria-label="Open Messages">'+inner+"</a>";
- if(app.id==="muse")return '<a href="https://muse.ai" class="appIconBtn'+(i===sel?" sel":"")+'" data-app="muse" data-i="'+i+'" aria-label="Open Muse">'+inner+"</a>";
+ if(app.id==="muse")return '<a href="hatch://" class="appIconBtn'+(i===sel?" sel":"")+'" data-app="muse" data-i="'+i+'" aria-label="Open Muse">'+inner+"</a>";
  return '<button type="button" class="appIconBtn'+(i===sel?" sel":"")+'" data-app="'+app.id+'" data-i="'+i+'" aria-label="Open '+app.label+'">'+inner+"</button>";
 }
 function renderHome(s){
@@ -1533,7 +1550,7 @@ function renderHome(s){
   +'<div class="homeDock">'+dock+'</div></div>';
  applyWallpaperTo(document.getElementById("homeScreen"));
  view.querySelectorAll(".appIconBtn").forEach(function(b){
-  b.addEventListener("click",function(){s.sel=+b.dataset.i;if(b.dataset.app==="messages"||b.dataset.app==="muse"){tick(true);return}openApp(b.dataset.app)});
+  b.addEventListener("click",function(e){s.sel=+b.dataset.i;if(b.dataset.app==="muse"){e.preventDefault();tick(true);openMuse();return}if(b.dataset.app==="messages"){tick(true);return}openApp(b.dataset.app)});
  });
  var mp=document.getElementById("miniPlay");
  if(mp){
