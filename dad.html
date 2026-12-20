@@ -522,10 +522,10 @@ body[data-custom="1"] #centerBtn{background-image:var(--center-bg);background-si
 .calcKey.wide{grid-column:span 2;border-radius:99px;text-align:left;padding-left:26px}
 .calcKey:active{filter:brightness(1.55)}.calcKey.sel{box-shadow:inset 0 0 0 3px rgba(255,255,255,.92)}
 /* Wallpaper */
-.wpPreview{display:block;border:0;padding:0;font:inherit;cursor:pointer;margin:2px auto 6px;width:118px;aspect-ratio:9/16.5;border-radius:20px;background-size:cover;background-position:center;position:relative;overflow:hidden;box-shadow:0 10px 26px rgba(0,0,0,.3),inset 0 0 0 2px rgba(0,0,0,.35)}
-.wpPreview .wpClock{display:block;position:absolute;top:30px;left:0;right:0;text-align:center;color:#fff;font-size:27px;font-weight:700;text-shadow:0 1px 6px rgba(0,0,0,.55)}
-.wpPreview .wpDate{display:block;position:absolute;top:13px;left:0;right:0;text-align:center;color:#fff;font-size:10.5px;font-weight:600;text-shadow:0 1px 5px rgba(0,0,0,.55)}
-.wpPreview .wpIcons{display:grid;position:absolute;left:12px;right:12px;top:82px;display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.wpPreview{display:block;border:0;padding:0;font:inherit;cursor:pointer;margin:2px auto 6px;width:min(102px,26vw);aspect-ratio:9/16.5;border-radius:20px;background-size:cover;background-position:center;position:relative;overflow:hidden;box-shadow:0 10px 26px rgba(0,0,0,.3),inset 0 0 0 2px rgba(0,0,0,.35)}
+.wpPreview .wpClock{display:block;position:absolute;top:26px;left:0;right:0;text-align:center;color:#fff;font-size:24px;font-weight:700;text-shadow:0 1px 6px rgba(0,0,0,.55)}
+.wpPreview .wpDate{display:block;position:absolute;top:11px;left:2px;right:2px;text-align:center;color:#fff;font-size:9px;white-space:nowrap;font-weight:600;text-shadow:0 1px 5px rgba(0,0,0,.55)}
+.wpPreview .wpIcons{display:grid;position:absolute;left:11px;right:11px;top:72px;display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
 .wpPreview .wpIcons i{display:block;aspect-ratio:1;border-radius:24%;background:rgba(255,255,255,.85);box-shadow:0 2px 6px rgba(0,0,0,.3)}
 .wpPreview .wpDock{display:block;position:absolute;left:0;right:0;bottom:0;height:44px;background:rgba(255,255,255,.24);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .wpHead{font-size:12.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#8a8a92;margin:16px 16px 9px}
@@ -537,6 +537,17 @@ body[data-custom="1"] #centerBtn{background-image:var(--center-bg);background-si
 .wpBtn{display:block;width:calc(100% - 32px);margin:10px 16px 0;border:0;border-radius:12px;padding:14px;font:inherit;font-size:15.5px;font-weight:800;cursor:pointer;background:#2f6fd6;color:#fff;text-align:center}
 .wpBtn.ghost{background:rgba(128,128,128,.16);color:#e5484d}
 .wpBtn:active{filter:brightness(1.18)}
+.wpAdd{padding:19px 14px;font-size:19px;border-radius:16px;margin-top:14px;box-shadow:0 6px 18px rgba(47,111,214,.4)}
+.wpAdd span{display:block;font-size:13px;font-weight:600;opacity:.88;margin-top:3px}
+.wpMineWrap{position:relative}
+.wpMineWrap .wpCell{display:block;width:100%;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.wpDel{position:absolute;top:6px;right:6px;z-index:2;width:29px;height:29px;border:0;border-radius:50%;background:rgba(0,0,0,.62);color:#fff;font:inherit;font-size:18px;font-weight:700;line-height:1;cursor:pointer;padding:0}
+.wpDel:active{background:#e5484d}
+.wpEmpty{margin:0 16px;padding:18px 14px;border:2px dashed rgba(128,128,128,.45);border-radius:14px;text-align:center;font-size:13.5px;line-height:1.5;color:#8a8a92}
+.wpConfirm{margin:0 16px 4px;padding:13px 14px;border-radius:14px;background:rgba(229,72,77,.12);text-align:center;font-size:14.5px;font-weight:700}
+.wpConfirm .wpConfirmBtns{display:flex;gap:9px;margin-top:11px}
+.wpConfirm button{flex:1;border:0;border-radius:11px;padding:12px;font:inherit;font-size:15px;font-weight:800;cursor:pointer;background:rgba(128,128,128,.18);color:inherit}
+.wpConfirm button.wpConfirmDel{background:#e5484d;color:#fff}
 .wpPreviewHint{text-align:center;font-size:12.5px;font-weight:700;color:#2f6fd6;margin:0 16px 8px}.wpMsg{margin:10px 16px 0;font-size:13px;line-height:1.45;color:#2f7d3c;text-align:center;min-height:18px}
 @media (max-height:640px){.appGlyph{width:50px;height:50px;border-radius:11px}.homeGrid{gap:12px 6px;padding-top:13px}.calcVal{font-size:42px}.bigTime{font-size:46px}}
 @media (prefers-reduced-motion:reduce){.homeScreen *{transition:none!important}}
@@ -1364,7 +1375,7 @@ function renderNP(s){
  updateProgress();
 }
 function renderAbout(s){
- view.innerHTML='<div class="about"><b>iPod</b><br><br>'+PLAYLISTS.length+' playlists, '+allSongs.length+' songs<br><br>This is your Home Screen: tap an app to open it, MENU walks back here. Music is the classic click-wheel iPod. Change the background in the Wallpaper app \u2014 tap a wallpaper or upload a photo and it sticks. Calendar shows your synced events with dots on busy days, and Notes saves on this iPod with a Share button to send a note to Messages, Mail, or Apple Notes. Scroll the wheel in a circle, center selects. Tap the tiny magnifier in the top corner to search. Full songs play right here on the screen, on YouTube — ads may play. On iPhone, tap the video once for sound; in Now Playing, spin the wheel in a circle to scrub through the song, and the wheel also pauses, skips, and goes back. Music keeps playing while you use the other apps. Turn your phone sideways while a song plays and standby takes over: a spinning vinyl with the album as its label. Turn it back upright to wake.<br><br>For true full screen: open this page in Safari, tap Share, then Add to Home Screen. Launch it from there and it fills the whole phone.</div>';
+ view.innerHTML='<div class="about"><b>iPod</b><br><br>'+PLAYLISTS.length+' playlists, '+allSongs.length+' songs<br><br>This is your Home Screen: tap an app to open it, MENU walks back here. Music is the classic click-wheel iPod. Change the background in the Wallpaper app \u2014 tap Add my photo to use your own photos, they stay saved in My Wallpapers. Calendar shows your synced events with dots on busy days, and Notes saves on this iPod with a Share button to send a note to Messages, Mail, or Apple Notes. Scroll the wheel in a circle, center selects. Tap the tiny magnifier in the top corner to search. Full songs play right here on the screen, on YouTube — ads may play. On iPhone, tap the video once for sound; in Now Playing, spin the wheel in a circle to scrub through the song, and the wheel also pauses, skips, and goes back. Music keeps playing while you use the other apps. Turn your phone sideways while a song plays and standby takes over: a spinning vinyl with the album as its label. Turn it back upright to wake.<br><br>For true full screen: open this page in Safari, tap Share, then Add to Home Screen. Launch it from there and it fills the whole phone.</div>';
 }
 /* ---------- iPod touch Home Screen + apps ----------
    The Home Screen is the root of the navigation stack: tap an icon
@@ -1384,22 +1395,60 @@ var WALLPAPERS=[
  {id:"mono",name:"Graphite",css:"linear-gradient(150deg,#4a4a50,#17171a 62%,#2c2c30)"}
 ];
 var DEFAULT_WALLPAPER="aqua";
+/* Your own photos, saved on this iPod in localStorage as downscaled
+   JPEG data URLs: [{id,url,name}]. The current wallpaper points at one
+   with "my:<id>" instead of storing a second copy of the photo. */
+var MY_WP_KEY="ipod-my-wallpapers";
+function loadMyWallpapers(){
+ try{
+  var a=JSON.parse(localStorage.getItem(MY_WP_KEY)||"[]");
+  if(Array.isArray(a))return a.filter(function(x){return x&&x.id&&typeof x.url==="string"&&x.url.indexOf("data:image/")===0});
+ }catch(e){}
+ return [];
+}
+var myWallpapers=loadMyWallpapers();
+function saveMyWallpapers(list){
+ try{localStorage.setItem(MY_WP_KEY,JSON.stringify(list||myWallpapers));return true}catch(e){return false}
+}
+function myWallpaperById(id){
+ for(var i=0;i<myWallpapers.length;i++)if(String(myWallpapers[i].id)===String(id))return myWallpapers[i];
+ return null;
+}
 function loadWallpaper(){
  try{
   var w=localStorage.getItem("ipod-wallpaper");
+  if(w&&w.indexOf("my:")===0&&myWallpaperById(w.slice(3)))return w;
   if(w&&(w.indexOf("data:image/")===0||w.indexOf("http")===0))return w;
   for(var i=0;i<WALLPAPERS.length;i++)if(WALLPAPERS[i].id===w)return w;
  }catch(e){}
  return DEFAULT_WALLPAPER;
 }
 var wallpaper=loadWallpaper();
+/* a photo set before the gallery existed joins My Wallpapers */
+if(wallpaper.indexOf("data:image/")===0){
+ var _found=null;
+ for(var _i=0;_i<myWallpapers.length;_i++)if(myWallpapers[_i].url===wallpaper)_found=myWallpapers[_i];
+ if(!_found){
+  _found={id:"m"+Date.now(),url:wallpaper,name:"My Photo"};
+  if(saveMyWallpapers([_found].concat(myWallpapers)))myWallpapers=[_found].concat(myWallpapers);
+  else _found=null;
+ }
+ if(_found){wallpaper="my:"+_found.id;try{localStorage.setItem("ipod-wallpaper",wallpaper)}catch(e){}}
+}
+/* every wallpaper the wheel can land on: your photos first, then presets */
+function wallpaperItems(){
+ return myWallpapers.map(function(x){return{value:"my:"+x.id,name:x.name||"My Photo"}})
+  .concat(WALLPAPERS.map(function(w){return{value:w.id,name:w.name}}));
+}
 function wallpaperCSS(w){
  w=w||wallpaper;
+ if(w.indexOf("my:")===0){var mine=myWallpaperById(w.slice(3));if(mine)return 'url("'+mine.url.replace(/"/g,"%22")+'")';return WALLPAPERS[0].css}
  if(w.indexOf("data:image/")===0||w.indexOf("http")===0)return 'url("'+w.replace(/"/g,"%22")+'")';
  for(var i=0;i<WALLPAPERS.length;i++)if(WALLPAPERS[i].id===w)return WALLPAPERS[i].css;
  return WALLPAPERS[0].css;
 }
 function wallpaperName(){
+ if(wallpaper.indexOf("my:")===0){var mine=myWallpaperById(wallpaper.slice(3));return mine?(mine.name||"My Photo"):"My Photo"}
  if(wallpaper.indexOf("data:image/")===0)return "Your Photo";
  if(wallpaper.indexOf("http")===0)return "Album Art";
  for(var i=0;i<WALLPAPERS.length;i++)if(WALLPAPERS[i].id===wallpaper)return WALLPAPERS[i].name;
@@ -1466,7 +1515,7 @@ function openApp(id){
  if(id==="calculator"){push({kind:"app",app:"calculator",title:"Calculator",sel:18});return}
  if(id==="wallpaper"){push(wallpaperScreen());return}
 }
-function wallpaperScreen(){return{kind:"app",app:"wallpaper",title:"Wallpaper",sel:Math.max(0,WALLPAPERS.map(function(w){return w.id}).indexOf(wallpaper)),msg:""}}
+function wallpaperScreen(){var items=wallpaperItems(),sel=0;for(var i=0;i<items.length;i++)if(items[i].value===wallpaper)sel=i;return{kind:"app",app:"wallpaper",title:"Wallpaper",sel:sel,msg:"",confirmDelete:null}}
 function homeIconBtn(app,i,sel,dock){
  return '<button type="button" class="appIconBtn'+(i===sel?" sel":"")+'" data-app="'+app.id+'" data-i="'+i+'" aria-label="Open '+app.label+'">'
   +appGlyph(app.id)+(dock?"":'<span class="appLbl">'+app.label+"</span>")+"</button>";
@@ -2041,6 +2090,96 @@ function renderCalculator(s){
   b.addEventListener("click",function(){s.sel=+b.dataset.i;calcKey(b.dataset.k);render()});
  });
 }
+/* ---- adding your own photos ---- */
+function shrinkPhoto(file,max,q,cb){
+ function draw(src,w,h){
+  try{
+   var scale=Math.min(1,max/Math.max(w,h));
+   var cv=document.createElement("canvas");
+   cv.width=Math.max(1,Math.round(w*scale));
+   cv.height=Math.max(1,Math.round(h*scale));
+   var cx=cv.getContext("2d");
+   cx.fillStyle="#fff";cx.fillRect(0,0,cv.width,cv.height);
+   cx.drawImage(src,0,0,cv.width,cv.height);
+   cb(cv.toDataURL("image/jpeg",q));
+  }catch(e){cb(null)}
+ }
+ function fallback(){
+  var reader=new FileReader();
+  reader.onload=function(){
+   var img=new Image();
+   img.onload=function(){draw(img,img.naturalWidth||img.width,img.naturalHeight||img.height)};
+   img.onerror=function(){cb(null)};
+   img.src=reader.result;
+  };
+  reader.onerror=function(){cb(null)};
+  reader.readAsDataURL(file);
+ }
+ /* from-image keeps portrait phone photos upright instead of sideways */
+ if(window.createImageBitmap){
+  try{
+   createImageBitmap(file,{imageOrientation:"from-image"}).then(function(bmp){
+    draw(bmp,bmp.width,bmp.height);
+    if(bmp.close)bmp.close();
+   }).catch(fallback);
+   return;
+  }catch(e){}
+ }
+ fallback();
+}
+function addMyPhotos(files,s){
+ var attempts=[[900,.8],[720,.72],[540,.64]];
+ function tryAttempt(a){
+  var urls=[],done=0;
+  files.forEach(function(file,i){
+   shrinkPhoto(file,attempts[a][0],attempts[a][1],function(url){
+    urls[i]=url;
+    if(++done<files.length)return;
+    var items=[];
+    files.forEach(function(f,j){
+     if(!urls[j])return;
+     var nm=(f.name||"My Photo").replace(/\.[a-z0-9]+$/i,"").slice(0,18)||"My Photo";
+     items.push({id:"m"+Date.now()+"_"+j+"_"+Math.floor(Math.random()*1e6),url:urls[j],name:nm});
+    });
+    if(!items.length){s.msg="Could not read those photos.";render();return}
+    var candidate=items.concat(myWallpapers);
+    if(saveMyWallpapers(candidate)){finish(items,items.length);return}
+    if(a<attempts.length-1){tryAttempt(a+1);return}
+    /* storage full even shrunk: keep as many as fit, newest first */
+    var kept=[];
+    for(var k=0;k<items.length;k++){
+     if(saveMyWallpapers(kept.concat([items[k]],myWallpapers)))kept.push(items[k]);
+     else break;
+    }
+    if(kept.length)finish(kept,items.length,true);
+    else{s.msg="No room left to save photos here. Delete one from My Wallpapers, then try again.";render()}
+   });
+  });
+ }
+ function finish(items,total,partial){
+  myWallpapers=items.concat(myWallpapers);
+  saveMyWallpapers();
+  tick(true);
+  setWallpaper("my:"+items[0].id);
+  s.sel=0;s.confirmDelete=null;s._scroll=0;
+  s.msg=partial
+   ?("Saved "+items.length+" of "+total+" \u2014 storage is full. The first one is your wallpaper now.")
+   :(items.length===1?"Your photo is saved and set as your wallpaper. Tap the preview to see it."
+     :"Saved "+items.length+" photos. The first is your wallpaper \u2014 tap any photo below to switch.");
+  render();
+ }
+ tryAttempt(0);
+}
+function deleteMyWallpaper(id,s){
+ var wasCurrent=wallpaper==="my:"+id;
+ myWallpapers=myWallpapers.filter(function(x){return String(x.id)!==String(id)});
+ saveMyWallpapers();
+ if(wasCurrent)setWallpaper(DEFAULT_WALLPAPER);
+ s.confirmDelete=null;
+ s.sel=Math.max(0,Math.min(s.sel,wallpaperItems().length-1));
+ s.msg=wasCurrent?"Photo deleted. Back to the Aqua wallpaper.":"Photo deleted.";
+ tick(true);render();
+}
 /* ---- Wallpaper picker ---- */
 function renderWallpaper(s){
  var d=new Date();
@@ -2049,27 +2188,41 @@ function renderWallpaper(s){
   +'<span class="wpClock">'+(d.getHours()%12||12)+":"+("0"+d.getMinutes()).slice(-2)+'</span>'
   +'<span class="wpIcons"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="wpDock"></span></button>'
   +'<div class="wpPreviewHint">Tap the preview to see it on your Home Screen</div>';
+ var confirmHtml="";
+ if(s.confirmDelete!=null&&myWallpaperById(s.confirmDelete)){
+  confirmHtml='<div class="wpConfirm">Delete this photo from My Wallpapers?'
+   +'<div class="wpConfirmBtns"><button type="button" id="wpDelCancel">Cancel</button>'
+   +'<button type="button" class="wpConfirmDel" id="wpDelYes">Delete</button></div></div>';
+ }
+ var mineHtml=myWallpapers.length
+  ?'<div class="wpGrid">'+myWallpapers.map(function(x,i){
+     return '<div class="wpMineWrap"><button type="button" class="wpCell wpMine'+(wallpaper==="my:"+x.id?" sel":"")+'" data-my="'+esc(x.id)+'" data-i="'+i+'" aria-label="Set ' +esc(x.name||"my photo")+' as wallpaper"><span class="wpSw" data-mysw="'+esc(x.id)+'"></span><span class="wpName">'+esc(x.name||"My Photo")+'</span></button>'
+      +'<button type="button" class="wpDel" data-del="'+esc(x.id)+'" aria-label="Delete '+esc(x.name||"this photo")+'">&times;</button></div>';
+    }).join("")+"</div>"
+  :'<div class="wpEmpty">No photos yet. Tap <b>Add my photo</b> and pick from your phone \u2014 they stay saved here.</div>';
  view.innerHTML='<div class="appSheet"><div class="appHead"><h2>Wallpaper</h2><span style="font-size:13px;color:#8a8a92">'+esc(wallpaperName())+'</span></div>'
   +'<div class="appScroll" id="wpScroll">'+preview
+  +'<button type="button" class="wpBtn wpAdd" id="wpUpload">+ Add my photo<span>Pick one or more from your photos</span></button>'
+  +'<input type="file" id="wpFile" accept="image/*" multiple style="position:absolute;opacity:0;pointer-events:none;width:1px;height:1px" aria-label="Add your own wallpaper photos">'
+  +'<div class="wpMsg" id="wpMsg">'+esc(s.msg||"")+'</div>'
+  +'<div class="wpHead">My Wallpapers</div>'+confirmHtml+mineHtml
   +'<div class="wpHead">Built in</div><div class="wpGrid">'
   +WALLPAPERS.map(function(w,i){
-     return '<button type="button" class="wpCell'+(wallpaper===w.id?" sel":"")+'" data-wp="'+w.id+'" data-i="'+i+'" aria-label="Set '+w.name+' wallpaper"><span class="wpSw" data-sw="'+w.id+'"></span><span class="wpName">'+w.name+"</span></button>";
+     return '<button type="button" class="wpCell'+(wallpaper===w.id?" sel":"")+'" data-wp="'+w.id+'" data-i="'+(myWallpapers.length+i)+'" aria-label="Set '+w.name+' wallpaper"><span class="wpSw" data-sw="'+w.id+'"></span><span class="wpName">'+w.name+"</span></button>";
     }).join("")
-  +'</div><div class="wpHead">Your photo</div>'
-  +'<button type="button" class="wpBtn" id="wpUpload">Upload a Photo</button>'
-  +'<input type="file" id="wpFile" accept="image/*" style="position:absolute;opacity:0;pointer-events:none;width:1px;height:1px" aria-label="Upload a wallpaper photo">'
+  +'</div>'
   +'<button type="button" class="wpBtn ghost" id="wpReset">Reset to Aqua</button>'
-  +'<div class="wpMsg" id="wpMsg">'+esc(s.msg||"")+'</div>'
   +'<div style="height:18px"></div></div>'
-  +'<div class="appFoot">Tap a wallpaper and it changes right away, and stays saved.</div></div>';
+  +'<div class="appFoot">Tap any wallpaper to use it. Your photos stay saved on this iPod \u2014 long-press one, or tap its &times;, to delete it.</div></div>';
  /* set every background as a property, never inside a style string */
  applyWallpaperTo(document.getElementById("wpPreviewBtn"));
  view.querySelectorAll("[data-sw]").forEach(function(el){applyWallpaperTo(el,el.dataset.sw)});
+ view.querySelectorAll("[data-mysw]").forEach(function(el){applyWallpaperTo(el,"my:"+el.dataset.mysw)});
  var sc=document.getElementById("wpScroll");
  if(s._scroll)sc.scrollTop=s._scroll;
  sc.addEventListener("scroll",function(){s._scroll=sc.scrollTop});
  document.getElementById("wpPreviewBtn").addEventListener("click",function(){tick(true);goHome()});
- view.querySelectorAll(".wpCell").forEach(function(c){
+ view.querySelectorAll(".wpCell[data-wp]").forEach(function(c){
   c.addEventListener("click",function(){
    tick(true);s.sel=+c.dataset.i;
    var saved=setWallpaper(c.dataset.wp);
@@ -2078,41 +2231,49 @@ function renderWallpaper(s){
   });
  });
  document.getElementById("wpReset").addEventListener("click",function(){
-  tick(true);setWallpaper(DEFAULT_WALLPAPER);s.sel=0;s.msg="Back to the Aqua wallpaper.";render();
+  tick(true);setWallpaper(DEFAULT_WALLPAPER);s.sel=myWallpapers.length;s.confirmDelete=null;s.msg="Back to the Aqua wallpaper.";render();
  });
  var fileInput=document.getElementById("wpFile");
  document.getElementById("wpUpload").addEventListener("click",function(){tick(true);fileInput.click()});
  fileInput.addEventListener("change",function(){
-  var file=this.files&&this.files[0];
+  var files=[].slice.call(this.files||[]).filter(function(f){
+   return !f.type||f.type.indexOf("image/")===0;
+  });
   this.value="";
-  if(!file)return;
-  s.msg="Setting your photo...";render();
-  var reader=new FileReader();
-  reader.onload=function(){
-   var img=new Image();
-   img.onload=function(){
-    var tries=[[1080,.82],[800,.74],[600,.66],[440,.6]];
-    for(var i=0;i<tries.length;i++){
-     var max=tries[i][0],scale=Math.min(1,max/Math.max(img.width,img.height));
-     var cv=document.createElement("canvas");
-     cv.width=Math.max(1,Math.round(img.width*scale));
-     cv.height=Math.max(1,Math.round(img.height*scale));
-     cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);
-     var url=cv.toDataURL("image/jpeg",tries[i][1]);
-     if(setWallpaper(url)){
-      tick(true);s.msg="Your photo is the wallpaper now. Tap the preview to see it.";render();return;
-     }
-    }
-    tick(true);
-    s.msg="Your photo is set for now, but it was too big to save here, so it may reset when you reload.";
-    render();
-   };
-   img.onerror=function(){s.msg="Could not read that photo.";render()};
-   img.src=reader.result;
-  };
-  reader.onerror=function(){s.msg="Could not read that photo.";render()};
-  reader.readAsDataURL(file);
+  if(!files.length)return;
+  s.msg=files.length===1?"Adding your photo...":"Adding "+files.length+" photos...";
+  render();
+  addMyPhotos(files,s);
  });
+ /* tap a saved photo to use it; long-press (or its x) to delete it */
+ view.querySelectorAll(".wpMine").forEach(function(c){
+  var timer=null,suppress=false,sx=0,sy=0;
+  function clearTimer(){if(timer){clearTimeout(timer);timer=null}}
+  c.addEventListener("contextmenu",function(e){e.preventDefault()});
+  c.addEventListener("pointerdown",function(e){
+   sx=e.clientX;sy=e.clientY;suppress=false;clearTimer();
+   timer=setTimeout(function(){
+    suppress=true;s.confirmDelete=c.dataset.my;tick(true);render();
+   },550);
+  });
+  c.addEventListener("pointermove",function(e){
+   if(Math.abs(e.clientX-sx)>10||Math.abs(e.clientY-sy)>10)clearTimer();
+  });
+  ["pointerup","pointercancel","pointerleave"].forEach(function(ev){c.addEventListener(ev,clearTimer)});
+  c.addEventListener("click",function(){
+   if(suppress){suppress=false;return}
+   tick(true);s.sel=+c.dataset.i;s.confirmDelete=null;
+   var saved=setWallpaper("my:"+c.dataset.my);
+   s.msg="Your photo is the wallpaper now. Tap the preview to see it."+(saved?"":" (It may not stay after a reload.)");
+   render();
+  });
+ });
+ view.querySelectorAll(".wpDel").forEach(function(b){
+  b.addEventListener("click",function(){tick(true);s.confirmDelete=b.dataset.del;render()});
+ });
+ var delYes=document.getElementById("wpDelYes"),delCancel=document.getElementById("wpDelCancel");
+ if(delYes)delYes.addEventListener("click",function(){deleteMyWallpaper(s.confirmDelete,s)});
+ if(delCancel)delCancel.addEventListener("click",function(){tick(true);s.confirmDelete=null;render()});
 }
 function renderApp(s){
  if(s.app==="photos")renderPhotos(s);
@@ -2133,7 +2294,8 @@ function appActivate(s){
   return;
  }
  if(s.app==="wallpaper"){
-  if(WALLPAPERS[s.sel]&&wallpaper!==WALLPAPERS[s.sel].id)setWallpaper(WALLPAPERS[s.sel].id);
+  var item=wallpaperItems()[s.sel];
+  if(item&&wallpaper!==item.value)setWallpaper(item.value);
   goHome();
   return;
  }
@@ -2180,12 +2342,15 @@ function appMove(s,dir){
   return;
  }
  if(s.app==="wallpaper"){
-  var n=Math.min(WALLPAPERS.length-1,Math.max(0,s.sel+dir));
+  var items=wallpaperItems();
+  var n=Math.min(items.length-1,Math.max(0,s.sel+dir));
   if(n!==s.sel){
    tick(false);s.sel=n;
-   setWallpaper(WALLPAPERS[n].id);
-   s.msg=WALLPAPERS[n].name+" is your wallpaper now.";
+   setWallpaper(items[n].value);
+   s.msg=items[n].name+" is your wallpaper now.";
    render();
+   var cell=view.querySelector(".wpCell.sel");
+   if(cell&&cell.scrollIntoView)cell.scrollIntoView({block:"nearest"});
   }
   return;
  }
