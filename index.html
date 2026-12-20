@@ -161,6 +161,15 @@ body[data-screen=sepia] .row.sel{background:linear-gradient(#c99a5b,#9a6c33)}
 body[data-screen=mono] #npProgFill{background:#2c4420}
 body[data-screen=sepia] #npProgFill{background:#9a6c33}
 #npTimes{font-size:12px;opacity:.55;margin-top:5px;font-variant-numeric:tabular-nums;display:flex;justify-content:space-between}
+/* classic volume bar: spinning the wheel in Now Playing pops this over
+   the bottom of the screen, speaker to speaker, then it fades away */
+#volHud{position:absolute;left:12px;right:12px;bottom:12px;z-index:6;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;background:rgba(18,19,22,.84);color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.16);opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .18s ease,transform .18s ease,visibility .18s;pointer-events:none;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#volHud.show{opacity:1;visibility:visible;transform:none}
+#volHud svg{flex:none;opacity:.92}
+#volTrack{flex:1;height:9px;border-radius:99px;background:rgba(255,255,255,.26);overflow:hidden}
+#volFill{height:100%;width:100%;border-radius:99px;background:repeating-linear-gradient(90deg,#7db3f0 0 9px,#2f6fd6 9px 12px);transition:width .07s linear}
+#volPct{flex:none;min-width:36px;text-align:right;font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){#volHud,#volFill{transition:none}}
 /* recently played, right in Now Playing: tap a row to play it again */
 #npInfo.hasRecent #npHint{margin-top:8px}
 .npRecent{flex:1;min-height:0;display:flex;flex-direction:column;margin-top:12px}
@@ -406,7 +415,7 @@ body[data-custom="1"] #centerBtn{background-image:var(--center-bg);background-si
 <div id="device">
   <div id="screenWrap"><div id="screen">
     <div id="statusbar"><span id="playState"></span><span class="title" id="sbTitle">iPod</span><span id="clock"></span><button id="searchBtn" type="button" aria-label="Search"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="5" cy="5" r="3.4"/><line x1="7.6" y1="7.6" x2="11" y2="11" stroke-linecap="round"/></svg></button></div>
-    <div id="view"></div><div id="embedDock"><iframe id="ytFrame" title="YouTube player" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen autopictureinpicture referrerpolicy="strict-origin-when-cross-origin"></iframe><button id="pipBtn" type="button" aria-label="Picture in picture"><svg width="17" height="13" viewBox="0 0 20 15" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="1" y="1" width="18" height="13" rx="2.5"/><rect x="10.5" y="7.5" width="7" height="5" rx="1" fill="currentColor" stroke="none"/></svg>PiP</button><div id="pipTip" role="status"><b>Keep it playing in a floating window</b>Swipe home while the song is playing. First turn on iPhone Settings &gt; General &gt; Picture in Picture &gt; Start PiP Automatically.</div></div>
+    <div id="view"></div><div id="embedDock"><iframe id="ytFrame" title="YouTube player" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen autopictureinpicture referrerpolicy="strict-origin-when-cross-origin"></iframe><button id="pipBtn" type="button" aria-label="Picture in picture"><svg width="17" height="13" viewBox="0 0 20 15" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="1" y="1" width="18" height="13" rx="2.5"/><rect x="10.5" y="7.5" width="7" height="5" rx="1" fill="currentColor" stroke="none"/></svg>PiP</button><div id="pipTip" role="status"><b>Keep it playing in a floating window</b>Swipe home while the song is playing. First turn on iPhone Settings &gt; General &gt; Picture in Picture &gt; Start PiP Automatically.</div></div><div id="volHud" role="status" aria-label="Volume"><svg width="15" height="14" viewBox="0 0 18 16" fill="currentColor" aria-hidden="true"><path d="M1 6h3l5-4.5v13L4 10H1z"/></svg><div id="volTrack"><div id="volFill"></div></div><svg width="21" height="16" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M1 6.5h3.4L10 2v14L4.4 11.5H1z" fill="currentColor" stroke="none"/><path d="M13.5 5.5a5 5 0 0 1 0 7"/><path d="M16.5 3a8.5 8.5 0 0 1 0 12"/></svg><span id="volPct">100%</span></div>
   </div></div>
   <div id="wheelZone"><div id="wheel">
     <span class="lbl" id="lblMenu">MENU</span>
@@ -744,13 +753,58 @@ function cur(){return stack[stack.length-1]}
    unmutes it. Ads may play, same as YouTube anywhere. */
 var IS_IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
 var soundOn=!IS_IOS,intendedPlaying=false,ytHeard=false,currentVideoId=null;
-var playerCur=0,playerDur=0,endedAt=0,errorStreak=0,loadTimer=null,ytVolume=100;
+var playerCur=0,playerDur=0,endedAt=0,errorStreak=0,loadTimer=null,ytVolume=loadVolume();
 var ytFrame=document.getElementById("ytFrame");
 function ytCommand(func,args){
  try{ytFrame.contentWindow.postMessage(JSON.stringify({event:"command",func:func,args:args||[]}),"*")}catch(e){}
 }
 function ytHandshake(){
  try{ytFrame.contentWindow.postMessage(JSON.stringify({event:"listening",id:"ipod",channel:"widget"}),"*")}catch(e){}
+}
+/* wheel volume: spinning the click wheel in Now Playing turns the song
+   up/down, like a real iPod. The level is saved alongside the settings
+   this page already keeps in localStorage and re-applied to the player
+   on every track change. Note iOS can cap web-audio volume at the
+   system level, so on iPhone the bar always shows and the setVolume
+   command is always sent, but the phone's own volume buttons may still
+   have the final say. */
+function loadVolume(){
+ try{
+  var v=parseFloat(localStorage.getItem("ipod-volume"));
+  if(isFinite(v))return Math.min(100,Math.max(0,Math.round(v)));
+ }catch(e){}
+ return 100;
+}
+function saveVolume(){try{localStorage.setItem("ipod-volume",String(ytVolume))}catch(e){}}
+var volHudTimer=null;
+function showVolumeHud(){
+ var hud=document.getElementById("volHud"),fill=document.getElementById("volFill"),pct=document.getElementById("volPct");
+ if(!hud||!fill||!pct)return;
+ fill.style.width=ytVolume+"%";
+ pct.textContent=ytVolume+"%";
+ hud.setAttribute("aria-label","Volume "+ytVolume+" percent");
+ hud.classList.add("show");
+ clearTimeout(volHudTimer);
+ volHudTimer=setTimeout(function(){hud.classList.remove("show")},1400);
+}
+function hideVolumeHud(){
+ var hud=document.getElementById("volHud");
+ if(hud)hud.classList.remove("show");
+ clearTimeout(volHudTimer);
+}
+/* Send the saved level to the player. Unmute only when sound is already
+   on, or when forced by a wheel spin (a real tap, so iOS may allow it);
+   setVolume goes out either way so the level is right when sound starts. */
+function applyVolume(force){
+ if(ytVolume>0&&(force||soundOn))ytCommand("unMute");
+ ytCommand("setVolume",[ytVolume]);
+}
+function adjustVolume(delta){
+ var next=Math.min(100,Math.max(0,ytVolume+delta));
+ if(next!==ytVolume){ytVolume=next;saveVolume();tick(false)}
+ applyVolume(true);
+ if(ytVolume>0&&!soundOn){soundOn=true;updateHint()}
+ showVolumeHud();
 }
 function ytSrc(vid){
  var src="https://www.youtube.com/embed/"+vid+"?autoplay=1&playsinline=1&controls=1&rel=0&modestbranding=1&iv_load_policy=3&fs=1&disablekb=1&enablejsapi=1";
@@ -818,14 +872,14 @@ function updateMediaSession(){
 }
 function unmuteAndPlay(){
  soundOn=true;
- ytCommand("unMute");ytCommand("setVolume",[ytVolume]);ytCommand("playVideo");
+ applyVolume(true);ytCommand("playVideo");
  updateHint();
 }
 ytFrame.addEventListener("load",function(){
  if(!currentVideoId)return;
  ytHandshake();
  setTimeout(ytHandshake,500);setTimeout(ytHandshake,1500);
- if(soundOn){ytCommand("unMute");ytCommand("setVolume",[ytVolume])}
+ applyVolume();
  if(intendedPlaying)ytCommand("playVideo");
 });
 function loadVideo(vid){
@@ -833,7 +887,11 @@ function loadVideo(vid){
  clearTimeout(loadTimer);
  if(ytHeard&&ytFrame.src.indexOf("youtube.com/embed/")>-1){
   ytCommand("loadVideoById",[vid]);
-  if(soundOn)setTimeout(function(){if(currentVideoId===vid){ytCommand("unMute");ytCommand("setVolume",[ytVolume])}},600);
+  /* a fresh video can reset the player's level, so re-apply the saved
+     volume a few times while it loads (guarded to this track) */
+  [350,900,1800].forEach(function(ms){
+   setTimeout(function(){if(currentVideoId===vid)applyVolume()},ms);
+  });
   /* If the command went nowhere, reload the embed with this song. */
   loadTimer=setTimeout(function(){
    if(currentVideoId===vid&&intendedPlaying&&!playing)ytFrame.src=ytSrc(vid);
@@ -848,8 +906,8 @@ function updatePlayIcon(){
 }
 function hintText(){
  if(nowPlaying&&!nowPlaying.y)return "Could not find this song on YouTube. Skipping.";
- if(!soundOn)return "Tap the video once for sound. Wheel pauses and skips.";
- return "Full song playing here. Ads may play.";
+ if(!soundOn)return "Tap the video once for sound. Then spin the wheel for volume.";
+ return "Spin the wheel for volume. Ads may play.";
 }
 function updateHint(){
  var h=document.getElementById("npHint");
@@ -865,7 +923,7 @@ function updateProgress(){
  updateStandbyProgress();
 }
 function handlePlayerState(state){
- if(state===1){playing=true;errorStreak=0;clearTimeout(loadTimer)}
+ if(state===1){playing=true;errorStreak=0;clearTimeout(loadTimer);applyVolume()}
  else if(state===2){playing=false}
  else if(state===0){
   playing=false;
@@ -881,6 +939,7 @@ window.addEventListener("message",function(e){
  if(typeof e.data!=="string"||e.data.indexOf('"event"')<0)return;
  var msg;try{msg=JSON.parse(e.data)}catch(err){return}
  if(msg.event==="onReady"||msg.event==="onStateChange"||msg.event==="infoDelivery"||msg.event==="onError")ytHeard=true;
+ if(msg.event==="onReady")applyVolume();
  if(msg.event==="onError"){
   errorStreak++;playing=false;updatePlayIcon();
   if(errorStreak<=4&&queue.length>1)skipTrack(1);
@@ -962,6 +1021,7 @@ function render(){
  document.getElementById("embedDock").classList.toggle("show",s.kind==="np"&&!!nowPlaying);
  document.getElementById("playState").innerHTML=!nowPlaying?"":(playing?'<span class="playIcon"></span>':'<span class="pauseIcon"></span>');
  document.getElementById("searchBtn").classList.toggle("on",s.kind==="search");
+ if(s.kind!=="np")hideVolumeHud();
  if(s.kind!=="search")hideSearch();
  if(s.kind==="search")renderSearch(s);
  else if(s.kind==="menu")renderMenu(s);
@@ -1191,7 +1251,7 @@ function renderNP(s){
  updateProgress();
 }
 function renderAbout(s){
- view.innerHTML='<div class="about"><b>iPod</b><br><br>'+PLAYLISTS.length+' playlists, '+allSongs.length+' songs<br><br>Scroll the wheel in a circle. Center selects, MENU goes back. Tap the tiny magnifier in the top corner to search. Full songs play right here on the screen, on YouTube — ads may play. On iPhone, tap the video once for sound; the wheel pauses, skips, and goes back. Turn your phone sideways while a song plays and standby takes over: a spinning vinyl with the album as its label. Turn it back upright to wake.<br><br>For true full screen: open this page in Safari, tap Share, then Add to Home Screen. Launch it from there and it fills the whole phone.</div>';
+ view.innerHTML='<div class="about"><b>iPod</b><br><br>'+PLAYLISTS.length+' playlists, '+allSongs.length+' songs<br><br>Scroll the wheel in a circle. Center selects, MENU goes back. Tap the tiny magnifier in the top corner to search. Full songs play right here on the screen, on YouTube — ads may play. On iPhone, tap the video once for sound; in Now Playing, spin the wheel in a circle to turn the volume up or down, and the wheel also pauses, skips, and goes back. Turn your phone sideways while a song plays and standby takes over: a spinning vinyl with the album as its label. Turn it back upright to wake.<br><br>For true full screen: open this page in Safari, tap Share, then Add to Home Screen. Launch it from there and it fills the whole phone.</div>';
 }
 /* screens */
 function mainMenu(){
@@ -1569,7 +1629,10 @@ function activate(s){
 /* wheel */
 function move(dir){
  var s=cur();
- if(s.kind==="np"||s.kind==="about")return;
+ if(s.kind==="about")return;
+ /* in Now Playing the wheel is the volume knob, like a real iPod:
+    clockwise turns it up, counter-clockwise turns it down */
+ if(s.kind==="np"){adjustVolume(dir*5);return}
  if(s.kind==="theme"){
   var ed=document.getElementById("themeEditor");
   if(ed){var before=ed.scrollTop;ed.scrollTop+=dir*110;if(ed.scrollTop!==before)tick(false)}
