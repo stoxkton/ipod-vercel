@@ -202,12 +202,12 @@ body[data-screen=sepia] #npProgFill{background:#9a6c33}
 
 /* standby: just the vinyl and the reader, nothing else. The YouTube iframe stays alive
    underneath this overlay, so the song keeps playing while it shows. */
-#standby{--sb:min(99vw,92dvh,820px);position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top,0px) + 10px) 0 calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 10px);background:radial-gradient(ellipse at 50% 46%,#101012 0%,#080809 62%,#050506 100%);color:#f4f1ea;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility .45s;overflow:hidden}
+#standby{--sb:min(99vw,92dvh,820px);position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top,0px) + 10px) 0 calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 10px);background:radial-gradient(ellipse 120% 90% at 72% 40%,#fbf7ef 0%,#f3eee2 52%,#e9e1d1 100%);color:#2e2a21;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility .45s;overflow:hidden}
 #standby.show{opacity:1;visibility:visible}
 /* vinyl themes (Settings > Customize Theme > Vinyl Theme): the record's
    groove tones are variables, so each finish recolors the same realistic
    groove/band/rim layers. Black is the default and the reset value. */
-#standby{--v1:#15161a;--v2:#0a0a0c;--v3:#101114;--v-band:rgba(0,0,0,.52);--v-band-hi:rgba(255,255,255,.035);--v-line:rgba(255,255,255,.016);--v-rim:rgba(255,255,255,.07);--v-edge:rgba(0,0,0,.94);--v-edge2:#000}
+#standby{--v1:#18181e;--v2:#08080b;--v3:#111116;--v-band:rgba(0,0,0,.55);--v-band-hi:rgba(214,203,255,.05);--v-line:rgba(203,190,255,.028);--v-rim:rgba(255,255,255,.12);--v-edge:rgba(0,0,0,.96);--v-edge2:#000}
 #standby[data-vinyl=clear]{--v1:rgba(218,231,239,.22);--v2:rgba(158,180,196,.10);--v3:rgba(192,208,220,.16);--v-band:rgba(255,255,255,.10);--v-band-hi:rgba(255,255,255,.18);--v-line:rgba(255,255,255,.07);--v-rim:rgba(255,255,255,.55);--v-edge:rgba(225,238,246,.38);--v-edge2:rgba(200,220,235,.5)}
 #standby[data-vinyl=red]{--v1:#8f121c;--v2:#57070e;--v3:#6e0d15;--v-band:rgba(30,0,4,.5);--v-band-hi:rgba(255,190,190,.10);--v-line:rgba(255,160,160,.05);--v-rim:rgba(255,200,200,.22);--v-edge:rgba(40,2,6,.95);--v-edge2:#2a0205}
 #standby[data-vinyl=blue]{--v1:#17458c;--v2:#0a2450;--v3:#123a78;--v-band:rgba(2,10,34,.5);--v-band-hi:rgba(180,210,255,.11);--v-line:rgba(160,195,255,.05);--v-rim:rgba(195,220,255,.24);--v-edge:rgba(4,16,44,.95);--v-edge2:#04102c}
@@ -217,7 +217,7 @@ body[data-screen=sepia] #npProgFill{background:#9a6c33}
 #standby[data-vinyl=marble]{--v1:#e9e7e2;--v2:#cfccc5;--v3:#dedbd4;--v-band:rgba(90,88,84,.34);--v-band-hi:rgba(255,255,255,.4);--v-line:rgba(70,68,64,.06);--v-rim:rgba(255,255,255,.65);--v-edge:rgba(122,120,114,.9);--v-edge2:#8a8882}
 .sbStage{position:relative;width:var(--sb);height:var(--sb);aspect-ratio:1/1;flex:none;flex-shrink:0;transform:scale(.985);transition:transform .6s cubic-bezier(.2,.8,.25,1)}
 #standby.show .sbStage{transform:none}
-.sbShadow{position:absolute;left:5%;top:6.5%;width:90%;aspect-ratio:1;border-radius:50%;background:#000;filter:blur(calc(var(--sb)*.045));opacity:.8}
+.sbShadow{position:absolute;left:5%;top:6.5%;width:90%;aspect-ratio:1;border-radius:50%;background:#3a3226;filter:blur(calc(var(--sb)*.045));opacity:.38}
 .sbRecord{position:absolute;left:1.5%;top:1.5%;width:97%;height:97%;aspect-ratio:1/1;flex:none;flex-shrink:0;background-size:100% 100%;background-repeat:no-repeat;border-radius:50%;background:radial-gradient(circle closest-side,transparent 0 96.6%,var(--v-rim) 97.8%,var(--v-edge) 98.9%,var(--v-edge2) 100%),radial-gradient(circle closest-side,transparent 0 93.8%,var(--v-band-hi) 94.6%,var(--v-band) 95.4%,transparent 96.2%),radial-gradient(circle closest-side,transparent 0 46.8%,var(--v-band) 47.5%,var(--v-band-hi) 48.2%,transparent 48.9%,transparent 55.6%,var(--v-band) 56.3%,var(--v-band-hi) 57%,transparent 57.7%,transparent 63.1%,var(--v-band) 63.9%,var(--v-band-hi) 64.6%,transparent 65.3%,transparent 71.8%,var(--v-band) 72.5%,var(--v-band-hi) 73.2%,transparent 73.9%,transparent 80.4%,var(--v-band) 81.2%,var(--v-band-hi) 81.9%,transparent 82.6%,transparent 88.7%,var(--v-band) 89.4%,var(--v-band-hi) 90.1%,transparent 90.8%),repeating-radial-gradient(circle at 50% 50%,var(--v-line) 0 1px,transparent 1px 7px),repeating-radial-gradient(circle at 50% 50%,var(--v1) 0 1px,var(--v2) 1px 2px,var(--v3) 2px 3px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),inset 0 0 calc(var(--sb)*.03) rgba(0,0,0,.8);/* slow, calm spin that matches the song's pace, not a whirl */animation:sbSpin 11s linear infinite;will-change:transform}
 .sbRecord::before{content:"";position:absolute;inset:0;width:100%;height:100%;aspect-ratio:1/1;background-size:100% 100%;background-repeat:no-repeat;border-radius:50%;background:radial-gradient(circle at 23% 30%,rgba(255,255,255,.13) 0 1px,transparent 1.7px),radial-gradient(circle at 71% 18%,rgba(255,255,255,.1) 0 1px,transparent 1.6px),radial-gradient(circle at 84% 57%,rgba(255,255,255,.12) 0 1.2px,transparent 1.9px),radial-gradient(circle at 36% 78%,rgba(255,255,255,.09) 0 1px,transparent 1.6px),radial-gradient(circle at 58% 86%,rgba(255,255,255,.11) 0 1px,transparent 1.7px),radial-gradient(circle at 14% 62%,rgba(255,255,255,.08) 0 1px,transparent 1.5px),radial-gradient(ellipse 16% 7% at 68% 72%,rgba(255,255,255,.028),transparent 70%),conic-gradient(from 24deg,transparent 0 26deg,rgba(255,255,255,.032) 40deg,transparent 58deg,transparent 168deg,rgba(255,255,255,.022) 184deg,transparent 204deg,transparent 300deg,rgba(255,255,255,.018) 314deg,transparent 330deg)}
 .sbRecord::after{content:"";position:absolute;inset:0;width:100%;height:100%;aspect-ratio:1/1;background-size:100% 100%;background-repeat:no-repeat;border-radius:50%;background:radial-gradient(circle closest-side,transparent 0 40.5%,rgba(255,255,255,.09) 41.6%,rgba(0,0,0,.45) 42.8%,transparent 44.2%);z-index:1}
@@ -236,14 +236,25 @@ body[data-screen=sepia] #npProgFill{background:#9a6c33}
 #standby[data-vinyl=gold] .sbRecord::before{background:conic-gradient(from 18deg,transparent 0 22deg,rgba(255,246,205,.20) 42deg,rgba(120,88,10,.14) 64deg,transparent 92deg,transparent 178deg,rgba(255,246,205,.15) 200deg,rgba(120,88,10,.11) 222deg,transparent 250deg,transparent 308deg,rgba(255,246,205,.10) 328deg,transparent 348deg)}
 #standby[data-vinyl=gold] .sbSheenSpin{background:conic-gradient(from 0deg,transparent 0 40deg,rgba(255,240,190,.13) 70deg,transparent 104deg,transparent 220deg,rgba(255,240,190,.09) 250deg,transparent 284deg)}
 #standby[data-vinyl=clear] .sbSheenSpin{background:conic-gradient(from 0deg,transparent 0 40deg,rgba(255,255,255,.10) 70deg,transparent 104deg,transparent 220deg,rgba(255,255,255,.07) 250deg,transparent 284deg)}
+/* black vinyl catches a violet sheen on its upper-right arc, like the
+   reference photo; a fainter echo sits opposite, and the spinning
+   layer carries a whisper of the same tint around */
+#standby[data-vinyl=black] .sbSheen{background:conic-gradient(from 0deg,transparent 0 24deg,rgba(124,92,214,.16) 46deg,rgba(196,181,253,.30) 64deg,rgba(139,92,246,.18) 82deg,transparent 112deg,transparent 202deg,rgba(167,139,250,.07) 230deg,transparent 260deg),radial-gradient(circle closest-side,transparent 52%,rgba(167,139,250,.045) 78%,transparent 94%)}
+#standby[data-vinyl=black] .sbSheenSpin{background:conic-gradient(from 0deg,transparent 0 40deg,rgba(196,181,253,.055) 72deg,transparent 106deg,transparent 220deg,rgba(196,181,253,.04) 252deg,transparent 286deg)}
+/* dust settled in the grooves: tiny pale specks that spin with the
+   record, denser toward the rim where a real LP picks it up */
+.sbDust{position:absolute;inset:0;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 88% 30%,rgba(255,255,255,.55) 0 .8px,transparent 1.6px),radial-gradient(circle at 79% 22%,rgba(255,255,255,.4) 0 .7px,transparent 1.4px),radial-gradient(circle at 93% 44%,rgba(255,255,255,.45) 0 .9px,transparent 1.7px),radial-gradient(circle at 84% 58%,rgba(255,255,255,.5) 0 .7px,transparent 1.4px),radial-gradient(circle at 91% 68%,rgba(255,255,255,.38) 0 .8px,transparent 1.5px),radial-gradient(circle at 76% 74%,rgba(255,255,255,.48) 0 .7px,transparent 1.4px),radial-gradient(circle at 66% 84%,rgba(255,255,255,.42) 0 .9px,transparent 1.7px),radial-gradient(circle at 57% 90%,rgba(255,255,255,.36) 0 .7px,transparent 1.4px),radial-gradient(circle at 70% 16%,rgba(255,255,255,.44) 0 .8px,transparent 1.5px),radial-gradient(circle at 60% 11%,rgba(255,255,255,.34) 0 .7px,transparent 1.3px),radial-gradient(circle at 82% 40%,rgba(255,255,255,.3) 0 .6px,transparent 1.2px),radial-gradient(circle at 73% 33%,rgba(255,255,255,.52) 0 .7px,transparent 1.4px),radial-gradient(circle at 68% 47%,rgba(255,255,255,.28) 0 .6px,transparent 1.2px),radial-gradient(circle at 77% 63%,rgba(255,255,255,.34) 0 .7px,transparent 1.4px),radial-gradient(circle at 64% 70%,rgba(255,255,255,.46) 0 .8px,transparent 1.5px),radial-gradient(circle at 86% 80%,rgba(255,255,255,.4) 0 .7px,transparent 1.4px),radial-gradient(circle at 95% 56%,rgba(255,255,255,.5) 0 .7px,transparent 1.4px),radial-gradient(circle at 52% 20%,rgba(255,255,255,.3) 0 .6px,transparent 1.2px),radial-gradient(circle at 46% 82%,rgba(255,255,255,.38) 0 .7px,transparent 1.4px),radial-gradient(circle at 38% 88%,rgba(255,255,255,.32) 0 .8px,transparent 1.5px),radial-gradient(circle at 30% 76%,rgba(255,255,255,.44) 0 .7px,transparent 1.4px),radial-gradient(circle at 20% 64%,rgba(255,255,255,.36) 0 .8px,transparent 1.5px),radial-gradient(circle at 13% 48%,rgba(255,255,255,.42) 0 .7px,transparent 1.4px),radial-gradient(circle at 18% 32%,rgba(255,255,255,.34) 0 .7px,transparent 1.4px),radial-gradient(circle at 28% 20%,rgba(255,255,255,.46) 0 .8px,transparent 1.5px),radial-gradient(circle at 40% 13%,rgba(255,255,255,.3) 0 .6px,transparent 1.2px),radial-gradient(circle at 56% 62%,rgba(255,255,255,.26) 0 .6px,transparent 1.2px),radial-gradient(circle at 62% 38%,rgba(255,255,255,.3) 0 .6px,transparent 1.2px),radial-gradient(circle at 74% 86%,rgba(255,255,255,.3) 0 .6px,transparent 1.2px),radial-gradient(circle at 90% 18%,rgba(255,255,255,.36) 0 .7px,transparent 1.4px),radial-gradient(circle at 96% 72%,rgba(255,255,255,.34) 0 .7px,transparent 1.4px),radial-gradient(circle at 44% 94%,rgba(255,255,255,.4) 0 .7px,transparent 1.4px),radial-gradient(circle at 24% 86%,rgba(255,255,255,.3) 0 .6px,transparent 1.2px),radial-gradient(circle at 9% 60%,rgba(255,255,255,.38) 0 .7px,transparent 1.4px),radial-gradient(circle at 34% 30%,rgba(255,255,255,.26) 0 .6px,transparent 1.2px),radial-gradient(circle at 58% 78%,rgba(255,255,255,.28) 0 .6px,transparent 1.2px)}
 #standby.isPaused .sbRecord,#standby.isPaused .sbSheenSpin{animation-play-state:paused}
 @keyframes sbSpin{to{transform:rotate(360deg)}}
-.sbLabel{position:absolute;inset:30%;aspect-ratio:1/1;border-radius:50%;overflow:hidden;background:linear-gradient(150deg,#3a3b40,#17181b);box-shadow:0 0 0 1px rgba(0,0,0,.65),0 1px 3px rgba(0,0,0,.55),inset 0 0 calc(var(--sb)*.016) rgba(0,0,0,.4);z-index:2}
-.sbLabel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.95) contrast(.98) brightness(.97)}
-.sbLabel::before{content:"";position:absolute;inset:4.5%;border-radius:50%;border:1px solid rgba(255,255,255,.13);box-shadow:inset 0 0 0 3px rgba(0,0,0,.06);z-index:2;pointer-events:none}
-.sbLabel::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(rgba(0,0,0,.055) .6px,transparent .8px),radial-gradient(circle at 38% 30%,rgba(255,255,255,.055),transparent 52%),radial-gradient(circle closest-side,transparent 70%,rgba(0,0,0,.3) 100%);background-size:3px 3px,auto,auto;z-index:2;pointer-events:none}
-.sbLabelFallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:rgba(244,241,234,.55)}
-.sbHole{position:absolute;left:50%;top:50%;width:3.6%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 50% 50%,#020203 0 30%,rgba(0,0,0,.85) 38%,transparent 46%),radial-gradient(circle at 36% 30%,#eef0f2,#a7adb5 45%,#5c6168 72%,#26282c 100%);box-shadow:0 1px 3px rgba(0,0,0,.7),inset 0 1px 2px rgba(0,0,0,.8);z-index:3}
+/* plain white paper label, album art printed as a smaller circle in
+   its middle, tiny print running around the edge like a real LP */
+.sbLabel{position:absolute;inset:30%;aspect-ratio:1/1;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 42% 36%,#fdfbf6,#f4f0e6 62%,#e8e2d3);box-shadow:0 0 0 1px rgba(0,0,0,.55),0 1px 3px rgba(0,0,0,.5),inset 0 0 calc(var(--sb)*.012) rgba(120,105,80,.22);z-index:2}
+.sbLabel img{position:absolute;left:16%;top:16%;width:68%;height:68%;border-radius:50%;object-fit:cover;display:block;filter:saturate(.95) contrast(.98) brightness(.98);box-shadow:0 0 0 1px rgba(60,50,35,.28),0 0 0 4px rgba(255,255,255,.55)}
+.sbLabelPrint{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.sbLabel::before{content:"";position:absolute;inset:11%;border-radius:50%;border:1px solid rgba(110,95,70,.22);z-index:2;pointer-events:none}
+.sbLabel::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(rgba(90,75,50,.05) .6px,transparent .8px),radial-gradient(circle at 38% 30%,rgba(255,255,255,.5),transparent 52%),radial-gradient(circle closest-side,transparent 76%,rgba(110,95,70,.16) 100%);background-size:3px 3px,auto,auto;z-index:2;pointer-events:none}
+.sbLabelFallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:rgba(90,78,58,.5)}
+.sbHole{position:absolute;left:50%;top:50%;width:3.6%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 50% 50%,#b3232a 0 26%,#7d151c 34%,rgba(0,0,0,.55) 42%,transparent 50%),radial-gradient(circle at 36% 30%,#eef0f2,#a7adb5 45%,#5c6168 72%,#26282c 100%);box-shadow:0 1px 3px rgba(0,0,0,.7),inset 0 1px 2px rgba(0,0,0,.8);z-index:3}
 .sbSheen,.sbSheenSpin{position:absolute;left:1.5%;top:1.5%;width:97%;height:97%;aspect-ratio:1/1;flex:none;border-radius:50%;pointer-events:none;mix-blend-mode:screen;-webkit-mask-image:radial-gradient(circle closest-side,transparent 0 39.5%,#000 44.5%);mask-image:radial-gradient(circle closest-side,transparent 0 39.5%,#000 44.5%)}
 .sbSheen{background:conic-gradient(from 196deg,transparent 0deg,rgba(255,255,255,.085) 34deg,rgba(255,255,255,.02) 68deg,transparent 104deg,transparent 180deg,rgba(255,255,255,.05) 214deg,rgba(255,255,255,.012) 244deg,transparent 282deg),radial-gradient(circle closest-side,transparent 52%,rgba(255,255,255,.026) 78%,transparent 94%);filter:blur(5px);z-index:3}
 .sbSheenSpin{background:conic-gradient(from 0deg,transparent 0 44deg,rgba(255,255,255,.04) 72deg,transparent 104deg,transparent 224deg,rgba(255,255,255,.03) 252deg,transparent 284deg);filter:blur(4px);animation:sbSpin 11s linear infinite;z-index:3;will-change:transform}
@@ -259,44 +270,49 @@ body[data-screen=sepia] #npProgFill{background:#9a6c33}
 .sbPivot{position:absolute;left:90%;top:9%;width:calc(var(--sb)*.105);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 36% 29%,#4c4f55,#1e1f23 56%,#0c0d0f 80%);box-shadow:0 calc(var(--sb)*.012) calc(var(--sb)*.03) rgba(0,0,0,.7),inset 0 0 0 1px rgba(255,255,255,.15),inset 0 0 0 calc(var(--sb)*.013) rgba(0,0,0,.34);z-index:6;pointer-events:none}
 .sbPivot::before{content:"";position:absolute;inset:31%;border-radius:50%;background:radial-gradient(circle at 36% 30%,#e9ebed,#969ca4 58%,#4e5359);box-shadow:0 1px 4px rgba(0,0,0,.65),inset 0 -1px 2px rgba(0,0,0,.45)}
 .sbPivot::after{content:"";position:absolute;left:50%;top:50%;width:11%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 40% 34%,#4a4d53,#101114 75%)}
-.sbMeta{position:absolute;left:0;right:0;bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 16px);z-index:2;display:flex;align-items:baseline;justify-content:center;gap:7px;padding:0 24px;color:rgba(244,241,234,.5);font-size:12.5px;line-height:1.35;text-align:center;pointer-events:none}
-#sbSong{font-weight:600;color:rgba(244,241,234,.74);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:58vw}
+.sbMeta{position:absolute;left:0;right:0;bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 16px);z-index:2;display:flex;align-items:baseline;justify-content:center;gap:7px;padding:0 24px;color:rgba(74,64,48,.62);font-size:12.5px;line-height:1.35;text-align:center;pointer-events:none}
+#sbSong{font-weight:600;color:rgba(43,37,27,.88);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:58vw}
 #sbArtist{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:34vw}
 #sbArtist:not(:empty)::before{content:"\2014  "}
-#sbPaused{display:none;align-items:center;gap:5px;font-size:10.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:rgba(244,241,234,.62);flex:none}
+#sbPaused{display:none;align-items:center;gap:5px;font-size:10.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:rgba(74,64,48,.72);flex:none}
 #standby.isPaused #sbPaused{display:inline-flex}
 @media (prefers-reduced-motion:reduce){.sbRecord,.sbSheenSpin{animation-duration:24s}.sbStage,.sbArm{transition:none}}
-/* sideways standby, per his drawing: the vinyl is oversized — wider than the
-   screen is tall — sitting low and a touch left, so the label rests near
-   the bottom third and the bottom of the record runs off screen while the
-   top arc spans most of the width. It spins clockwise (top moving right).
-   Like a real turntable, the tonearm pivot/base sits OFF the record, in
-   the top-right corner on plain background with a visible gap to the
-   record's edge; only the arm, headshell and needle reach over the
-   grooves. Plain dark background, tiny title top-left. */
-#standby.isLandscape{--sb:min(100vw,215dvh);background:#050506;padding:0}
-#standby.isLandscape .sbStage{position:absolute;left:48vw;top:73dvh;width:var(--sb);height:var(--sb);aspect-ratio:1/1;flex:none;flex-shrink:0;margin-left:calc(var(--sb)/-2);margin-top:calc(var(--sb)/-2);transform:none;transition:none}
-#standby.isLandscape .sbShadow{display:none}
-/* label a little smaller than before, still prominent: 28% of the record's
-   diameter, in line with a real LP label's share of the disc */
+/* sideways standby, like his reference photo: the vinyl is huge and
+   half off the left edge — its center (and the white label) sits right
+   on the edge, cropped in half, while the right arc of the grooves
+   fills the left half of the screen against a plain cream background.
+   It spins clockwise (top moving right). Like a real turntable, the
+   tonearm pivot/base sits OFF the record, on the cream to the upper
+   right with a clear gap to the record's edge; only the long arm,
+   headshell and needle reach over the grooves, and the needle rides
+   from the outer groove inward as the song plays. Tiny title sits
+   bottom-right on the cream. */
+#standby.isLandscape{--sb:min(200dvh,112vw);padding:0}
+#standby.isLandscape .sbStage{position:absolute;left:.5vw;top:51dvh;width:var(--sb);height:var(--sb);aspect-ratio:1/1;flex:none;flex-shrink:0;margin-left:calc(var(--sb)/-2);margin-top:calc(var(--sb)/-2);transform:none;transition:none}
+/* soft shadow lifting the record off the cream, showing as a crescent
+   along its right and bottom arcs */
+#standby.isLandscape .sbShadow{left:3.5%;top:4.5%;width:94%;opacity:.34;filter:blur(calc(var(--sb)*.028))}
+/* label 28% of the record's diameter, in line with a real LP label's
+   share of the disc — half of it cropped by the left edge */
 #standby.isLandscape .sbLabel{inset:36%}
-/* arm + pivot are pinned to the screen corner, not the oversized stage,
-   and not offset by the right safe-area inset: the notch sits mid-edge,
-   so the corner itself is clear, and subtracting the inset would push
-   the pivot back onto the record when he rotates notch-side right. The
-   longer arm keeps the needle on the outer-to-inner grooves as it drifts */
-#standby.isLandscape .sbArm{position:fixed;left:92.8vw;top:11dvh;width:26vw;height:7dvh;margin-top:-3.5dvh;filter:drop-shadow(4px 8px 5px rgba(0,0,0,.6))}
+#standby.isLandscape .sbHole{width:1.9%}
+/* arm + pivot are pinned to the screen, not the oversized stage, and
+   not offset by the right safe-area inset: the notch sits mid-edge,
+   so the upper area is clear. The pivot stays clear of the record's
+   edge at phone aspect ratios, and the long arm keeps the needle on
+   the outer-to-inner grooves as it drifts */
+#standby.isLandscape .sbArm{position:fixed;left:118dvh;top:12dvh;width:86dvh;height:7dvh;margin-top:-3.5dvh;filter:drop-shadow(4px 8px 5px rgba(58,48,32,.35))}
 #standby.isLandscape .sbTube{height:max(5px,1.7dvh)}
 #standby.isLandscape .sbStub{height:max(4px,1.1dvh)}
 #standby.isLandscape .sbCounter{left:-11.5%;width:7.5%;height:5.4dvh;border-radius:1.2dvh}
 #standby.isLandscape .sbCollar{height:3.4dvh;border-radius:.8dvh}
 #standby.isLandscape .sbLift{height:max(2px,.6dvh)}
-#standby.isLandscape .sbHead{height:4.8dvh;margin-left:-2.9vw;margin-top:-2.4dvh}
+#standby.isLandscape .sbHead{height:4.8dvh;margin-left:-6dvh;margin-top:-2.4dvh}
 #standby.isLandscape .sbNeedle{width:1.6dvh;height:1.6dvh}
-#standby.isLandscape .sbPivot{position:fixed;left:92.8vw;top:11dvh;width:12dvh;box-shadow:0 4px 12px rgba(0,0,0,.7),inset 0 0 0 1px rgba(255,255,255,.15),inset 0 0 0 1.6dvh rgba(0,0,0,.34)}
-#standby.isLandscape .sbMeta{left:calc(env(safe-area-inset-left,0px) + 18px);right:auto;bottom:auto;top:calc(env(safe-area-inset-top,0px) + 14px);transform:none;width:min(38vw,320px);justify-content:flex-start;text-align:left;padding:0;font-size:11px;text-shadow:0 1px 6px rgba(0,0,0,.9)}
-#standby.isLandscape #sbSong{max-width:22vw}
-#standby.isLandscape #sbArtist{max-width:14vw}
+#standby.isLandscape .sbPivot{position:fixed;left:118dvh;top:12dvh;width:12dvh;box-shadow:0 4px 12px rgba(58,48,32,.4),inset 0 0 0 1px rgba(255,255,255,.15),inset 0 0 0 1.6dvh rgba(0,0,0,.34)}
+#standby.isLandscape .sbMeta{left:auto;right:calc(env(safe-area-inset-right,0px) + 22px);bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 18px);transform:none;width:min(44vw,380px);justify-content:flex-end;text-align:right;padding:0;font-size:11.5px}
+#standby.isLandscape #sbSong{max-width:26vw}
+#standby.isLandscape #sbArtist{max-width:16vw}
 
 /* wheel */
 #wheelZone{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding-top:8px}
@@ -574,7 +590,7 @@ body[data-custom="1"] #centerBtn{background-image:var(--center-bg);background-si
 <div id="standby" data-vinyl="black" aria-hidden="true">
   <div class="sbStage">
     <div class="sbShadow"></div>
-    <div class="sbRecord"><img class="sbPicture" id="sbPicture" alt=""><div class="sbLabel"><div class="sbLabelFallback"><svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 18.5A2.5 2.5 0 1 1 6.5 16c.54 0 1.04.17 1.5.47V5l11-2.2V15a2.5 2.5 0 1 1-1.5-2.24V6.1L9 7.9v10.6z"/></svg></div><img id="sbCover" alt=""></div><div class="sbHole"></div></div>
+    <div class="sbRecord"><img class="sbPicture" id="sbPicture" alt=""><div class="sbDust" aria-hidden="true"></div><div class="sbLabel"><div class="sbLabelFallback"><svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 18.5A2.5 2.5 0 1 1 6.5 16c.54 0 1.04.17 1.5.47V5l11-2.2V15a2.5 2.5 0 1 1-1.5-2.24V6.1L9 7.9v10.6z"/></svg></div><svg class="sbLabelPrint" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="sbLabelPath" d="M50,50 m-45.5,0 a45.5,45.5 0 1,1 91,0 a45.5,45.5 0 1,1 -91,0"/></defs><text font-size="5" letter-spacing="1.6" fill="rgba(96,82,62,.6)" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-weight="600"><textPath href="#sbLabelPath">LONG PLAY &#183; 33&#8531; RPM &#183; STEREO &#183; LONG PLAY &#183; 33&#8531; RPM &#183; STEREO &#183;</textPath></text></svg><img id="sbCover" alt=""></div><div class="sbHole"></div></div>
     <div class="sbSheen"></div><div class="sbSheenSpin"></div>
     <div class="sbArm" id="sbArm"><div class="sbStub"></div><div class="sbCounter"></div><div class="sbTube"></div><div class="sbCollar"></div><div class="sbLift"></div><div class="sbHead"><div class="sbCart"></div></div><div class="sbNeedle"></div></div>
     <div class="sbPivot"></div>
@@ -3188,7 +3204,7 @@ document.addEventListener("visibilitychange",function(){
 });
 /* sideways standby: the rotation itself is the only trigger.
    Landscape while a song plays brings the oversized vinyl up
-   (centered, low, running off the bottom, tonearm top-right);
+   (huge, half off the left edge on cream, tonearm upper-right);
    portrait puts it away. Gated to phone-sized
    screens so resizing a desktop window never triggers it. The
    overlay never touches the player, so music keeps playing. */
