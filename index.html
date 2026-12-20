@@ -294,35 +294,6 @@ body[data-screen=sepia] #npProgFill{background:#9a6c33}
 #standby.isLandscape .sbMeta{left:calc(env(safe-area-inset-left,0px) + 18px);right:auto;bottom:auto;top:calc(env(safe-area-inset-top,0px) + 14px);transform:none;width:min(38vw,320px);justify-content:flex-start;text-align:left;padding:0;font-size:11px;text-shadow:0 1px 6px rgba(0,0,0,.9)}
 #standby.isLandscape #sbSong{max-width:22vw}
 #standby.isLandscape #sbArtist{max-width:14vw}
-/* vinyl editor: draw on the record while sideways. The canvas lives
-   inside the spinning record, so the artwork rotates with it; while
-   editing the spin pauses (music keeps playing) so strokes land
-   exactly under the finger. Artwork is saved per vinyl theme. */
-.sbArt{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:1/1;border-radius:50%;z-index:2;pointer-events:none;touch-action:none}
-#standby.isEditing .sbArt{pointer-events:auto;cursor:crosshair}
-#standby.isEditing .sbRecord,#standby.isEditing .sbSheenSpin{animation-play-state:paused}
-#sbEditBtn{position:absolute;left:calc(env(safe-area-inset-left,0px) + 14px);bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 14px);z-index:8;display:none;align-items:center;gap:6px;padding:8px 13px;border-radius:99px;border:1px solid rgba(255,255,255,.22);background:rgba(12,12,14,.42);color:rgba(244,241,234,.82);font:600 12.5px "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.02em;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-#sbEditBtn svg{display:block;opacity:.85}
-#sbEditBtn:active{background:rgba(40,40,46,.6)}
-#standby.show #sbEditBtn{display:inline-flex}
-#standby.isEditing #sbEditBtn{display:none}
-#sbToolbar{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 10px);z-index:9;display:none;flex-wrap:wrap;align-items:center;justify-content:center;gap:7px 9px;max-width:calc(100vw - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px) - 20px);padding:9px 12px;border-radius:20px;border:1px solid rgba(255,255,255,.16);background:rgba(14,14,17,.68);color:#f4f1ea;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(0,0,0,.5)}
-#standby.isEditing #sbToolbar{display:flex}
-.sbToolGroup{display:flex;align-items:center;gap:7px}
-.sbSwatch{width:27px;height:27px;flex:none;border-radius:50%;border:1px solid rgba(255,255,255,.35);padding:0;cursor:pointer;box-shadow:inset 0 1px 2px rgba(255,255,255,.35),0 1px 3px rgba(0,0,0,.45)}
-.sbSwatch.on{box-shadow:0 0 0 2px #0c0c0e,0 0 0 4px #fff}
-.sbCustom{position:relative;width:27px;height:27px;flex:none;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:conic-gradient(#e0483f,#f5c542,#3fae5a,#2f7fd6,#8a63c9,#e0483f);cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.45)}
-.sbCustom.on{box-shadow:0 0 0 2px #0c0c0e,0 0 0 4px #fff}
-.sbCustom input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;padding:0;border:0}
-.sbSep{width:1px;height:24px;flex:none;background:rgba(255,255,255,.18)}
-.sbBrush{width:30px;height:30px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:50%;border:1px solid transparent;background:none;padding:0;cursor:pointer}
-.sbBrush i{display:block;border-radius:50%;background:#f4f1ea}
-.sbBrush.on{border-color:rgba(255,255,255,.75);background:rgba(255,255,255,.12)}
-.sbTool{flex:none;padding:7px 11px;border-radius:99px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);color:#f4f1ea;font:600 12.5px "Helvetica Neue",Helvetica,Arial,sans-serif;cursor:pointer}
-.sbTool:active{background:rgba(255,255,255,.18)}
-.sbTool.on{background:#f4f1ea;color:#141416;border-color:#f4f1ea}
-.sbTool:disabled{opacity:.35;cursor:default}
-.sbTool.sbDone{background:#f4f1ea;color:#141416;border-color:#f4f1ea;padding:7px 15px}
 
 /* wheel */
 #wheelZone{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding-top:8px}
@@ -448,24 +419,12 @@ body[data-custom="1"] #centerBtn{background-image:var(--center-bg);background-si
 <div id="standby" data-vinyl="black" aria-hidden="true">
   <div class="sbStage">
     <div class="sbShadow"></div>
-    <div class="sbRecord"><img class="sbPicture" id="sbPicture" alt=""><div class="sbLabel"><div class="sbLabelFallback"><svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 18.5A2.5 2.5 0 1 1 6.5 16c.54 0 1.04.17 1.5.47V5l11-2.2V15a2.5 2.5 0 1 1-1.5-2.24V6.1L9 7.9v10.6z"/></svg></div><img id="sbCover" alt=""></div><canvas class="sbArt" id="sbArt" width="1536" height="1536" aria-hidden="true"></canvas><div class="sbHole"></div></div>
+    <div class="sbRecord"><img class="sbPicture" id="sbPicture" alt=""><div class="sbLabel"><div class="sbLabelFallback"><svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 18.5A2.5 2.5 0 1 1 6.5 16c.54 0 1.04.17 1.5.47V5l11-2.2V15a2.5 2.5 0 1 1-1.5-2.24V6.1L9 7.9v10.6z"/></svg></div><img id="sbCover" alt=""></div><div class="sbHole"></div></div>
     <div class="sbSheen"></div><div class="sbSheenSpin"></div>
     <div class="sbArm" id="sbArm"><div class="sbStub"></div><div class="sbCounter"></div><div class="sbTube"></div><div class="sbCollar"></div><div class="sbLift"></div><div class="sbHead"><div class="sbCart"></div></div><div class="sbNeedle"></div></div>
     <div class="sbPivot"></div>
   </div>
   <div class="sbMeta"><span id="sbSong"></span><span id="sbArtist"></span><span id="sbPaused"><svg width="8" height="10" viewBox="0 0 9 11" fill="currentColor" aria-hidden="true"><rect x="0" y="0" width="3" height="11"/><rect x="6" y="0" width="3" height="11"/></svg>Paused</span></div>
-  <button id="sbEditBtn" type="button" aria-label="Edit vinyl"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>Edit</button>
-  <div id="sbToolbar" role="toolbar" aria-label="Vinyl editor">
-    <div class="sbToolGroup" id="sbSwatches"></div>
-    <label class="sbCustom" id="sbCustomWrap" title="Custom color"><input type="color" id="sbColor" value="#e0483f" aria-label="Custom color"></label>
-    <span class="sbSep" aria-hidden="true"></span>
-    <div class="sbToolGroup" id="sbBrushes" role="group" aria-label="Brush size"></div>
-    <span class="sbSep" aria-hidden="true"></span>
-    <button class="sbTool" id="sbErase" type="button" aria-pressed="false">Erase</button>
-    <button class="sbTool" id="sbUndo" type="button">Undo</button>
-    <button class="sbTool" id="sbClear" type="button">Clear</button>
-    <button class="sbTool sbDone" id="sbDone" type="button">Done</button>
-  </div>
 </div>
 <label style="position:absolute;opacity:0;pointer-events:none" aria-hidden="true"><input type="checkbox" id="hapticSwitch" switch></label>
 <script>
@@ -489,7 +448,6 @@ function isVinylTheme(id){for(var i=0;i<VINYL_THEMES.length;i++)if(VINYL_THEMES[
 function applyVinyl(){
  var el=document.getElementById("standby");
  if(el)el.dataset.vinyl=isVinylTheme(settings.vinyl)?settings.vinyl:"black";
- if(typeof loadSbArt==="function")loadSbArt(); /* artwork is kept per vinyl theme */
 }
 function P(id,label,finish,font,body,body2,wheel,center,screen,text,accent,accentText,status,statusText,wheelText){
  return{id:id,label:label,theme:{preset:id,finish:finish,wheelStyle:"classic",font:font,colors:{body:body,body2:body2,wheel:wheel,center:center,screen:screen,text:text,accent:accent,accentText:accentText,status:status,statusText:statusText,wheelText:wheelText}}};
@@ -1675,212 +1633,11 @@ document.getElementById("centerBtn").addEventListener("pointerdown",function(e){
    A screen Wake Lock is held while standby shows, where allowed. */
 var standbyOn=false,wakeLock=null;
 var sbEl=document.getElementById("standby"),sbArm=document.getElementById("sbArm");
+try{localStorage.removeItem("ipod-vinyl-art")}catch(e){} /* drawing editor removed: clear its saved art */
 var sbCover=document.getElementById("sbCover"),sbPicture=document.getElementById("sbPicture");
 var sbRecordEl=sbEl.querySelector(".sbRecord"),sbPivotEl=sbEl.querySelector(".sbPivot"),sbStageEl=sbEl.querySelector(".sbStage");
 sbCover.addEventListener("error",function(){sbCover.style.display="none"});
 sbPicture.addEventListener("error",function(){sbPicture.style.display="none"});
-/* ---------- vinyl editor (sideways standby) ----------
-   Tap Edit in the corner: the record's spin pauses (the song keeps
-   playing) and you draw on it with a finger — colors, brush sizes,
-   eraser, undo, clear. Strokes are kept as vectors in localStorage,
-   one drawing per vinyl theme, and the canvas sits inside the
-   spinning record so the artwork turns with it after Done. */
-var sbEditing=false,sbArtEl=document.getElementById("sbArt");
-var sbArtCtx=sbArtEl?sbArtEl.getContext("2d"):null;
-var sbStrokes=[],sbUndoStack=[],sbArtTheme=null,sbDrawStroke=null,sbDrawPointer=null;
-var sbTool={color:"#ffffff",size:21,erase:false};
-var SB_COLORS=["#ffffff","#141416","#e0483f","#f08a2b","#f5c542","#3fae5a","#2f7fd6","#8a63c9","#e2739f"];
-var SB_SIZES=[9,21,42,78]; /* brush widths in canvas pixels (1536 across) */
-function sbThemeId(){return isVinylTheme(settings.vinyl)?settings.vinyl:"black"}
-function sbArtStore(){
- try{var o=JSON.parse(localStorage.getItem("ipod-vinyl-art")||"null");return o&&typeof o==="object"?o:{}}catch(e){return{}}
-}
-function loadSbArt(){
- if(!sbArtCtx)return;
- var theme=sbThemeId();
- if(theme===sbArtTheme){syncSbToolbar();return} /* already loaded; keep undo history */
- sbArtTheme=theme;sbUndoStack=[];sbDrawStroke=null;sbDrawPointer=null;
- var raw=sbArtStore()[theme];
- sbStrokes=[];
- if(Array.isArray(raw))raw.forEach(function(s){
-  if(!s||!Array.isArray(s.pts)||!s.pts.length)return;
-  if(s.c!=="erase"&&!isHex(s.c))return;
-  var pts=[];
-  s.pts.forEach(function(p){
-   if(Array.isArray(p)&&isFinite(p[0])&&isFinite(p[1]))
-    pts.push([Math.max(-.2,Math.min(1.2,p[0])),Math.max(-.2,Math.min(1.2,p[1]))]);
-  });
-  if(pts.length)sbStrokes.push({c:s.c,w:Math.max(2,Math.min(120,+s.w||21)),pts:pts});
- });
- redrawSbArt();syncSbToolbar();
-}
-function saveSbArt(){
- if(!sbArtTheme)return;
- try{
-  var store=sbArtStore();
-  if(sbStrokes.length)store[sbArtTheme]=sbStrokes;else delete store[sbArtTheme];
-  localStorage.setItem("ipod-vinyl-art",JSON.stringify(store));
- }catch(e){}
-}
-function sbClipArt(){
- sbArtCtx.beginPath();
- sbArtCtx.arc(768,768,768,0,Math.PI*2);
- sbArtCtx.clip();
-}
-function drawSbSegment(s,a,b){
- if(!sbArtCtx)return;
- sbArtCtx.save();sbClipArt();
- sbArtCtx.globalCompositeOperation=s.c==="erase"?"destination-out":"source-over";
- sbArtCtx.strokeStyle=s.c==="erase"?"#000":s.c;
- sbArtCtx.fillStyle=sbArtCtx.strokeStyle;
- sbArtCtx.lineWidth=s.w;sbArtCtx.lineCap="round";sbArtCtx.lineJoin="round";
- if(a[0]===b[0]&&a[1]===b[1]){
-  sbArtCtx.beginPath();
-  sbArtCtx.arc(a[0]*1536,a[1]*1536,s.w/2,0,Math.PI*2);
-  sbArtCtx.fill();
- }else{
-  sbArtCtx.beginPath();
-  sbArtCtx.moveTo(a[0]*1536,a[1]*1536);
-  sbArtCtx.lineTo(b[0]*1536,b[1]*1536);
-  sbArtCtx.stroke();
- }
- sbArtCtx.restore();
-}
-function redrawSbArt(){
- if(!sbArtCtx)return;
- sbArtCtx.clearRect(0,0,1536,1536);
- sbStrokes.forEach(function(s){
-  if(s.pts.length===1)drawSbSegment(s,s.pts[0],s.pts[0]);
-  for(var i=1;i<s.pts.length;i++)drawSbSegment(s,s.pts[i-1],s.pts[i]);
- });
-}
-/* screen point -> record point, undoing the record's current spin
-   angle so the stroke lands exactly under the finger */
-function sbPoint(e){
- var rec=sbRecordEl.getBoundingClientRect();
- var dx=e.clientX-(rec.left+rec.width/2),dy=e.clientY-(rec.top+rec.height/2);
- var size=sbRecordEl.offsetWidth||rec.width,ang=0;
- var m=getComputedStyle(sbRecordEl).transform;
- if(m&&m.indexOf("matrix(")===0){
-  var parts=m.slice(7,-1).split(",");
-  ang=Math.atan2(parseFloat(parts[1]),parseFloat(parts[0]));
- }
- var cos=Math.cos(ang),sin=Math.sin(ang);
- var lx=dx*cos+dy*sin,ly=-dx*sin+dy*cos;
- return [Math.round((lx/size+.5)*10000)/10000,Math.round((ly/size+.5)*10000)/10000];
-}
-function pushSbUndo(){
- sbUndoStack.push(JSON.stringify(sbStrokes));
- if(sbUndoStack.length>40)sbUndoStack.shift();
- syncSbToolbar();
-}
-if(sbArtEl){
- sbArtEl.addEventListener("pointerdown",function(e){
-  if(!sbEditing||sbDrawStroke)return;
-  e.preventDefault();e.stopPropagation();
-  try{sbArtEl.setPointerCapture(e.pointerId)}catch(err){}
-  pushSbUndo();
-  var p=sbPoint(e);
-  sbDrawStroke={c:sbTool.erase?"erase":sbTool.color,w:sbTool.size,pts:[p]};
-  sbDrawPointer=e.pointerId;
-  sbStrokes.push(sbDrawStroke);
-  drawSbSegment(sbDrawStroke,p,p);
- });
- sbArtEl.addEventListener("pointermove",function(e){
-  if(!sbEditing||!sbDrawStroke||e.pointerId!==sbDrawPointer)return;
-  e.preventDefault();e.stopPropagation();
-  var p=sbPoint(e),last=sbDrawStroke.pts[sbDrawStroke.pts.length-1];
-  var dx=p[0]-last[0],dy=p[1]-last[1];
-  if(dx*dx+dy*dy<0.000004)return; /* ~3 canvas px between points */
-  sbDrawStroke.pts.push(p);
-  drawSbSegment(sbDrawStroke,last,p);
- });
- ["pointerup","pointercancel"].forEach(function(ev){
-  sbArtEl.addEventListener(ev,function(e){
-   if(!sbDrawStroke||e.pointerId!==sbDrawPointer)return;
-   e.preventDefault();e.stopPropagation();
-   sbDrawStroke=null;sbDrawPointer=null;
-   saveSbArt();syncSbToolbar();
-  });
- });
-}
-function syncSbToolbar(){
- var sw=document.getElementById("sbSwatches");
- if(sw)Array.prototype.forEach.call(sw.children,function(b){
-  b.classList.toggle("on",!sbTool.erase&&b.dataset.color===sbTool.color);
- });
- var custom=document.getElementById("sbCustomWrap");
- if(custom)custom.classList.toggle("on",!sbTool.erase&&SB_COLORS.indexOf(sbTool.color)<0);
- var br=document.getElementById("sbBrushes");
- if(br)Array.prototype.forEach.call(br.children,function(b){
-  b.classList.toggle("on",+b.dataset.size===sbTool.size);
- });
- var er=document.getElementById("sbErase");
- if(er){er.classList.toggle("on",sbTool.erase);er.setAttribute("aria-pressed",sbTool.erase?"true":"false")}
- var un=document.getElementById("sbUndo");
- if(un)un.disabled=!sbUndoStack.length;
- var cl=document.getElementById("sbClear");
- if(cl)cl.disabled=!sbStrokes.length;
-}
-(function buildSbToolbar(){
- var sw=document.getElementById("sbSwatches"),br=document.getElementById("sbBrushes");
- if(sw)SB_COLORS.forEach(function(c){
-  var b=document.createElement("button");
-  b.type="button";b.className="sbSwatch";b.dataset.color=c;
-  b.style.background=c;b.setAttribute("aria-label","Color "+c);
-  b.addEventListener("click",function(){sbTool.color=c;sbTool.erase=false;syncSbToolbar()});
-  sw.appendChild(b);
- });
- if(br)SB_SIZES.forEach(function(s,i){
-  var b=document.createElement("button");
-  b.type="button";b.className="sbBrush";b.dataset.size=s;
-  b.setAttribute("aria-label","Brush size "+(i+1));
-  var dot=document.createElement("i"),d=[5,9,14,20][i];
-  dot.style.width=d+"px";dot.style.height=d+"px";
-  b.appendChild(dot);
-  b.addEventListener("click",function(){sbTool.size=s;syncSbToolbar()});
-  br.appendChild(b);
- });
- var colorInp=document.getElementById("sbColor"),custom=document.getElementById("sbCustomWrap");
- if(colorInp)colorInp.addEventListener("input",function(){
-  if(isHex(colorInp.value)){
-   sbTool.color=colorInp.value.toLowerCase();sbTool.erase=false;
-   if(custom)custom.style.background=sbTool.color;
-   syncSbToolbar();
-  }
- });
- var er=document.getElementById("sbErase");
- if(er)er.addEventListener("click",function(){sbTool.erase=!sbTool.erase;syncSbToolbar()});
- var un=document.getElementById("sbUndo");
- if(un)un.addEventListener("click",function(){
-  if(!sbUndoStack.length)return;
-  try{sbStrokes=JSON.parse(sbUndoStack.pop())}catch(e){sbStrokes=[]}
-  redrawSbArt();saveSbArt();syncSbToolbar();
- });
- var cl=document.getElementById("sbClear");
- if(cl)cl.addEventListener("click",function(){
-  if(!sbStrokes.length)return;
-  pushSbUndo();sbStrokes=[];redrawSbArt();saveSbArt();syncSbToolbar();
- });
- var done=document.getElementById("sbDone");
- if(done)done.addEventListener("click",function(){closeSbEditor();tick(false)});
- var edit=document.getElementById("sbEditBtn");
- if(edit)edit.addEventListener("click",function(){openSbEditor()});
- syncSbToolbar();
-})();
-function openSbEditor(){
- if(!standbyOn||sbEditing)return;
- loadSbArt();
- sbEditing=true;
- sbEl.classList.add("isEditing"); /* pauses the spin; music keeps playing */
- syncSbToolbar();tick(false);
-}
-function closeSbEditor(){
- if(!sbEditing)return;
- sbEditing=false;sbDrawStroke=null;sbDrawPointer=null;
- sbEl.classList.remove("isEditing"); /* spin resumes, art turns with the record */
- saveSbArt();
-}
 /* ---------- tonearm: smooth, continuous needle travel ----------
    The needle starts on the outer groove and rides inward in step with
    the song, ending on the inner groove. Three things keep it from
@@ -2080,14 +1837,12 @@ function enterStandby(){
  if(standbyOn||!nowPlaying)return;
  standbyOn=true;
  sbProg.snap=true;sbProg.geom=null;sbProg.angle=null;
- loadSbArt();
  updateStandbyTrack();
  sbEl.classList.add("show");sbEl.removeAttribute("aria-hidden");
  requestWakeLock();
 }
 function exitStandby(){
  if(!standbyOn)return;
- closeSbEditor(); /* rotating upright leaves the editor too */
  standbyOn=false;
  if(sbProg.raf){cancelAnimationFrame(sbProg.raf);sbProg.raf=0}
  sbProg.lastFrame=0;
@@ -2095,10 +1850,8 @@ function exitStandby(){
  releaseWakeLock();
 }
 /* taps in landscape do nothing — only rotating back upright exits.
-   Swallow the touch so nothing underneath the vinyl gets it. The
-   Edit button and editor toolbar are the exception. */
+   Swallow the touch so nothing underneath the vinyl gets it. */
 sbEl.addEventListener("pointerdown",function(e){
- if(e.target.closest&&e.target.closest("#sbToolbar,#sbEditBtn")){e.stopPropagation();return}
  e.preventDefault();e.stopPropagation();
 });
 document.addEventListener("visibilitychange",function(){
@@ -2169,7 +1922,7 @@ document.addEventListener("keydown",function(e){
  document.addEventListener(ev,function(e){e.preventDefault()},{passive:false});
 });
 document.addEventListener("touchmove",function(e){
- if(e.target&&e.target.closest&&e.target.closest(".themeEditor,#sbToolbar"))return;
+ if(e.target&&e.target.closest&&e.target.closest(".themeEditor"))return;
  e.preventDefault();
 },{passive:false});
 /* clock */
