@@ -432,6 +432,11 @@ body[data-custom="1"] #centerBtn{background-image:var(--center-bg);background-si
 .homeDots{position:relative;display:flex;justify-content:center;gap:7px;padding:2px 0 8px}
 .homeDots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.45);display:block}
 .homeDots i.on{background:#fff}
+.homeDots button{border:0;background:none;padding:5px 4px;margin:-5px 0;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.homeGrid.pageInR{animation:homePageR .26s ease}
+.homeGrid.pageInL{animation:homePageL .26s ease}
+@keyframes homePageR{from{opacity:.35;transform:translateX(34px)}to{opacity:1;transform:none}}
+@keyframes homePageL{from{opacity:.35;transform:translateX(-34px)}to{opacity:1;transform:none}}
 .miniPlayer{position:relative;margin:0 12px 8px;display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:16px;background:rgba(12,12,16,.52);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),0 6px 18px rgba(0,0,0,.3);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 .miniPlayer img,.miniNoArt{width:40px;height:40px;flex:none;border-radius:7px;object-fit:cover;display:block;background:rgba(255,255,255,.16)}
 .miniTxt{flex:1;min-width:0;text-align:left}
@@ -439,8 +444,8 @@ body[data-custom="1"] #centerBtn{background-image:var(--center-bg);background-si
 .miniTxt span{display:block;font-size:11.5px;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
 .miniBtn{flex:none;width:38px;height:38px;border:0;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
 .miniBtn:active{background:rgba(255,255,255,.34)}
-.homeDock{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:10px 10px 14px;background:linear-gradient(rgba(255,255,255,.30),rgba(255,255,255,.10) 46%,rgba(0,0,0,.20));box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(0,0,0,.25);-webkit-backdrop-filter:blur(10px) saturate(1.3);backdrop-filter:blur(10px) saturate(1.3)}
-.homeDock .appGlyph{width:min(52px,13.5vw);height:min(52px,13.5vw);border-radius:10px;-webkit-box-reflect:below 2px linear-gradient(transparent 74%,rgba(255,255,255,.26))}
+.homeDock{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:10px 14px 14px;background:linear-gradient(rgba(255,255,255,.30),rgba(255,255,255,.10) 46%,rgba(0,0,0,.20));box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(0,0,0,.25);-webkit-backdrop-filter:blur(10px) saturate(1.3);backdrop-filter:blur(10px) saturate(1.3)}
+.homeDock .appGlyph{width:58px;height:58px;border-radius:11px;-webkit-box-reflect:below 2px linear-gradient(transparent 74%,rgba(255,255,255,.26))}
 .homeDock .appLbl{display:none}
 /* generic app sheet */
 .appSheet{position:absolute;inset:0;display:flex;flex-direction:column;background:#f2f2f7;color:#111;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
@@ -546,7 +551,7 @@ body[data-custom="1"] #centerBtn{background-image:var(--center-bg);background-si
 .wpConfirm button{flex:1;border:0;border-radius:11px;padding:12px;font:inherit;font-size:15px;font-weight:800;cursor:pointer;background:rgba(128,128,128,.18);color:inherit}
 .wpConfirm button.wpConfirmDel{background:#e5484d;color:#fff}
 .wpPreviewHint{text-align:center;font-size:12.5px;font-weight:700;color:#2f6fd6;margin:0 16px 8px}.wpMsg{margin:10px 16px 0;font-size:13px;line-height:1.45;color:#2f7d3c;text-align:center;min-height:18px}
-@media (max-height:640px){.appGlyph{width:50px;height:50px;border-radius:11px}.homeDock .appGlyph{width:46px;height:46px}.homeGrid{gap:12px 6px;padding-top:13px}.calcVal{font-size:42px}.bigTime{font-size:46px}}
+@media (max-height:640px){.appGlyph{width:50px;height:50px;border-radius:11px}.homeDock .appGlyph{width:50px;height:50px}.homeGrid{gap:12px 6px;padding-top:13px}.calcVal{font-size:42px}.bigTime{font-size:46px}}
 @media (prefers-reduced-motion:reduce){.homeScreen *{transition:none!important}}
 @media (min-width:700px){#device{padding-left:22vw;padding-right:22vw}#wheel{width:min(38dvh,340px)}}
 @media (max-height:640px){.row{font-size:16px}#wheel{width:min(62vw,42dvh,270px)}}
@@ -1490,7 +1495,7 @@ function renderNP(s){
  updateProgress();
 }
 function renderAbout(s){
- view.innerHTML='<div class="about"><b>iPod</b><br><br>'+PLAYLISTS.length+' playlists, '+allSongs.length+' songs<br><br>This is your Home Screen: tap an app to open it, MENU walks back here. Music is the classic click-wheel iPod. Change the background in Settings, under Wallpaper \u2014 tap Add my photo to use your own photos, they stay saved in My Wallpapers. Calendar shows your synced events with dots on busy days, Messages jumps straight to your iPhone Messages app, and Muse opens the Muse app. Scroll the wheel in a circle, center selects. Tap the tiny magnifier in the top corner to search. Full songs play right here on the screen, on YouTube — ads may play. On iPhone, tap the video once for sound; in Now Playing, spin the wheel in a circle to scrub through the song, and the wheel also pauses, skips, and goes back. Music keeps playing while you use the other apps. In Now Playing, tap Float (PiP) once, then swipe home and the song keeps playing in a floating window \u2014 swipe that window to the edge to hide it. If you opened this from the Home Screen and PiP is blocked, open the same page in Safari, play a song, and tap Float (PiP) there. Turn your phone sideways while a song plays and standby takes over: a spinning vinyl with the album as its label. Turn it back upright to wake.<br><br>For true full screen: open this page in Safari, tap Share, then Add to Home Screen. Launch it from there and it fills the whole phone.</div>';
+ view.innerHTML='<div class="about"><b>iPod</b><br><br>'+PLAYLISTS.length+' playlists, '+allSongs.length+' songs<br><br>This is your Home Screen: tap an app to open it, swipe sideways for the second page (Safari lives there), MENU walks back here. Music is the classic click-wheel iPod. Change the background in Settings, under Wallpaper \u2014 tap Add my photo to use your own photos, they stay saved in My Wallpapers. Calendar shows your synced events with dots on busy days, Messages jumps straight to your iPhone Messages app, and Muse opens the Muse app. Scroll the wheel in a circle, center selects. Tap the tiny magnifier in the top corner to search. Full songs play right here on the screen, on YouTube — ads may play. On iPhone, tap the video once for sound; in Now Playing, spin the wheel in a circle to scrub through the song, and the wheel also pauses, skips, and goes back. Music keeps playing while you use the other apps. In Now Playing, tap Float (PiP) once, then swipe home and the song keeps playing in a floating window \u2014 swipe that window to the edge to hide it. If you opened this from the Home Screen and PiP is blocked, open the same page in Safari, play a song, and tap Float (PiP) there. Turn your phone sideways while a song plays and standby takes over: a spinning vinyl with the album as its label. Turn it back upright to wake.<br><br>For true full screen: open this page in Safari, tap Share, then Add to Home Screen. Launch it from there and it fills the whole phone.</div>';
 }
 /* ---------- iPod touch Home Screen + apps ----------
    The Home Screen is the root of the navigation stack: tap an icon
@@ -1675,7 +1680,8 @@ var HOME_APPS=[
  {id:"clock",label:"Clock"},{id:"calendar",label:"Calendar"},{id:"calculator",label:"Calculator"},{id:"muse",label:"Muse"},
  {id:"spotify",label:"Spotify"},{id:"youtube",label:"YouTube"},{id:"instagram",label:"Instagram"},{id:"duolingo",label:"Duolingo"}
 ];
-var DOCK_APPS=["music","photos","safari","messages","settings"];
+var HOME_PAGES=[HOME_APPS,[{id:"safari",label:"Safari"}]];
+var DOCK_APPS=["music","photos","messages","settings"];
 var SHORTCUTS={
  spotify:{scheme:"spotify:",web:"https://open.spotify.com"},
  youtube:{scheme:"youtube://",web:"https://www.youtube.com"},
@@ -1689,7 +1695,18 @@ function appLabel(id){
  for(var i=0;i<HOME_APPS.length;i++)if(HOME_APPS[i].id===id)return HOME_APPS[i].label;
  return id;
 }
-function homeScreen(sel){return{kind:"home",title:"",sel:sel||0}}
+function homeScreen(sel,page){return{kind:"home",title:"",sel:sel||0,page:page||0}}
+function homePageApps(s){return HOME_PAGES[Math.min(HOME_PAGES.length-1,Math.max(0,s.page||0))]}
+function setHomePage(s,p,sel){
+ p=Math.min(HOME_PAGES.length-1,Math.max(0,p));
+ if(p===(s.page||0))return false;
+ s._pageAnim=p>(s.page||0)?"pageInR":"pageInL";
+ s.page=p;
+ s.sel=sel==null?0:sel;
+ tick(false);render();
+ return true;
+}
+var homeSwipeAt=0;
 var shortcutOpening=false;
 function openExternal(scheme,web){
  if(shortcutOpening)return;
@@ -1729,9 +1746,13 @@ function homeIconBtn(app,i,sel,dock){
  return '<button type="button" class="appIconBtn'+(i===sel?" sel":"")+'" data-app="'+app.id+'" data-i="'+i+'" aria-label="Open '+app.label+'">'+inner+"</button>";
 }
 function renderHome(s){
- var grid=HOME_APPS.map(function(a,i){return homeIconBtn(a,i,s.sel,false)}).join("");
+ var pageApps=homePageApps(s);
+ var grid=pageApps.map(function(a,i){return homeIconBtn(a,i,s.sel,false)}).join("");
  var dock=DOCK_APPS.map(function(id,j){
-  return homeIconBtn({id:id,label:appLabel(id)},HOME_APPS.length+j,s.sel,true);
+  return homeIconBtn({id:id,label:appLabel(id)},pageApps.length+j,s.sel,true);
+ }).join("");
+ var dots=HOME_PAGES.map(function(_,p){
+  return '<button type="button" data-page="'+p+'" aria-label="Home page '+(p+1)+'" aria-current="'+(p===(s.page||0))+'"><i class="'+(p===(s.page||0)?"on":"")+'"></i></button>';
  }).join("");
  var mini="";
  if(nowPlaying){
@@ -1744,12 +1765,28 @@ function renderHome(s){
    +'<button type="button" class="miniBtn" id="miniOpen" aria-label="Open Now Playing"><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M9 18.5A2.5 2.5 0 1 1 6.5 16c.54 0 1.04.17 1.5.47V5l11-2.2V15a2.5 2.5 0 1 1-1.5-2.24V6.1L9 7.9v10.6z"/></svg></button></div>';
  }
  view.innerHTML='<div class="homeScreen" id="homeScreen">'
-  +'<div class="homeGrid">'+grid+'</div>'+mini
-  +'<div class="homeDots"><i class="on"></i></div>'
+  +'<div class="homeGrid'+(s._pageAnim?" "+s._pageAnim:"")+'" id="homeGrid">'+grid+'</div>'+mini
+  +'<div class="homeDots">'+dots+'</div>'
   +'<div class="homeDock">'+dock+'</div></div>';
+ s._pageAnim=null;
  applyWallpaperTo(document.getElementById("homeScreen"));
+ view.querySelectorAll(".homeDots button").forEach(function(b){
+  b.addEventListener("click",function(){setHomePage(s,+b.dataset.page,0)});
+ });
+ var hg=document.getElementById("homeGrid"),swipeStart=null;
+ hg.addEventListener("pointerdown",function(e){swipeStart={x:e.clientX,y:e.clientY,id:e.pointerId}});
+ hg.addEventListener("pointerup",function(e){
+  if(!swipeStart||e.pointerId!==swipeStart.id)return;
+  var dx=e.clientX-swipeStart.x,dy=e.clientY-swipeStart.y;
+  swipeStart=null;
+  if(Math.abs(dx)>42&&Math.abs(dx)>Math.abs(dy)*1.2){
+   homeSwipeAt=Date.now();
+   setHomePage(s,(s.page||0)+(dx<0?1:-1),0);
+  }
+ });
+ hg.addEventListener("pointercancel",function(){swipeStart=null});
  view.querySelectorAll(".appIconBtn").forEach(function(b){
-  b.addEventListener("click",function(e){s.sel=+b.dataset.i;if(b.dataset.app==="muse"||SHORTCUTS[b.dataset.app]){e.preventDefault();openApp(b.dataset.app);return}if(b.dataset.app==="messages"){tick(true);return}openApp(b.dataset.app)});
+  b.addEventListener("click",function(e){if(Date.now()-homeSwipeAt<400){e.preventDefault();return}s.sel=+b.dataset.i;if(b.dataset.app==="muse"||SHORTCUTS[b.dataset.app]){e.preventDefault();openApp(b.dataset.app);return}if(b.dataset.app==="messages"){tick(true);return}openApp(b.dataset.app)});
  });
  var mp=document.getElementById("miniPlay");
  if(mp){
@@ -2812,7 +2849,7 @@ function settingsMenu(sel){
 function activate(s){
  tick(true);
  if(s.kind==="home"){
-  var all=HOME_APPS.concat(DOCK_APPS.map(function(id){return{id:id}}));
+  var all=homePageApps(s).concat(DOCK_APPS.map(function(id){return{id:id}}));
   var app=all[Math.min(s.sel,all.length-1)];
   if(app)openApp(app.id);
   return;
@@ -2840,7 +2877,13 @@ function move(dir){
   return;
  }
  if(s.kind==="home"){
-  var maxHome=HOME_APPS.length+DOCK_APPS.length-1;
+  var maxHome=homePageApps(s).length+DOCK_APPS.length-1;
+  if(dir>0&&s.sel>=maxHome&&(s.page||0)<HOME_PAGES.length-1){setHomePage(s,(s.page||0)+1,0);return}
+  if(dir<0&&s.sel<=0&&(s.page||0)>0){
+   var prev=(s.page||0)-1;
+   setHomePage(s,prev,HOME_PAGES[prev].length+DOCK_APPS.length-1);
+   return;
+  }
   var nh=Math.min(maxHome,Math.max(0,s.sel+dir));
   if(nh!==s.sel){s.sel=nh;tick(false);render()}
   return;
