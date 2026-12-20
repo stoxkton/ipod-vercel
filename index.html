@@ -161,6 +161,24 @@ body[data-screen=sepia] .row.sel{background:linear-gradient(#c99a5b,#9a6c33)}
 body[data-screen=mono] #npProgFill{background:#2c4420}
 body[data-screen=sepia] #npProgFill{background:#9a6c33}
 #npTimes{font-size:12px;opacity:.55;margin-top:5px;font-variant-numeric:tabular-nums;display:flex;justify-content:space-between}
+/* recently played, right in Now Playing: tap a row to play it again */
+#npInfo.hasRecent #npHint{margin-top:8px}
+.npRecent{flex:1;min-height:0;display:flex;flex-direction:column;margin-top:12px}
+.npRecentHead{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.55;margin-bottom:4px}
+.npRecentList{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior:contain;scrollbar-width:none}
+.npRecentList::-webkit-scrollbar{display:none}
+.npRecentRow{display:flex;align-items:center;gap:8px;width:100%;padding:6px 2px 6px 0;border:0;border-top:1px solid rgba(128,128,128,.28);background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.npRecentRow:active{opacity:.5}
+.npRecentRow:focus-visible{outline:2px solid currentColor;outline-offset:-2px;border-radius:6px}
+.npRecentRow img,.npRecentNoArt{width:32px;height:32px;flex:none;border-radius:5px;object-fit:cover;display:block;background:rgba(128,128,128,.22)}
+.npRecentTxt{flex:1;min-width:0}
+.npRecentTxt b{display:block;font-size:13px;line-height:1.2;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.npRecentTxt span{display:block;font-size:11px;opacity:.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.npRecentPlay{flex:none;width:0;height:0;border-top:5px solid transparent;border-bottom:5px solid transparent;border-left:8px solid currentColor;opacity:.5}
+.npEmptyRecent{position:absolute;inset:0;display:flex;flex-direction:column;padding:18px 16px 12px;text-align:left}
+.npEmptyRecent h2{font-size:20px}
+.npEmptyRecent p{opacity:.6;font-size:14px;line-height:1.45;margin:4px 0 8px}
+.npEmptyRecent .npRecent{margin-top:6px}
 #embedDock{position:absolute;left:46%;right:0;top:30px;bottom:0;z-index:2;background:#000;visibility:hidden;overflow:hidden}
 #embedDock.show{visibility:visible}
 #embedDock iframe{position:absolute;left:0;top:0;width:200%;height:200%;transform:scale(.5);transform-origin:0 0;border:0;display:block;background:#000}
@@ -194,13 +212,13 @@ body[data-screen=sepia] #npProgFill{background:#9a6c33}
 #standby[data-vinyl=purple]{--v1:#5b2696;--v2:#33105c;--v3:#4a1d7d;--v-band:rgba(18,2,38,.5);--v-band-hi:rgba(225,195,255,.11);--v-line:rgba(210,175,255,.05);--v-rim:rgba(232,210,255,.24);--v-edge:rgba(24,4,48,.95);--v-edge2:#180430}
 #standby[data-vinyl=gold]{--v1:#cfa93c;--v2:#96771f;--v3:#b8942e;--v-band:rgba(74,52,4,.45);--v-band-hi:rgba(255,240,190,.22);--v-line:rgba(255,236,170,.09);--v-rim:rgba(255,244,200,.5);--v-edge:rgba(92,66,8,.95);--v-edge2:#5c4208}
 #standby[data-vinyl=marble]{--v1:#e9e7e2;--v2:#cfccc5;--v3:#dedbd4;--v-band:rgba(90,88,84,.34);--v-band-hi:rgba(255,255,255,.4);--v-line:rgba(70,68,64,.06);--v-rim:rgba(255,255,255,.65);--v-edge:rgba(122,120,114,.9);--v-edge2:#8a8882}
-.sbStage{position:relative;width:var(--sb);height:var(--sb);flex:none;transform:scale(.985);transition:transform .6s cubic-bezier(.2,.8,.25,1)}
+.sbStage{position:relative;width:var(--sb);height:var(--sb);aspect-ratio:1/1;flex:none;flex-shrink:0;transform:scale(.985);transition:transform .6s cubic-bezier(.2,.8,.25,1)}
 #standby.show .sbStage{transform:none}
 .sbShadow{position:absolute;left:5%;top:6.5%;width:90%;aspect-ratio:1;border-radius:50%;background:#000;filter:blur(calc(var(--sb)*.045));opacity:.8}
-.sbRecord{position:absolute;left:1.5%;top:1.5%;width:97%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle closest-side,transparent 0 96.6%,var(--v-rim) 97.8%,var(--v-edge) 98.9%,var(--v-edge2) 100%),radial-gradient(circle closest-side,transparent 0 93.8%,var(--v-band-hi) 94.6%,var(--v-band) 95.4%,transparent 96.2%),radial-gradient(circle closest-side,transparent 0 46.8%,var(--v-band) 47.5%,var(--v-band-hi) 48.2%,transparent 48.9%,transparent 55.6%,var(--v-band) 56.3%,var(--v-band-hi) 57%,transparent 57.7%,transparent 63.1%,var(--v-band) 63.9%,var(--v-band-hi) 64.6%,transparent 65.3%,transparent 71.8%,var(--v-band) 72.5%,var(--v-band-hi) 73.2%,transparent 73.9%,transparent 80.4%,var(--v-band) 81.2%,var(--v-band-hi) 81.9%,transparent 82.6%,transparent 88.7%,var(--v-band) 89.4%,var(--v-band-hi) 90.1%,transparent 90.8%),repeating-radial-gradient(circle at 50% 50%,var(--v-line) 0 1px,transparent 1px 7px),repeating-radial-gradient(circle at 50% 50%,var(--v1) 0 1px,var(--v2) 1px 2px,var(--v3) 2px 3px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),inset 0 0 calc(var(--sb)*.03) rgba(0,0,0,.8);/* slow, calm spin that matches the song's pace, not a whirl */animation:sbSpin 11s linear infinite;will-change:transform}
-.sbRecord::before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 23% 30%,rgba(255,255,255,.13) 0 1px,transparent 1.7px),radial-gradient(circle at 71% 18%,rgba(255,255,255,.1) 0 1px,transparent 1.6px),radial-gradient(circle at 84% 57%,rgba(255,255,255,.12) 0 1.2px,transparent 1.9px),radial-gradient(circle at 36% 78%,rgba(255,255,255,.09) 0 1px,transparent 1.6px),radial-gradient(circle at 58% 86%,rgba(255,255,255,.11) 0 1px,transparent 1.7px),radial-gradient(circle at 14% 62%,rgba(255,255,255,.08) 0 1px,transparent 1.5px),radial-gradient(ellipse 16% 7% at 68% 72%,rgba(255,255,255,.028),transparent 70%),conic-gradient(from 24deg,transparent 0 26deg,rgba(255,255,255,.032) 40deg,transparent 58deg,transparent 168deg,rgba(255,255,255,.022) 184deg,transparent 204deg,transparent 300deg,rgba(255,255,255,.018) 314deg,transparent 330deg)}
-.sbRecord::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle closest-side,transparent 0 40.5%,rgba(255,255,255,.09) 41.6%,rgba(0,0,0,.45) 42.8%,transparent 44.2%);z-index:1}
-.sbPicture{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none;border-radius:50%;filter:saturate(.96) contrast(.98) brightness(.97)}
+.sbRecord{position:absolute;left:1.5%;top:1.5%;width:97%;height:97%;aspect-ratio:1/1;flex:none;flex-shrink:0;background-size:100% 100%;background-repeat:no-repeat;border-radius:50%;background:radial-gradient(circle closest-side,transparent 0 96.6%,var(--v-rim) 97.8%,var(--v-edge) 98.9%,var(--v-edge2) 100%),radial-gradient(circle closest-side,transparent 0 93.8%,var(--v-band-hi) 94.6%,var(--v-band) 95.4%,transparent 96.2%),radial-gradient(circle closest-side,transparent 0 46.8%,var(--v-band) 47.5%,var(--v-band-hi) 48.2%,transparent 48.9%,transparent 55.6%,var(--v-band) 56.3%,var(--v-band-hi) 57%,transparent 57.7%,transparent 63.1%,var(--v-band) 63.9%,var(--v-band-hi) 64.6%,transparent 65.3%,transparent 71.8%,var(--v-band) 72.5%,var(--v-band-hi) 73.2%,transparent 73.9%,transparent 80.4%,var(--v-band) 81.2%,var(--v-band-hi) 81.9%,transparent 82.6%,transparent 88.7%,var(--v-band) 89.4%,var(--v-band-hi) 90.1%,transparent 90.8%),repeating-radial-gradient(circle at 50% 50%,var(--v-line) 0 1px,transparent 1px 7px),repeating-radial-gradient(circle at 50% 50%,var(--v1) 0 1px,var(--v2) 1px 2px,var(--v3) 2px 3px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),inset 0 0 calc(var(--sb)*.03) rgba(0,0,0,.8);/* slow, calm spin that matches the song's pace, not a whirl */animation:sbSpin 11s linear infinite;will-change:transform}
+.sbRecord::before{content:"";position:absolute;inset:0;width:100%;height:100%;aspect-ratio:1/1;background-size:100% 100%;background-repeat:no-repeat;border-radius:50%;background:radial-gradient(circle at 23% 30%,rgba(255,255,255,.13) 0 1px,transparent 1.7px),radial-gradient(circle at 71% 18%,rgba(255,255,255,.1) 0 1px,transparent 1.6px),radial-gradient(circle at 84% 57%,rgba(255,255,255,.12) 0 1.2px,transparent 1.9px),radial-gradient(circle at 36% 78%,rgba(255,255,255,.09) 0 1px,transparent 1.6px),radial-gradient(circle at 58% 86%,rgba(255,255,255,.11) 0 1px,transparent 1.7px),radial-gradient(circle at 14% 62%,rgba(255,255,255,.08) 0 1px,transparent 1.5px),radial-gradient(ellipse 16% 7% at 68% 72%,rgba(255,255,255,.028),transparent 70%),conic-gradient(from 24deg,transparent 0 26deg,rgba(255,255,255,.032) 40deg,transparent 58deg,transparent 168deg,rgba(255,255,255,.022) 184deg,transparent 204deg,transparent 300deg,rgba(255,255,255,.018) 314deg,transparent 330deg)}
+.sbRecord::after{content:"";position:absolute;inset:0;width:100%;height:100%;aspect-ratio:1/1;background-size:100% 100%;background-repeat:no-repeat;border-radius:50%;background:radial-gradient(circle closest-side,transparent 0 40.5%,rgba(255,255,255,.09) 41.6%,rgba(0,0,0,.45) 42.8%,transparent 44.2%);z-index:1}
+.sbPicture{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:1/1;object-fit:cover;display:none;border-radius:50%;filter:saturate(.96) contrast(.98) brightness(.97)}
 #standby[data-vinyl=picture] .sbPicture{display:block}
 #standby[data-vinyl=picture] .sbLabel{display:none}
 /* grooves pressed over the artwork, plus the rim, like a real picture disc */
@@ -217,16 +235,16 @@ body[data-screen=sepia] #npProgFill{background:#9a6c33}
 #standby[data-vinyl=clear] .sbSheenSpin{background:conic-gradient(from 0deg,transparent 0 40deg,rgba(255,255,255,.10) 70deg,transparent 104deg,transparent 220deg,rgba(255,255,255,.07) 250deg,transparent 284deg)}
 #standby.isPaused .sbRecord,#standby.isPaused .sbSheenSpin{animation-play-state:paused}
 @keyframes sbSpin{to{transform:rotate(360deg)}}
-.sbLabel{position:absolute;inset:30%;border-radius:50%;overflow:hidden;background:linear-gradient(150deg,#3a3b40,#17181b);box-shadow:0 0 0 1px rgba(0,0,0,.65),0 1px 3px rgba(0,0,0,.55),inset 0 0 calc(var(--sb)*.016) rgba(0,0,0,.4);z-index:2}
+.sbLabel{position:absolute;inset:30%;aspect-ratio:1/1;border-radius:50%;overflow:hidden;background:linear-gradient(150deg,#3a3b40,#17181b);box-shadow:0 0 0 1px rgba(0,0,0,.65),0 1px 3px rgba(0,0,0,.55),inset 0 0 calc(var(--sb)*.016) rgba(0,0,0,.4);z-index:2}
 .sbLabel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.95) contrast(.98) brightness(.97)}
 .sbLabel::before{content:"";position:absolute;inset:4.5%;border-radius:50%;border:1px solid rgba(255,255,255,.13);box-shadow:inset 0 0 0 3px rgba(0,0,0,.06);z-index:2;pointer-events:none}
 .sbLabel::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(rgba(0,0,0,.055) .6px,transparent .8px),radial-gradient(circle at 38% 30%,rgba(255,255,255,.055),transparent 52%),radial-gradient(circle closest-side,transparent 70%,rgba(0,0,0,.3) 100%);background-size:3px 3px,auto,auto;z-index:2;pointer-events:none}
 .sbLabelFallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:rgba(244,241,234,.55)}
 .sbHole{position:absolute;left:50%;top:50%;width:3.6%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 50% 50%,#020203 0 30%,rgba(0,0,0,.85) 38%,transparent 46%),radial-gradient(circle at 36% 30%,#eef0f2,#a7adb5 45%,#5c6168 72%,#26282c 100%);box-shadow:0 1px 3px rgba(0,0,0,.7),inset 0 1px 2px rgba(0,0,0,.8);z-index:3}
-.sbSheen,.sbSheenSpin{position:absolute;left:1.5%;top:1.5%;width:97%;aspect-ratio:1;border-radius:50%;pointer-events:none;mix-blend-mode:screen;-webkit-mask-image:radial-gradient(circle closest-side,transparent 0 39.5%,#000 44.5%);mask-image:radial-gradient(circle closest-side,transparent 0 39.5%,#000 44.5%)}
+.sbSheen,.sbSheenSpin{position:absolute;left:1.5%;top:1.5%;width:97%;height:97%;aspect-ratio:1/1;flex:none;border-radius:50%;pointer-events:none;mix-blend-mode:screen;-webkit-mask-image:radial-gradient(circle closest-side,transparent 0 39.5%,#000 44.5%);mask-image:radial-gradient(circle closest-side,transparent 0 39.5%,#000 44.5%)}
 .sbSheen{background:conic-gradient(from 196deg,transparent 0deg,rgba(255,255,255,.085) 34deg,rgba(255,255,255,.02) 68deg,transparent 104deg,transparent 180deg,rgba(255,255,255,.05) 214deg,rgba(255,255,255,.012) 244deg,transparent 282deg),radial-gradient(circle closest-side,transparent 52%,rgba(255,255,255,.026) 78%,transparent 94%);filter:blur(5px);z-index:3}
 .sbSheenSpin{background:conic-gradient(from 0deg,transparent 0 44deg,rgba(255,255,255,.04) 72deg,transparent 104deg,transparent 224deg,rgba(255,255,255,.03) 252deg,transparent 284deg);filter:blur(4px);animation:sbSpin 11s linear infinite;z-index:3;will-change:transform}
-.sbArm{position:absolute;left:90%;top:9%;width:68%;height:calc(var(--sb)*.07);margin-top:calc(var(--sb)*-.035);transform-origin:0 50%;transform:rotate(90deg);transition:transform .55s linear;z-index:5;pointer-events:none;filter:drop-shadow(calc(var(--sb)*.011) calc(var(--sb)*-.011) calc(var(--sb)*.009) rgba(0,0,0,.55))}
+.sbArm{position:absolute;left:90%;top:9%;width:68%;height:calc(var(--sb)*.07);margin-top:calc(var(--sb)*-.035);transform-origin:0 50%;transform:rotate(90deg);transition:none;will-change:transform;z-index:5;pointer-events:none;filter:drop-shadow(calc(var(--sb)*.011) calc(var(--sb)*-.011) calc(var(--sb)*.009) rgba(0,0,0,.55))}
 .sbTube{position:absolute;left:0;right:8%;top:50%;height:calc(var(--sb)*.016);min-height:5px;transform:translateY(-50%);border-radius:99px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.045) 0 1px,transparent 1px 3px),linear-gradient(180deg,#e6e9ec 0%,#b4bac1 24%,#767d86 52%,#c9ced4 76%,#43484f 100%);box-shadow:inset 0 1px 1px rgba(255,255,255,.75),inset 0 -1px 2px rgba(0,0,0,.6)}
 .sbStub{position:absolute;right:99%;top:50%;width:8%;height:calc(var(--sb)*.011);min-height:4px;transform:translateY(-50%);background:linear-gradient(180deg,#d7dbe0,#7d848d 55%,#3c4046)}
 .sbCounter{position:absolute;left:-15.5%;top:50%;width:9.5%;height:calc(var(--sb)*.054);transform:translateY(-50%);border-radius:calc(var(--sb)*.012);background:linear-gradient(180deg,rgba(255,255,255,.32),transparent 34%,rgba(0,0,0,.55) 88%),repeating-linear-gradient(90deg,#26272c 0 3px,#4a4c53 3px 5px,#141518 5px 8px);box-shadow:inset 0 1px 1px rgba(255,255,255,.35),inset 0 -2px 4px rgba(0,0,0,.7)}
@@ -254,7 +272,7 @@ body[data-screen=sepia] #npProgFill{background:#9a6c33}
    record's edge; only the arm, headshell and needle reach over the
    grooves. Plain dark background, tiny title top-left. */
 #standby.isLandscape{--sb:min(100vw,215dvh);background:#050506;padding:0}
-#standby.isLandscape .sbStage{position:absolute;left:48vw;top:73dvh;width:var(--sb);height:var(--sb);margin-left:calc(var(--sb)/-2);margin-top:calc(var(--sb)/-2);transform:none;transition:none}
+#standby.isLandscape .sbStage{position:absolute;left:48vw;top:73dvh;width:var(--sb);height:var(--sb);aspect-ratio:1/1;flex:none;flex-shrink:0;margin-left:calc(var(--sb)/-2);margin-top:calc(var(--sb)/-2);transform:none;transition:none}
 #standby.isLandscape .sbShadow{display:none}
 /* label a little smaller than before, still prominent: 28% of the record's
    diameter, in line with a real LP label's share of the disc */
@@ -276,6 +294,35 @@ body[data-screen=sepia] #npProgFill{background:#9a6c33}
 #standby.isLandscape .sbMeta{left:calc(env(safe-area-inset-left,0px) + 18px);right:auto;bottom:auto;top:calc(env(safe-area-inset-top,0px) + 14px);transform:none;width:min(38vw,320px);justify-content:flex-start;text-align:left;padding:0;font-size:11px;text-shadow:0 1px 6px rgba(0,0,0,.9)}
 #standby.isLandscape #sbSong{max-width:22vw}
 #standby.isLandscape #sbArtist{max-width:14vw}
+/* vinyl editor: draw on the record while sideways. The canvas lives
+   inside the spinning record, so the artwork rotates with it; while
+   editing the spin pauses (music keeps playing) so strokes land
+   exactly under the finger. Artwork is saved per vinyl theme. */
+.sbArt{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:1/1;border-radius:50%;z-index:2;pointer-events:none;touch-action:none}
+#standby.isEditing .sbArt{pointer-events:auto;cursor:crosshair}
+#standby.isEditing .sbRecord,#standby.isEditing .sbSheenSpin{animation-play-state:paused}
+#sbEditBtn{position:absolute;left:calc(env(safe-area-inset-left,0px) + 14px);bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 14px);z-index:8;display:none;align-items:center;gap:6px;padding:8px 13px;border-radius:99px;border:1px solid rgba(255,255,255,.22);background:rgba(12,12,14,.42);color:rgba(244,241,234,.82);font:600 12.5px "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.02em;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#sbEditBtn svg{display:block;opacity:.85}
+#sbEditBtn:active{background:rgba(40,40,46,.6)}
+#standby.show #sbEditBtn{display:inline-flex}
+#standby.isEditing #sbEditBtn{display:none}
+#sbToolbar{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 10px);z-index:9;display:none;flex-wrap:wrap;align-items:center;justify-content:center;gap:7px 9px;max-width:calc(100vw - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px) - 20px);padding:9px 12px;border-radius:20px;border:1px solid rgba(255,255,255,.16);background:rgba(14,14,17,.68);color:#f4f1ea;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(0,0,0,.5)}
+#standby.isEditing #sbToolbar{display:flex}
+.sbToolGroup{display:flex;align-items:center;gap:7px}
+.sbSwatch{width:27px;height:27px;flex:none;border-radius:50%;border:1px solid rgba(255,255,255,.35);padding:0;cursor:pointer;box-shadow:inset 0 1px 2px rgba(255,255,255,.35),0 1px 3px rgba(0,0,0,.45)}
+.sbSwatch.on{box-shadow:0 0 0 2px #0c0c0e,0 0 0 4px #fff}
+.sbCustom{position:relative;width:27px;height:27px;flex:none;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:conic-gradient(#e0483f,#f5c542,#3fae5a,#2f7fd6,#8a63c9,#e0483f);cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.45)}
+.sbCustom.on{box-shadow:0 0 0 2px #0c0c0e,0 0 0 4px #fff}
+.sbCustom input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;padding:0;border:0}
+.sbSep{width:1px;height:24px;flex:none;background:rgba(255,255,255,.18)}
+.sbBrush{width:30px;height:30px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:50%;border:1px solid transparent;background:none;padding:0;cursor:pointer}
+.sbBrush i{display:block;border-radius:50%;background:#f4f1ea}
+.sbBrush.on{border-color:rgba(255,255,255,.75);background:rgba(255,255,255,.12)}
+.sbTool{flex:none;padding:7px 11px;border-radius:99px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);color:#f4f1ea;font:600 12.5px "Helvetica Neue",Helvetica,Arial,sans-serif;cursor:pointer}
+.sbTool:active{background:rgba(255,255,255,.18)}
+.sbTool.on{background:#f4f1ea;color:#141416;border-color:#f4f1ea}
+.sbTool:disabled{opacity:.35;cursor:default}
+.sbTool.sbDone{background:#f4f1ea;color:#141416;border-color:#f4f1ea;padding:7px 15px}
 
 /* wheel */
 #wheelZone{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding-top:8px}
@@ -342,7 +389,7 @@ body[data-custom="1"] #centerBtn{background-image:var(--center-bg);background-si
 .vinylGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .vinylBtn{font-size:11.5px;line-height:1.15}
 .vinylBtn .sw{display:flex;align-items:center;justify-content:center;height:40px}
-.vsw{width:36px;height:36px;border-radius:50%;position:relative;flex:none;display:block;box-shadow:0 1px 3px rgba(0,0,0,.35),inset 0 0 0 1px rgba(0,0,0,.25)}
+.vsw{width:36px;height:36px;aspect-ratio:1/1;flex:none;flex-shrink:0;background-size:100% 100%;background-repeat:no-repeat;border-radius:50%;position:relative;flex:none;display:block;box-shadow:0 1px 3px rgba(0,0,0,.35),inset 0 0 0 1px rgba(0,0,0,.25)}
 .vsw i{position:absolute;inset:34%;border-radius:50%;background:linear-gradient(150deg,#f0f0f2,#b9bcc2);box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
 .vsw i::after{content:"";position:absolute;left:50%;top:50%;width:5px;height:5px;transform:translate(-50%,-50%);border-radius:50%;background:#26262a}
 .vsw[data-vinyl=black]{background:conic-gradient(from 20deg,transparent,rgba(255,255,255,.14) 12%,transparent 26%,transparent 55%,rgba(255,255,255,.09) 68%,transparent 82%),repeating-radial-gradient(circle,#1b1c20 0 2px,#0a0a0c 2px 4px)}
@@ -401,12 +448,24 @@ body[data-custom="1"] #centerBtn{background-image:var(--center-bg);background-si
 <div id="standby" data-vinyl="black" aria-hidden="true">
   <div class="sbStage">
     <div class="sbShadow"></div>
-    <div class="sbRecord"><img class="sbPicture" id="sbPicture" alt=""><div class="sbLabel"><div class="sbLabelFallback"><svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 18.5A2.5 2.5 0 1 1 6.5 16c.54 0 1.04.17 1.5.47V5l11-2.2V15a2.5 2.5 0 1 1-1.5-2.24V6.1L9 7.9v10.6z"/></svg></div><img id="sbCover" alt=""></div><div class="sbHole"></div></div>
+    <div class="sbRecord"><img class="sbPicture" id="sbPicture" alt=""><div class="sbLabel"><div class="sbLabelFallback"><svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 18.5A2.5 2.5 0 1 1 6.5 16c.54 0 1.04.17 1.5.47V5l11-2.2V15a2.5 2.5 0 1 1-1.5-2.24V6.1L9 7.9v10.6z"/></svg></div><img id="sbCover" alt=""></div><canvas class="sbArt" id="sbArt" width="1536" height="1536" aria-hidden="true"></canvas><div class="sbHole"></div></div>
     <div class="sbSheen"></div><div class="sbSheenSpin"></div>
     <div class="sbArm" id="sbArm"><div class="sbStub"></div><div class="sbCounter"></div><div class="sbTube"></div><div class="sbCollar"></div><div class="sbLift"></div><div class="sbHead"><div class="sbCart"></div></div><div class="sbNeedle"></div></div>
     <div class="sbPivot"></div>
   </div>
   <div class="sbMeta"><span id="sbSong"></span><span id="sbArtist"></span><span id="sbPaused"><svg width="8" height="10" viewBox="0 0 9 11" fill="currentColor" aria-hidden="true"><rect x="0" y="0" width="3" height="11"/><rect x="6" y="0" width="3" height="11"/></svg>Paused</span></div>
+  <button id="sbEditBtn" type="button" aria-label="Edit vinyl"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>Edit</button>
+  <div id="sbToolbar" role="toolbar" aria-label="Vinyl editor">
+    <div class="sbToolGroup" id="sbSwatches"></div>
+    <label class="sbCustom" id="sbCustomWrap" title="Custom color"><input type="color" id="sbColor" value="#e0483f" aria-label="Custom color"></label>
+    <span class="sbSep" aria-hidden="true"></span>
+    <div class="sbToolGroup" id="sbBrushes" role="group" aria-label="Brush size"></div>
+    <span class="sbSep" aria-hidden="true"></span>
+    <button class="sbTool" id="sbErase" type="button" aria-pressed="false">Erase</button>
+    <button class="sbTool" id="sbUndo" type="button">Undo</button>
+    <button class="sbTool" id="sbClear" type="button">Clear</button>
+    <button class="sbTool sbDone" id="sbDone" type="button">Done</button>
+  </div>
 </div>
 <label style="position:absolute;opacity:0;pointer-events:none" aria-hidden="true"><input type="checkbox" id="hapticSwitch" switch></label>
 <script>
@@ -430,6 +489,7 @@ function isVinylTheme(id){for(var i=0;i<VINYL_THEMES.length;i++)if(VINYL_THEMES[
 function applyVinyl(){
  var el=document.getElementById("standby");
  if(el)el.dataset.vinyl=isVinylTheme(settings.vinyl)?settings.vinyl:"black";
+ if(typeof loadSbArt==="function")loadSbArt(); /* artwork is kept per vinyl theme */
 }
 function P(id,label,finish,font,body,body2,wheel,center,screen,text,accent,accentText,status,statusText,wheelText){
  return{id:id,label:label,theme:{preset:id,finish:finish,wheelStyle:"classic",font:font,colors:{body:body,body2:body2,wheel:wheel,center:center,screen:screen,text:text,accent:accent,accentText:accentText,status:status,statusText:statusText,wheelText:wheelText}}};
@@ -853,7 +913,7 @@ function handlePlayerState(state){
   playing=false;
   if(Date.now()-endedAt<3000)return;
   endedAt=Date.now();
-  if(queue.length<=1){ytCommand("seekTo",[0,true]);ytCommand("playVideo");playing=true}
+  if(queue.length<=1){ytCommand("seekTo",[0,true]);ytCommand("playVideo");playing=true;playerCur=0;resetStandbyProgress()}
   else skipTrack(1);
  }
  updatePlayIcon();syncStandbyState();
@@ -881,13 +941,13 @@ window.addEventListener("message",function(e){
    var dur=(typeof info.duration==="number"&&info.duration>0)?info.duration:playerDur;
    if(Math.abs(playerCur-info.currentTime)>0.4||Math.abs(playerDur-dur)>0.4){
     playerCur=info.currentTime;playerDur=dur;updateProgress();
-   }else{playerCur=info.currentTime;playerDur=dur}
+   }else{playerCur=info.currentTime;playerDur=dur;if(standbyOn)updateStandbyProgress()}
   }
  }
 });
 function setTrack(track,pi,q,qi){
  var rpi=track.pi!=null?track.pi:(pi||0);
- nowPlaying={t:track.t,a:track.a,d:track.d,u:track.u,y:track.y,c:track.c||artFor(track),pi:rpi};
+ nowPlaying={t:track.t,a:track.a,d:track.d||0,u:track.u,y:track.y,c:track.c||artFor(track),pi:rpi};
  /* count it as recently played once it has actually played a moment,
     so songs that error and auto-skip never land in the history */
  clearTimeout(recentTimer);
@@ -896,7 +956,7 @@ function setTrack(track,pi,q,qi){
   if(nowPlaying&&nowPlaying.t===snap.t&&(nowPlaying.y||"")===snap.y)recordRecent(snap,rpi);
  },2500);
  if(q&&q.length){queue=q;queueIdx=(qi!=null?qi:0)}
- intendedPlaying=true;playing=true;playerCur=0;playerDur=track.d/1000;
+ intendedPlaying=true;playing=true;playerCur=0;playerDur=(track.d||0)/1000;resetStandbyProgress();
  hidePipTip();updateMediaSession();updateStandbyTrack();
  if(track.y){loadVideo(track.y)}
  else{
@@ -1107,19 +1167,69 @@ function renderFlow(s){
    c.addEventListener("click",function(){var i=+c.dataset.i;if(s.sel===i)activate(s);else{s.sel=i;tick(false);render()}});
  });
 }
+/* recently played for Now Playing: everything except the song that's
+   already on, newest first. Tapping one plays it again right here
+   (no extra Now Playing screen stacked), queued from its playlist so
+   next/prev keep working. */
+function npRecentList(){
+ return recentSongs.filter(function(x){
+  return !(nowPlaying&&x.t===nowPlaying.t&&(x.y||"")===(nowPlaying.y||""));
+ });
+}
+function npRecentHTML(list){
+ if(!list.length)return "";
+ return '<div class="npRecent"><div class="npRecentHead">Recently played</div><div class="npRecentList">'+
+ list.map(function(x,i){
+  var art=artFor(x);
+  return '<button type="button" class="npRecentRow" data-recent="'+i+'" aria-label="Play '+esc(x.t)+" by "+esc(x.a)+' again">'+
+   (art?'<img src="'+art+'" alt="" onerror="this.style.visibility=\'hidden\'">':'<span class="npRecentNoArt"></span>')+
+   '<span class="npRecentTxt"><b>'+esc(x.t)+'</b><span>'+esc(x.a)+'</span></span><span class="npRecentPlay" aria-hidden="true"></span></button>';
+ }).join("")+'</div></div>';
+}
+function playRecent(x){
+ if(!x)return;
+ var pi=(typeof x.pi==="number"&&PLAYLISTS[x.pi])?x.pi:0,track=null,qi=0,q=null;
+ var pl=PLAYLISTS[pi];
+ if(pl)for(var i=0;i<pl.tracks.length;i++){
+  var t=pl.tracks[i];
+  if((x.y&&t.y===x.y)||(t.t===x.t&&t.a===x.a)){track=t;qi=i;q=pl.tracks;break}
+ }
+ if(!track)for(var j=0;j<allSongs.length;j++){
+  var a=allSongs[j];
+  if((x.y&&a.y===x.y)||(a.t===x.t&&a.a===x.a)){track=a;pi=a.pi;qi=PLAYLISTS[pi]?PLAYLISTS[pi].tracks.indexOf(a):0;q=PLAYLISTS[pi]?PLAYLISTS[pi].tracks:[a];if(qi<0)qi=0;break}
+ }
+ if(!track){
+  if(!x.y)return;
+  track={t:x.t,a:x.a,d:0,y:x.y,c:x.c||""};q=[track];qi=0;
+ }
+ tick(true);
+ setTrack(track,pi,q,qi);
+ if(cur()&&cur().kind==="np")render();
+}
+function bindNpRecent(list){
+ view.querySelectorAll(".npRecentRow").forEach(function(row){
+  row.addEventListener("click",function(){playRecent(list[+row.dataset.recent])});
+ });
+}
 function renderNP(s){
+ var recent=npRecentList();
  if(!nowPlaying){
-   view.innerHTML='<div class="empty"><h2>Nothing playing</h2><p>Pick a playlist or shuffle. It plays right here.</p></div>';return;
+   if(!recent.length){
+     view.innerHTML='<div class="empty"><h2>Nothing playing</h2><p>Pick a playlist or shuffle. It plays right here.</p></div>';return;
+   }
+   view.innerHTML='<div class="npEmptyRecent"><h2>Nothing playing</h2><p>Tap a recent song to play it again.</p>'+npRecentHTML(recent)+'</div>';
+   bindNpRecent(recent);return;
  }
  var pl=PLAYLISTS[nowPlaying.pi];
  var npArt=artFor(nowPlaying);
- view.innerHTML='<div id="np"><div id="npInfo">'+(npArt?'<img id="npCover" src="'+npArt+'" alt="Album cover for '+esc(nowPlaying.t)+" by "+esc(nowPlaying.a)+'" onerror="this.style.display=\'none\'">':"")+
+ view.innerHTML='<div id="np"><div id="npInfo"'+(recent.length?' class="hasRecent"':"")+'>'+(npArt?'<img id="npCover" src="'+npArt+'" alt="Album cover for '+esc(nowPlaying.t)+" by "+esc(nowPlaying.a)+'" onerror="this.style.display=\'none\'">':"")+
  '<div id="npPlaylist">'+esc(nowPlaying.playlist?"Playlist":(pl?pl.name:""))+'</div>'+
  '<div id="npTitle">'+esc(nowPlaying.t)+'</div><div id="npArtist">'+esc(nowPlaying.a)+'</div>'+
  (queue.length?'<div id="npCount">'+(queueIdx+1)+' of '+queue.length+'</div>':"")+
- '<div id="npProg"><div id="npProgFill"></div></div><div id="npTimes"><span>'+fmt(playerCur*1000)+'</span><span>'+fmt((playerDur>0?playerDur*1000:nowPlaying.d))+'</span></div>'+
- '<div id="npHint">'+esc(hintText())+'</div>'+
+ '<div id="npProg"><div id="npProgFill"></div></div><div id="npTimes"><span>'+fmt(playerCur*1000)+'</span><span>'+fmt((playerDur>0?playerDur*1000:(nowPlaying.d||0)))+'</span></div>'+
+ '<div id="npHint">'+esc(hintText())+'</div>'+npRecentHTML(recent)+
  '</div></div>';
+ bindNpRecent(recent);
  updateProgress();
 }
 function renderAbout(s){
@@ -1566,34 +1676,369 @@ document.getElementById("centerBtn").addEventListener("pointerdown",function(e){
 var standbyOn=false,wakeLock=null;
 var sbEl=document.getElementById("standby"),sbArm=document.getElementById("sbArm");
 var sbCover=document.getElementById("sbCover"),sbPicture=document.getElementById("sbPicture");
-var sbRecordEl=sbEl.querySelector(".sbRecord"),sbPivotEl=sbEl.querySelector(".sbPivot");
+var sbRecordEl=sbEl.querySelector(".sbRecord"),sbPivotEl=sbEl.querySelector(".sbPivot"),sbStageEl=sbEl.querySelector(".sbStage");
 sbCover.addEventListener("error",function(){sbCover.style.display="none"});
 sbPicture.addEventListener("error",function(){sbPicture.style.display="none"});
+/* ---------- vinyl editor (sideways standby) ----------
+   Tap Edit in the corner: the record's spin pauses (the song keeps
+   playing) and you draw on it with a finger — colors, brush sizes,
+   eraser, undo, clear. Strokes are kept as vectors in localStorage,
+   one drawing per vinyl theme, and the canvas sits inside the
+   spinning record so the artwork turns with it after Done. */
+var sbEditing=false,sbArtEl=document.getElementById("sbArt");
+var sbArtCtx=sbArtEl?sbArtEl.getContext("2d"):null;
+var sbStrokes=[],sbUndoStack=[],sbArtTheme=null,sbDrawStroke=null,sbDrawPointer=null;
+var sbTool={color:"#ffffff",size:21,erase:false};
+var SB_COLORS=["#ffffff","#141416","#e0483f","#f08a2b","#f5c542","#3fae5a","#2f7fd6","#8a63c9","#e2739f"];
+var SB_SIZES=[9,21,42,78]; /* brush widths in canvas pixels (1536 across) */
+function sbThemeId(){return isVinylTheme(settings.vinyl)?settings.vinyl:"black"}
+function sbArtStore(){
+ try{var o=JSON.parse(localStorage.getItem("ipod-vinyl-art")||"null");return o&&typeof o==="object"?o:{}}catch(e){return{}}
+}
+function loadSbArt(){
+ if(!sbArtCtx)return;
+ var theme=sbThemeId();
+ if(theme===sbArtTheme){syncSbToolbar();return} /* already loaded; keep undo history */
+ sbArtTheme=theme;sbUndoStack=[];sbDrawStroke=null;sbDrawPointer=null;
+ var raw=sbArtStore()[theme];
+ sbStrokes=[];
+ if(Array.isArray(raw))raw.forEach(function(s){
+  if(!s||!Array.isArray(s.pts)||!s.pts.length)return;
+  if(s.c!=="erase"&&!isHex(s.c))return;
+  var pts=[];
+  s.pts.forEach(function(p){
+   if(Array.isArray(p)&&isFinite(p[0])&&isFinite(p[1]))
+    pts.push([Math.max(-.2,Math.min(1.2,p[0])),Math.max(-.2,Math.min(1.2,p[1]))]);
+  });
+  if(pts.length)sbStrokes.push({c:s.c,w:Math.max(2,Math.min(120,+s.w||21)),pts:pts});
+ });
+ redrawSbArt();syncSbToolbar();
+}
+function saveSbArt(){
+ if(!sbArtTheme)return;
+ try{
+  var store=sbArtStore();
+  if(sbStrokes.length)store[sbArtTheme]=sbStrokes;else delete store[sbArtTheme];
+  localStorage.setItem("ipod-vinyl-art",JSON.stringify(store));
+ }catch(e){}
+}
+function sbClipArt(){
+ sbArtCtx.beginPath();
+ sbArtCtx.arc(768,768,768,0,Math.PI*2);
+ sbArtCtx.clip();
+}
+function drawSbSegment(s,a,b){
+ if(!sbArtCtx)return;
+ sbArtCtx.save();sbClipArt();
+ sbArtCtx.globalCompositeOperation=s.c==="erase"?"destination-out":"source-over";
+ sbArtCtx.strokeStyle=s.c==="erase"?"#000":s.c;
+ sbArtCtx.fillStyle=sbArtCtx.strokeStyle;
+ sbArtCtx.lineWidth=s.w;sbArtCtx.lineCap="round";sbArtCtx.lineJoin="round";
+ if(a[0]===b[0]&&a[1]===b[1]){
+  sbArtCtx.beginPath();
+  sbArtCtx.arc(a[0]*1536,a[1]*1536,s.w/2,0,Math.PI*2);
+  sbArtCtx.fill();
+ }else{
+  sbArtCtx.beginPath();
+  sbArtCtx.moveTo(a[0]*1536,a[1]*1536);
+  sbArtCtx.lineTo(b[0]*1536,b[1]*1536);
+  sbArtCtx.stroke();
+ }
+ sbArtCtx.restore();
+}
+function redrawSbArt(){
+ if(!sbArtCtx)return;
+ sbArtCtx.clearRect(0,0,1536,1536);
+ sbStrokes.forEach(function(s){
+  if(s.pts.length===1)drawSbSegment(s,s.pts[0],s.pts[0]);
+  for(var i=1;i<s.pts.length;i++)drawSbSegment(s,s.pts[i-1],s.pts[i]);
+ });
+}
+/* screen point -> record point, undoing the record's current spin
+   angle so the stroke lands exactly under the finger */
+function sbPoint(e){
+ var rec=sbRecordEl.getBoundingClientRect();
+ var dx=e.clientX-(rec.left+rec.width/2),dy=e.clientY-(rec.top+rec.height/2);
+ var size=sbRecordEl.offsetWidth||rec.width,ang=0;
+ var m=getComputedStyle(sbRecordEl).transform;
+ if(m&&m.indexOf("matrix(")===0){
+  var parts=m.slice(7,-1).split(",");
+  ang=Math.atan2(parseFloat(parts[1]),parseFloat(parts[0]));
+ }
+ var cos=Math.cos(ang),sin=Math.sin(ang);
+ var lx=dx*cos+dy*sin,ly=-dx*sin+dy*cos;
+ return [Math.round((lx/size+.5)*10000)/10000,Math.round((ly/size+.5)*10000)/10000];
+}
+function pushSbUndo(){
+ sbUndoStack.push(JSON.stringify(sbStrokes));
+ if(sbUndoStack.length>40)sbUndoStack.shift();
+ syncSbToolbar();
+}
+if(sbArtEl){
+ sbArtEl.addEventListener("pointerdown",function(e){
+  if(!sbEditing||sbDrawStroke)return;
+  e.preventDefault();e.stopPropagation();
+  try{sbArtEl.setPointerCapture(e.pointerId)}catch(err){}
+  pushSbUndo();
+  var p=sbPoint(e);
+  sbDrawStroke={c:sbTool.erase?"erase":sbTool.color,w:sbTool.size,pts:[p]};
+  sbDrawPointer=e.pointerId;
+  sbStrokes.push(sbDrawStroke);
+  drawSbSegment(sbDrawStroke,p,p);
+ });
+ sbArtEl.addEventListener("pointermove",function(e){
+  if(!sbEditing||!sbDrawStroke||e.pointerId!==sbDrawPointer)return;
+  e.preventDefault();e.stopPropagation();
+  var p=sbPoint(e),last=sbDrawStroke.pts[sbDrawStroke.pts.length-1];
+  var dx=p[0]-last[0],dy=p[1]-last[1];
+  if(dx*dx+dy*dy<0.000004)return; /* ~3 canvas px between points */
+  sbDrawStroke.pts.push(p);
+  drawSbSegment(sbDrawStroke,last,p);
+ });
+ ["pointerup","pointercancel"].forEach(function(ev){
+  sbArtEl.addEventListener(ev,function(e){
+   if(!sbDrawStroke||e.pointerId!==sbDrawPointer)return;
+   e.preventDefault();e.stopPropagation();
+   sbDrawStroke=null;sbDrawPointer=null;
+   saveSbArt();syncSbToolbar();
+  });
+ });
+}
+function syncSbToolbar(){
+ var sw=document.getElementById("sbSwatches");
+ if(sw)Array.prototype.forEach.call(sw.children,function(b){
+  b.classList.toggle("on",!sbTool.erase&&b.dataset.color===sbTool.color);
+ });
+ var custom=document.getElementById("sbCustomWrap");
+ if(custom)custom.classList.toggle("on",!sbTool.erase&&SB_COLORS.indexOf(sbTool.color)<0);
+ var br=document.getElementById("sbBrushes");
+ if(br)Array.prototype.forEach.call(br.children,function(b){
+  b.classList.toggle("on",+b.dataset.size===sbTool.size);
+ });
+ var er=document.getElementById("sbErase");
+ if(er){er.classList.toggle("on",sbTool.erase);er.setAttribute("aria-pressed",sbTool.erase?"true":"false")}
+ var un=document.getElementById("sbUndo");
+ if(un)un.disabled=!sbUndoStack.length;
+ var cl=document.getElementById("sbClear");
+ if(cl)cl.disabled=!sbStrokes.length;
+}
+(function buildSbToolbar(){
+ var sw=document.getElementById("sbSwatches"),br=document.getElementById("sbBrushes");
+ if(sw)SB_COLORS.forEach(function(c){
+  var b=document.createElement("button");
+  b.type="button";b.className="sbSwatch";b.dataset.color=c;
+  b.style.background=c;b.setAttribute("aria-label","Color "+c);
+  b.addEventListener("click",function(){sbTool.color=c;sbTool.erase=false;syncSbToolbar()});
+  sw.appendChild(b);
+ });
+ if(br)SB_SIZES.forEach(function(s,i){
+  var b=document.createElement("button");
+  b.type="button";b.className="sbBrush";b.dataset.size=s;
+  b.setAttribute("aria-label","Brush size "+(i+1));
+  var dot=document.createElement("i"),d=[5,9,14,20][i];
+  dot.style.width=d+"px";dot.style.height=d+"px";
+  b.appendChild(dot);
+  b.addEventListener("click",function(){sbTool.size=s;syncSbToolbar()});
+  br.appendChild(b);
+ });
+ var colorInp=document.getElementById("sbColor"),custom=document.getElementById("sbCustomWrap");
+ if(colorInp)colorInp.addEventListener("input",function(){
+  if(isHex(colorInp.value)){
+   sbTool.color=colorInp.value.toLowerCase();sbTool.erase=false;
+   if(custom)custom.style.background=sbTool.color;
+   syncSbToolbar();
+  }
+ });
+ var er=document.getElementById("sbErase");
+ if(er)er.addEventListener("click",function(){sbTool.erase=!sbTool.erase;syncSbToolbar()});
+ var un=document.getElementById("sbUndo");
+ if(un)un.addEventListener("click",function(){
+  if(!sbUndoStack.length)return;
+  try{sbStrokes=JSON.parse(sbUndoStack.pop())}catch(e){sbStrokes=[]}
+  redrawSbArt();saveSbArt();syncSbToolbar();
+ });
+ var cl=document.getElementById("sbClear");
+ if(cl)cl.addEventListener("click",function(){
+  if(!sbStrokes.length)return;
+  pushSbUndo();sbStrokes=[];redrawSbArt();saveSbArt();syncSbToolbar();
+ });
+ var done=document.getElementById("sbDone");
+ if(done)done.addEventListener("click",function(){closeSbEditor();tick(false)});
+ var edit=document.getElementById("sbEditBtn");
+ if(edit)edit.addEventListener("click",function(){openSbEditor()});
+ syncSbToolbar();
+})();
+function openSbEditor(){
+ if(!standbyOn||sbEditing)return;
+ loadSbArt();
+ sbEditing=true;
+ sbEl.classList.add("isEditing"); /* pauses the spin; music keeps playing */
+ syncSbToolbar();tick(false);
+}
+function closeSbEditor(){
+ if(!sbEditing)return;
+ sbEditing=false;sbDrawStroke=null;sbDrawPointer=null;
+ sbEl.classList.remove("isEditing"); /* spin resumes, art turns with the record */
+ saveSbArt();
+}
+/* ---------- tonearm: smooth, continuous needle travel ----------
+   The needle starts on the outer groove and rides inward in step with
+   the song, ending on the inner groove. Three things keep it from
+   bouncing on and off the record:
+   1. Geometry comes from layout size (offsetWidth), never from
+      getBoundingClientRect() of the spinning record — a rotating
+      square's bounding box grows and shrinks as it turns, which used
+      to inflate the radius and swing the needle off the edge.
+      Geometry is cached and only re-measured when the viewport or
+      layout changes.
+   2. Progress is anchored to each player time report and interpolated
+      between reports on requestAnimationFrame, against the track's
+      own duration (stable even if the embed reports an ad's length).
+   3. The shown position only ever moves inward during a song
+      (monotonic, rate-limited, angle clamped to the groove arc), so
+      jittery/backwards reports hold the needle in its groove instead
+      of bouncing it. It only resets — sweeping back to the edge —
+      when the track actually changes or repeats. Entering standby
+      snaps straight to the current groove. Pausing freezes it. */
+var sbProg={key:null,shown:0,target:0,anchorCur:0,anchorAt:0,lastReport:null,
+ wasPlaying:false,raf:0,lastFrame:0,snap:true,returning:false,geom:null,geomKey:"",angle:null};
+function sbClamp(v,lo,hi){return Math.max(lo,Math.min(hi,v))}
+function sbTrackKey(){return nowPlaying?((nowPlaying.y||"")+"|"+nowPlaying.t+"|"+nowPlaying.a):""}
+function sbDuration(){
+ var d=nowPlaying&&nowPlaying.d?nowPlaying.d/1000:0;
+ return d>1?d:(playerDur>1?playerDur:0);
+}
+function sbInterpolatedCur(now){
+ var dur=sbDuration();
+ var cur=sbProg.anchorCur+(playing?Math.max(0,(now-sbProg.anchorAt)/1000):0);
+ return dur>0?sbClamp(cur,0,dur):Math.max(0,cur);
+}
+function sbTargetPct(now){
+ var dur=sbDuration();
+ return dur>0?sbClamp(sbInterpolatedCur(now)/dur,0,1):0;
+}
+function sbAnchor(now){
+ var key=sbTrackKey(),dur=sbDuration();
+ if(key!==sbProg.key){
+  /* new track (or first): re-anchor at its start; sweep back to the
+     edge if standby is already up, otherwise snap so the next
+     sideways turn lands in the right groove */
+  sbProg.key=key;
+  sbProg.anchorCur=dur>0?sbClamp(playerCur,0,dur):Math.max(0,playerCur);
+  sbProg.anchorAt=now;sbProg.lastReport=playerCur;sbProg.wasPlaying=playing;
+  if(!standbyOn||sbProg.snap){sbProg.shown=sbTargetPct(now);sbProg.returning=false}
+  else sbProg.returning=true;
+  return;
+ }
+ if(playerCur!==sbProg.lastReport){
+  /* repeat of the same song: time fell back to ~0 from near the end */
+  if(playerCur<1.5&&sbProg.shown>0.85&&dur>0&&sbProg.anchorCur>dur*0.7)sbProg.returning=true;
+  sbProg.anchorCur=dur>0?sbClamp(playerCur,0,dur):Math.max(0,playerCur);
+  sbProg.anchorAt=now;sbProg.lastReport=playerCur;
+ }
+ if(playing!==sbProg.wasPlaying){
+  if(!playing)sbProg.anchorCur=sbInterpolatedCur(now); /* freeze in the groove */
+  else if(playerCur>sbProg.anchorCur)sbProg.anchorCur=dur>0?Math.min(playerCur,dur):playerCur;
+  sbProg.anchorAt=now;sbProg.wasPlaying=playing;sbProg.lastReport=playerCur;
+ }
+}
+function resetStandbyProgress(){
+ if(typeof sbProg==="undefined"||!sbProg)return;
+ sbProg.key=null;sbProg.lastReport=null;
+ if(!standbyOn)sbProg.snap=true;
+}
+function sbAngleForR(g,r){
+ var cosD=sbClamp((g.L*g.L+g.d*g.d-r*r)/(2*g.L*g.d),-1,1);
+ return Math.atan2(g.dy,g.dx)-Math.acos(cosD);
+}
+function sbGeometry(){
+ var landscape=sbEl.classList.contains("isLandscape");
+ var key=window.innerWidth+"x"+window.innerHeight+"|"+(landscape?1:0);
+ if(sbProg.geom&&sbProg.geomKey===key)return sbProg.geom;
+ if(!sbRecordEl||!sbPivotEl||!sbStageEl)return null;
+ var stageRect=sbStageEl.getBoundingClientRect();
+ if(!stageRect.width||!sbStageEl.offsetWidth)return null;
+ var scaleX=stageRect.width/sbStageEl.offsetWidth;
+ var scaleY=sbStageEl.offsetHeight?stageRect.height/sbStageEl.offsetHeight:scaleX;
+ /* layout size only: offsetWidth/Height do not change as the record spins */
+ var recW=sbRecordEl.offsetWidth*scaleX,recH=sbRecordEl.offsetHeight*scaleY;
+ var cx=stageRect.left+(sbRecordEl.offsetLeft+sbRecordEl.offsetWidth/2)*scaleX;
+ var cy=stageRect.top+(sbRecordEl.offsetTop+sbRecordEl.offsetHeight/2)*scaleY;
+ var R=Math.min(recW,recH)/2;
+ var piv=sbPivotEl.getBoundingClientRect();
+ var px=piv.left+piv.width/2,py=piv.top+piv.height/2;
+ var L=sbArm.offsetWidth*(sbArm.offsetParent===sbStageEl?scaleX:1);
+ var dx=cx-px,dy=cy-py,d=Math.sqrt(dx*dx+dy*dy);
+ if(!R||!L||!d)return null;
+ var labelR=R*(landscape?0.28:0.40);
+ var outer=Math.min(R*0.94,d+L-1);
+ var inner=Math.max(labelR*1.15,Math.abs(d-L)+R*0.02);
+ if(inner>outer)inner=outer;
+ var g={cx:cx,cy:cy,R:R,px:px,py:py,L:L,dx:dx,dy:dy,d:d,outer:outer,inner:inner};
+ g.angOuter=sbAngleForR(g,outer);
+ g.angInner=sbAngleForR(g,inner);
+ sbProg.geom=g;sbProg.geomKey=key;
+ return g;
+}
+function sbRenderArm(pct){
+ var g=sbGeometry(),ang;
+ if(!g){ang=(90+sbClamp(pct,0,1)*28)*Math.PI/180}
+ else{
+  var r=g.outer+(g.inner-g.outer)*sbClamp(pct,0,1);
+  r=sbClamp(r,Math.min(g.inner,g.outer),Math.max(g.inner,g.outer));
+  r=sbClamp(r,Math.abs(g.d-g.L)+0.5,g.d+g.L-0.5);
+  ang=sbAngleForR(g,r);
+  /* hard clamp to the groove arc: the needle can never leave the record */
+  ang=sbClamp(ang,Math.min(g.angOuter,g.angInner),Math.max(g.angOuter,g.angInner));
+ }
+ if(sbProg.angle!==null&&Math.abs(ang-sbProg.angle)<0.00005)return;
+ sbProg.angle=ang;
+ sbArm.style.transform="rotate("+(ang*180/Math.PI).toFixed(3)+"deg)";
+}
+function sbStep(now){
+ var dt=sbProg.lastFrame?sbClamp((now-sbProg.lastFrame)/1000,0,0.05):0.016;
+ sbProg.lastFrame=now;
+ sbAnchor(now);
+ var target=sbTargetPct(now);
+ sbProg.target=target;
+ if(sbProg.snap){
+  sbProg.shown=target;sbProg.snap=false;sbProg.returning=false;
+ }else if(sbProg.returning){
+  var step=0.55*dt; /* lift-and-return sweep on a track change */
+  if(sbProg.shown>target)sbProg.shown=Math.max(target,sbProg.shown-step);
+  else sbProg.shown=Math.min(target,sbProg.shown+step);
+  if(Math.abs(sbProg.shown-target)<0.002)sbProg.returning=false;
+ }else if(target>sbProg.shown){
+  /* inward only, rate-limited: catches up smoothly, never jumps */
+  var dur=sbDuration()||180;
+  var rate=Math.max(2.2/dur,0.0035);
+  sbProg.shown=Math.min(target,sbProg.shown+rate*dt);
+ }
+ /* target behind shown (ad/jitter): hold the groove, do not bounce back */
+ sbRenderArm(sbProg.shown);
+}
+function sbLoop(now){
+ sbProg.raf=0;
+ if(!standbyOn){sbProg.lastFrame=0;return}
+ sbStep(now);
+ if(standbyOn&&(playing||sbProg.returning||Math.abs(sbProg.target-sbProg.shown)>0.00001))
+  sbProg.raf=requestAnimationFrame(sbLoop);
+ else sbProg.lastFrame=0; /* settled/paused: syncStandbyState restarts us */
+}
+function sbEnsureLoop(){
+ if(standbyOn&&!sbProg.raf){sbProg.lastFrame=0;sbProg.raf=requestAnimationFrame(sbLoop)}
+}
 function updateStandbyProgress(){
  if(!sbEl||!sbArm)return;
- var pct=playerDur>0?Math.max(0,Math.min(1,playerCur/playerDur)):0;
- /* The reader starts on the outer-edge groove at 0% and rides inward
-    in step with the song, ending on the inner groove at 100% — every
-    new song resets playerCur, so the needle returns to the edge.
-    The arm angle is solved from the real layout (record center and
-    radius, pivot, arm length) so the needle's distance from the
-    spindle is exactly the groove radius for this point in the song,
-    in both the sideways and upright layouts. Pausing freezes
-    playerCur, so the needle stays in its groove while the spin stops. */
- var rec=sbRecordEl.getBoundingClientRect(),piv=sbPivotEl.getBoundingClientRect();
- var cx=rec.left+rec.width/2,cy=rec.top+rec.height/2,R=rec.width/2;
- var px=piv.left+piv.width/2,py=piv.top+piv.height/2,L=sbArm.offsetWidth;
- var dx=cx-px,dy=cy-py,d=Math.sqrt(dx*dx+dy*dy);
- if(!R||!L||!d){sbArm.style.transform="rotate("+(90+pct*28)+"deg)";return}
- var labelR=R*(sbEl.classList.contains("isLandscape")?28/97:40/97);
- var outer=Math.min(R*.95,d+L-1);
- var inner=Math.max(labelR*1.12,Math.abs(d-L)+R*.015);
- if(inner>outer)inner=outer;
- var r=outer+(inner-outer)*pct;
- r=Math.max(Math.abs(d-L)+.5,Math.min(d+L-.5,r));
- var cosD=Math.max(-1,Math.min(1,(L*L+d*d-r*r)/(2*L*d)));
- var ang=Math.atan2(dy,dx)-Math.acos(cosD);
- sbArm.style.transform="rotate("+(ang*180/Math.PI)+"deg)";
+ var now=(window.performance&&performance.now)?performance.now():Date.now();
+ if(!standbyOn){
+  sbAnchor(now);
+  sbProg.shown=sbTargetPct(now);sbProg.target=sbProg.shown;sbProg.returning=false;
+  sbRenderArm(sbProg.shown);
+  return;
+ }
+ sbStep(now);
+ sbEnsureLoop();
 }
 function syncStandbyState(){
  if(!sbEl)return;
@@ -1634,19 +2079,28 @@ function releaseWakeLock(){
 function enterStandby(){
  if(standbyOn||!nowPlaying)return;
  standbyOn=true;
+ sbProg.snap=true;sbProg.geom=null;sbProg.angle=null;
+ loadSbArt();
  updateStandbyTrack();
  sbEl.classList.add("show");sbEl.removeAttribute("aria-hidden");
  requestWakeLock();
 }
 function exitStandby(){
  if(!standbyOn)return;
+ closeSbEditor(); /* rotating upright leaves the editor too */
  standbyOn=false;
+ if(sbProg.raf){cancelAnimationFrame(sbProg.raf);sbProg.raf=0}
+ sbProg.lastFrame=0;
  sbEl.classList.remove("show");sbEl.setAttribute("aria-hidden","true");
  releaseWakeLock();
 }
 /* taps in landscape do nothing — only rotating back upright exits.
-   Swallow the touch so nothing underneath the vinyl gets it. */
-sbEl.addEventListener("pointerdown",function(e){e.preventDefault();e.stopPropagation()});
+   Swallow the touch so nothing underneath the vinyl gets it. The
+   Edit button and editor toolbar are the exception. */
+sbEl.addEventListener("pointerdown",function(e){
+ if(e.target.closest&&e.target.closest("#sbToolbar,#sbEditBtn")){e.stopPropagation();return}
+ e.preventDefault();e.stopPropagation();
+});
 document.addEventListener("visibilitychange",function(){
  if(standbyOn&&document.visibilityState==="visible")requestWakeLock();
 });
@@ -1660,6 +2114,8 @@ var sbLandscape=window.innerWidth>window.innerHeight,sbOrientT=null;
 function sbSyncLayout(){
  var phoneSide=Math.min(window.innerWidth,window.innerHeight)<=600;
  sbEl.classList.toggle("isLandscape",sbLandscape&&phoneSide);
+ sbProg.geom=null;
+ if(standbyOn)updateStandbyProgress();
 }
 function sbOrientationCheck(){
  var land=window.innerWidth>window.innerHeight;
@@ -1683,7 +2139,8 @@ if(window.matchMedia){
  if(sbMq.addEventListener)sbMq.addEventListener("change",sbOrientationSoon);
 }
 sbSyncLayout();
-/* keep the tonearm drifting inward while the vinyl is up */
+/* watchdog only: the rAF loop drives the needle; this re-anchors it
+   if a player report was missed and restarts the loop if it settled */
 setInterval(function(){if(standbyOn)updateStandbyProgress()},500);
 /* swipe on screen for cover flow / lists */
 var touchY=null,touchX=null;
@@ -1712,7 +2169,7 @@ document.addEventListener("keydown",function(e){
  document.addEventListener(ev,function(e){e.preventDefault()},{passive:false});
 });
 document.addEventListener("touchmove",function(e){
- if(e.target&&e.target.closest&&e.target.closest(".themeEditor"))return;
+ if(e.target&&e.target.closest&&e.target.closest(".themeEditor,#sbToolbar"))return;
  e.preventDefault();
 },{passive:false});
 /* clock */
