@@ -161,15 +161,6 @@ body[data-screen=sepia] .row.sel{background:linear-gradient(#c99a5b,#9a6c33)}
 body[data-screen=mono] #npProgFill{background:#2c4420}
 body[data-screen=sepia] #npProgFill{background:#9a6c33}
 #npTimes{font-size:12px;opacity:.55;margin-top:5px;font-variant-numeric:tabular-nums;display:flex;justify-content:space-between}
-/* classic volume bar: spinning the wheel in Now Playing pops this over
-   the bottom of the screen, speaker to speaker, then it fades away */
-#volHud{position:absolute;left:12px;right:12px;bottom:12px;z-index:6;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;background:rgba(18,19,22,.84);color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.16);opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .18s ease,transform .18s ease,visibility .18s;pointer-events:none;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-#volHud.show{opacity:1;visibility:visible;transform:none}
-#volHud svg{flex:none;opacity:.92}
-#volTrack{flex:1;height:9px;border-radius:99px;background:rgba(255,255,255,.26);overflow:hidden}
-#volFill{height:100%;width:100%;border-radius:99px;background:repeating-linear-gradient(90deg,#7db3f0 0 9px,#2f6fd6 9px 12px);transition:width .07s linear}
-#volPct{flex:none;min-width:36px;text-align:right;font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums}
-@media (prefers-reduced-motion:reduce){#volHud,#volFill{transition:none}}
 /* recently played, right in Now Playing: tap a row to play it again */
 #npInfo.hasRecent #npHint{margin-top:8px}
 .npRecent{flex:1;min-height:0;display:flex;flex-direction:column;margin-top:12px}
@@ -407,6 +398,150 @@ body[data-custom="1"] #centerBtn{background-image:var(--center-bg);background-si
 .confirmBtns button.danger{color:#e5484d}
 .confirmBtns button.sel{background:var(--sel-bg);color:var(--t-accent-text);border-color:transparent}
 .confirmBtns button.danger.sel{background:linear-gradient(#f0655f,#c92a2a);color:#fff}
+/* ---- iPod touch Home Screen + apps ---- */
+#screen #statusbar.home{background:linear-gradient(rgba(0,0,0,.34),rgba(0,0,0,.12));color:#fff;border-bottom-color:rgba(255,255,255,.14);text-shadow:0 1px 3px rgba(0,0,0,.55)}
+#screen #statusbar.home #clock{display:none}
+#screen #statusbar.home #searchBtn{opacity:.75}
+.homeScreen{position:absolute;inset:0;display:flex;flex-direction:column;background-size:cover;background-position:center;color:#fff;overflow:hidden}
+.homeScreen::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.10),transparent 22%,transparent 72%,rgba(0,0,0,.22));pointer-events:none}
+.homeGrid{position:relative;flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,1fr);align-content:start;gap:18px 6px;padding:20px 14px 6px}
+.appIconBtn{border:0;background:none;color:#fff;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px;padding:2px 0;-webkit-tap-highlight-color:transparent}
+.appIconBtn:active .appGlyph{filter:brightness(.72)}
+.appIconBtn.sel .appGlyph{box-shadow:0 0 0 2.5px #fff,0 5px 14px rgba(0,0,0,.45)}
+.appGlyph{position:relative;width:58px;height:58px;flex:none;border-radius:13px;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,.38),inset 0 0 0 1px rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center}
+.appGlyph::after{content:"";position:absolute;left:0;right:0;top:0;height:52%;border-radius:13px 13px 50% 50%/13px 13px 18px 18px;background:linear-gradient(rgba(255,255,255,.34),rgba(255,255,255,.05));pointer-events:none}
+.appGlyph svg{display:block;position:relative;z-index:1}
+.appLbl{font-size:11.5px;font-weight:600;line-height:1.1;text-shadow:0 1px 4px rgba(0,0,0,.75),0 0 8px rgba(0,0,0,.35);white-space:nowrap}
+.gMusic{background:linear-gradient(160deg,#fc6a5b,#e8262f 58%,#c40f2e)}
+.gPhotos{background:linear-gradient(160deg,#ffffff,#e8e9ee)}
+.gNotes{background:linear-gradient(#f7d54d 0 26%,#fdfdf8 26%)}
+.gClock{background:linear-gradient(160deg,#2c2c30,#050506)}
+.gCal{background:linear-gradient(160deg,#ffffff,#ececf0);color:#111;flex-direction:column;gap:0}
+.gCal .calDow{font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#e8262f;margin-top:7px;position:relative;z-index:1}
+.gCal .calDay{font-size:31px;font-weight:300;line-height:1.05;position:relative;z-index:1}
+.gCalc{background:linear-gradient(160deg,#4a4a50,#17171a)}
+.gWall{background:linear-gradient(160deg,#3a7bd5,#7b4bb7 55%,#e2739f)}
+.gSettings{background:linear-gradient(160deg,#c9ccd4,#767b87)}
+.homeDots{position:relative;display:flex;justify-content:center;gap:7px;padding:2px 0 8px}
+.homeDots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.45);display:block}
+.homeDots i.on{background:#fff}
+.miniPlayer{position:relative;margin:0 12px 8px;display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:16px;background:rgba(12,12,16,.52);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),0 6px 18px rgba(0,0,0,.3);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.miniPlayer img,.miniNoArt{width:40px;height:40px;flex:none;border-radius:7px;object-fit:cover;display:block;background:rgba(255,255,255,.16)}
+.miniTxt{flex:1;min-width:0;text-align:left}
+.miniTxt b{display:block;font-size:13.5px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.miniTxt span{display:block;font-size:11.5px;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.miniBtn{flex:none;width:38px;height:38px;border:0;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.miniBtn:active{background:rgba(255,255,255,.34)}
+.homeDock{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:10px 14px 12px;background:linear-gradient(rgba(255,255,255,.22),rgba(255,255,255,.10));box-shadow:inset 0 1px 0 rgba(255,255,255,.32);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4)}
+.homeDock .appLbl{display:none}
+/* generic app sheet */
+.appSheet{position:absolute;inset:0;display:flex;flex-direction:column;background:#f2f2f7;color:#111;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
+.appSheet.dark{background:#000;color:#fff}
+.appHead{flex:none;display:flex;align-items:center;gap:8px;padding:12px 14px 8px}
+.appHead h2{flex:1;font-size:24px;font-weight:800;letter-spacing:-.02em;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.appHead .headBtn{flex:none;border:0;background:none;color:#2f6fd6;font:inherit;font-size:15px;font-weight:700;cursor:pointer;padding:6px 2px}
+.appHead .headBtn:active{opacity:.45}
+.appScroll{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior:contain;scrollbar-width:none}
+.appScroll::-webkit-scrollbar{display:none}
+.appFoot{flex:none;padding:9px 14px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))*0);font-size:12px;line-height:1.45;color:#8a8a92;text-align:center;border-top:1px solid rgba(128,128,128,.22);background:inherit}
+.segTabs{flex:none;display:flex;gap:3px;margin:2px 14px 10px;padding:3px;border-radius:10px;background:rgba(128,128,128,.18)}
+.segTabs button{flex:1;border:0;border-radius:8px;background:transparent;color:inherit;font:inherit;font-size:13.5px;font-weight:700;padding:7px 2px;cursor:pointer;opacity:.65}
+.segTabs button.on{background:#fff;color:#111;opacity:1;box-shadow:0 1px 4px rgba(0,0,0,.22)}
+.dark .segTabs button.on{background:#3a3a40;color:#fff}
+/* Photos */
+.photoGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;padding:0 3px 12px}
+.photoCell{border:0;padding:0;background:#ddd;cursor:pointer;aspect-ratio:1;overflow:hidden;position:relative}
+.photoCell img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.photoCell:active{filter:brightness(.75)}
+.photoCell.sel{box-shadow:inset 0 0 0 3px #2f6fd6}
+.photoDetail{flex:1;min-height:0;display:flex;flex-direction:column;background:#000;color:#fff}
+.photoStage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:14px}
+.photoStage img{max-width:100%;max-height:100%;border-radius:6px;box-shadow:0 12px 34px rgba(0,0,0,.65);display:block}
+.photoMeta{flex:none;padding:4px 16px 8px;text-align:center}
+.photoMeta b{display:block;font-size:17px;line-height:1.25}
+.photoMeta span{display:block;font-size:13px;opacity:.65;margin-top:2px}
+.photoBar{flex:none;display:flex;gap:8px;padding:8px 14px 14px}
+.photoBar button{flex:1;border:0;border-radius:11px;padding:12px 4px;font:inherit;font-size:14px;font-weight:800;cursor:pointer;background:rgba(255,255,255,.16);color:#fff}
+.photoBar button.primary{background:#2f6fd6}
+.photoBar button:active{filter:brightness(1.35)}
+/* Notes */
+.noteRow{display:flex;align-items:center;gap:10px;width:100%;border:0;border-bottom:1px solid rgba(128,128,128,.22);background:transparent;color:inherit;font:inherit;text-align:left;padding:13px 16px;cursor:pointer}
+.noteRow:active{background:rgba(128,128,128,.14)}
+.noteRow .nTxt{flex:1;min-width:0}
+.noteRow b{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.noteRow span{display:block;font-size:12.5px;color:#8a8a92;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.noteDel{flex:none;border:0;background:none;color:#e5484d;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;padding:8px 2px}
+.notesEmpty{padding:44px 28px;text-align:center;color:#8a8a92;font-size:14.5px;line-height:1.55}
+.noteEditorWrap{flex:1;min-height:0;display:flex;flex-direction:column;background:#fdfdf4;background-image:repeating-linear-gradient(transparent 0 30px,rgba(47,111,214,.14) 30px 31px)}
+#noteText{flex:1;min-height:0;width:100%;border:0;background:transparent;resize:none;outline:none;padding:10px 18px 18px;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:17px;line-height:31px;color:#222;user-select:text;-webkit-user-select:text;touch-action:pan-y}
+.noteDate{flex:none;text-align:center;font-size:12px;color:#9a9aa2;padding:9px 0 0}
+/* Clock */
+.clockFaceWrap{display:flex;flex-direction:column;align-items:center;padding:16px 16px 8px}
+.clockDigital{font-size:52px;font-weight:200;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.1;margin-top:14px}
+.clockDateLine{font-size:15px;opacity:.6;margin-top:4px}
+.bigTime{font-size:48px;font-weight:200;font-variant-numeric:tabular-nums;text-align:center;padding:14px 8px 2px;letter-spacing:-.02em}
+.bigTime small{font-size:26px;opacity:.7}
+.clockBtns{display:flex;gap:14px;justify-content:center;padding:12px 20px}
+.clockBtns button{width:72px;height:72px;border-radius:50%;border:0;font:inherit;font-size:14.5px;font-weight:700;cursor:pointer;background:rgba(128,128,128,.28);color:#fff}
+.clockBtns button.go{background:rgba(48,199,90,.28);color:#35d465}
+.clockBtns button.stop{background:rgba(229,72,77,.28);color:#ff6961}
+.clockBtns button:active{filter:brightness(1.5)}
+.lapList{padding:0 22px 18px}
+.lapRow{display:flex;justify-content:space-between;padding:9px 2px;border-bottom:1px solid rgba(255,255,255,.14);font-size:15px;font-variant-numeric:tabular-nums}
+.lapRow span:first-child{opacity:.6}
+.timerSet{display:flex;align-items:center;justify-content:center;gap:16px;padding:6px}
+.timerSet button{width:52px;height:52px;border-radius:50%;border:0;background:rgba(128,128,128,.28);color:#fff;font-size:26px;cursor:pointer;line-height:1}
+.timerSet .tMin{font-size:30px;font-weight:700;min-width:118px;text-align:center;font-variant-numeric:tabular-nums}
+.timerSet .tMin small{display:block;font-size:12px;font-weight:600;opacity:.55;margin-top:2px}
+.timerPresets{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:8px 22px}
+.timerPresets button{border:0;border-radius:99px;padding:9px 15px;background:rgba(128,128,128,.24);color:#fff;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
+.timerPresets button:active{filter:brightness(1.6)}
+.timerDone{text-align:center;color:#35d465;font-weight:800;font-size:16px;padding:4px}
+/* Calendar */
+.calNav{display:flex;align-items:center;gap:6px;padding:12px 14px 4px}
+.calNav h2{flex:1;font-size:23px;font-weight:800;letter-spacing:-.02em}
+.calNav h2 span{color:#e8262f}
+.calNav button{width:38px;height:38px;border:0;border-radius:50%;background:rgba(128,128,128,.16);color:#e8262f;font-size:19px;font-weight:800;cursor:pointer;line-height:1}
+.calGrid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;padding:10px 12px}
+.calDowRow{display:grid;grid-template-columns:repeat(7,1fr);padding:6px 12px 0;text-align:center;font-size:11px;font-weight:800;letter-spacing:.08em;color:#8a8a92;text-transform:uppercase}
+.calCell{border:0;background:none;font:inherit;font-size:16px;font-weight:600;color:inherit;height:min(43px,6.2dvh);border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.calCell.dim{opacity:.28}
+.calCell.today{background:#e8262f;color:#fff;font-weight:800}
+.calCell.picked:not(.today){box-shadow:inset 0 0 0 2px #2f6fd6;color:#2f6fd6}
+.calDetail{margin:8px 16px 16px;padding:14px 16px;border-radius:14px;background:#fff;box-shadow:0 1px 5px rgba(0,0,0,.08);font-size:14.5px;line-height:1.5}
+.calDetail b{font-size:16px}
+.calDetail span{display:block;color:#8a8a92;margin-top:2px}
+/* Calculator */
+.calcWrap{flex:1;min-height:0;display:flex;flex-direction:column;padding:6px 16px 12px}
+.calcDisp{flex:1;min-height:50px;display:flex;flex-direction:column;align-items:flex-end;justify-content:flex-end;padding:2px 6px 8px;overflow:hidden}
+.calcExpr{font-size:15px;opacity:.5;min-height:19px;line-height:1.25;font-variant-numeric:tabular-nums;white-space:nowrap}
+.calcVal{font-size:42px;font-weight:300;line-height:1.08;font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.02em}
+.calcGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:min(100%,322px);margin:0 auto}
+.calcKey{border:0;border-radius:99px;height:min(56px,9.6dvh);font:inherit;font-size:25px;font-weight:600;cursor:pointer;background:#333338;color:#fff;padding:0}
+.calcKey.fn{background:#a5a5a5;color:#000}
+.calcKey.op{background:#f59e0b;color:#fff;font-weight:700}
+.calcKey.op.on{background:#fff;color:#f59e0b}
+.calcKey.wide{grid-column:span 2;border-radius:99px;text-align:left;padding-left:26px}
+.calcKey:active{filter:brightness(1.55)}
+/* Wallpaper */
+.wpPreview{margin:2px auto 10px;width:118px;aspect-ratio:9/16.5;border-radius:20px;background-size:cover;background-position:center;position:relative;overflow:hidden;box-shadow:0 10px 26px rgba(0,0,0,.3),inset 0 0 0 2px rgba(0,0,0,.35)}
+.wpPreview .wpClock{position:absolute;top:30px;left:0;right:0;text-align:center;color:#fff;font-size:27px;font-weight:700;text-shadow:0 1px 6px rgba(0,0,0,.55)}
+.wpPreview .wpDate{position:absolute;top:13px;left:0;right:0;text-align:center;color:#fff;font-size:10.5px;font-weight:600;text-shadow:0 1px 5px rgba(0,0,0,.55)}
+.wpPreview .wpIcons{position:absolute;left:12px;right:12px;top:82px;display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.wpPreview .wpIcons i{display:block;aspect-ratio:1;border-radius:24%;background:rgba(255,255,255,.85);box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.wpPreview .wpDock{position:absolute;left:0;right:0;bottom:0;height:44px;background:rgba(255,255,255,.24);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.wpHead{font-size:12.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#8a8a92;margin:16px 16px 9px}
+.wpGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;padding:0 16px}
+.wpCell{border:0;padding:0;background:none;cursor:pointer;font:inherit;color:inherit}
+.wpCell .wpSw{display:block;aspect-ratio:9/14;border-radius:13px;background-size:cover;background-position:center;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18),0 3px 9px rgba(0,0,0,.18)}
+.wpCell.sel .wpSw{box-shadow:0 0 0 3px #2f6fd6}
+.wpCell span.wpName{display:block;font-size:12px;font-weight:700;margin-top:5px;text-align:center}
+.wpBtn{display:block;width:calc(100% - 32px);margin:10px 16px 0;border:0;border-radius:12px;padding:14px;font:inherit;font-size:15.5px;font-weight:800;cursor:pointer;background:#2f6fd6;color:#fff;text-align:center}
+.wpBtn.ghost{background:rgba(128,128,128,.16);color:#e5484d}
+.wpBtn:active{filter:brightness(1.18)}
+.wpMsg{margin:10px 16px 0;font-size:13px;line-height:1.45;color:#2f7d3c;text-align:center;min-height:18px}
+@media (max-height:640px){.appGlyph{width:50px;height:50px;border-radius:11px}.homeGrid{gap:12px 6px;padding-top:13px}.calcVal{font-size:42px}.bigTime{font-size:46px}}
+@media (prefers-reduced-motion:reduce){.homeScreen *{transition:none!important}}
 @media (min-width:700px){#device{padding-left:22vw;padding-right:22vw}#wheel{width:min(38dvh,340px)}}
 @media (max-height:640px){.row{font-size:16px}#wheel{width:min(62vw,42dvh,270px)}}
 </style>
@@ -415,7 +550,7 @@ body[data-custom="1"] #centerBtn{background-image:var(--center-bg);background-si
 <div id="device">
   <div id="screenWrap"><div id="screen">
     <div id="statusbar"><span id="playState"></span><span class="title" id="sbTitle">iPod</span><span id="clock"></span><button id="searchBtn" type="button" aria-label="Search"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="5" cy="5" r="3.4"/><line x1="7.6" y1="7.6" x2="11" y2="11" stroke-linecap="round"/></svg></button></div>
-    <div id="view"></div><div id="embedDock"><iframe id="ytFrame" title="YouTube player" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen autopictureinpicture referrerpolicy="strict-origin-when-cross-origin"></iframe><button id="pipBtn" type="button" aria-label="Picture in picture"><svg width="17" height="13" viewBox="0 0 20 15" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="1" y="1" width="18" height="13" rx="2.5"/><rect x="10.5" y="7.5" width="7" height="5" rx="1" fill="currentColor" stroke="none"/></svg>PiP</button><div id="pipTip" role="status"><b>Keep it playing in a floating window</b>Swipe home while the song is playing. First turn on iPhone Settings &gt; General &gt; Picture in Picture &gt; Start PiP Automatically.</div></div><div id="volHud" role="status" aria-label="Volume"><svg width="15" height="14" viewBox="0 0 18 16" fill="currentColor" aria-hidden="true"><path d="M1 6h3l5-4.5v13L4 10H1z"/></svg><div id="volTrack"><div id="volFill"></div></div><svg width="21" height="16" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M1 6.5h3.4L10 2v14L4.4 11.5H1z" fill="currentColor" stroke="none"/><path d="M13.5 5.5a5 5 0 0 1 0 7"/><path d="M16.5 3a8.5 8.5 0 0 1 0 12"/></svg><span id="volPct">100%</span></div>
+    <div id="view"></div><div id="embedDock"><iframe id="ytFrame" title="YouTube player" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen autopictureinpicture referrerpolicy="strict-origin-when-cross-origin"></iframe><button id="pipBtn" type="button" aria-label="Picture in picture"><svg width="17" height="13" viewBox="0 0 20 15" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="1" y="1" width="18" height="13" rx="2.5"/><rect x="10.5" y="7.5" width="7" height="5" rx="1" fill="currentColor" stroke="none"/></svg>PiP</button><div id="pipTip" role="status"><b>Keep it playing in a floating window</b>Swipe home while the song is playing. First turn on iPhone Settings &gt; General &gt; Picture in Picture &gt; Start PiP Automatically.</div></div>
   </div></div>
   <div id="wheelZone"><div id="wheel">
     <span class="lbl" id="lblMenu">MENU</span>
@@ -761,7 +896,7 @@ function cur(){return stack[stack.length-1]}
    unmutes it. Ads may play, same as YouTube anywhere. */
 var IS_IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
 var soundOn=!IS_IOS,intendedPlaying=false,ytHeard=false,currentVideoId=null;
-var playerCur=0,playerDur=0,endedAt=0,errorStreak=0,loadTimer=null,ytVolume=loadVolume();
+var playerCur=0,playerDur=0,endedAt=0,errorStreak=0,loadTimer=null;
 var ytFrame=document.getElementById("ytFrame");
 function ytCommand(func,args){
  try{ytFrame.contentWindow.postMessage(JSON.stringify({event:"command",func:func,args:args||[]}),"*")}catch(e){}
@@ -769,50 +904,11 @@ function ytCommand(func,args){
 function ytHandshake(){
  try{ytFrame.contentWindow.postMessage(JSON.stringify({event:"listening",id:"ipod",channel:"widget"}),"*")}catch(e){}
 }
-/* wheel volume: spinning the click wheel in Now Playing turns the song
-   up/down, like a real iPod. The level is saved alongside the settings
-   this page already keeps in localStorage and re-applied to the player
-   on every track change. Note iOS can cap web-audio volume at the
-   system level, so on iPhone the bar always shows and the setVolume
-   command is always sent, but the phone's own volume buttons may still
-   have the final say. */
-function loadVolume(){
- try{
-  var v=parseFloat(localStorage.getItem("ipod-volume"));
-  if(isFinite(v))return Math.min(100,Math.max(0,Math.round(v)));
- }catch(e){}
- return 100;
-}
-function saveVolume(){try{localStorage.setItem("ipod-volume",String(ytVolume))}catch(e){}}
-var volHudTimer=null;
-function showVolumeHud(){
- var hud=document.getElementById("volHud"),fill=document.getElementById("volFill"),pct=document.getElementById("volPct");
- if(!hud||!fill||!pct)return;
- fill.style.width=ytVolume+"%";
- pct.textContent=ytVolume+"%";
- hud.setAttribute("aria-label","Volume "+ytVolume+" percent");
- hud.classList.add("show");
- clearTimeout(volHudTimer);
- volHudTimer=setTimeout(function(){hud.classList.remove("show")},1400);
-}
-function hideVolumeHud(){
- var hud=document.getElementById("volHud");
- if(hud)hud.classList.remove("show");
- clearTimeout(volHudTimer);
-}
-/* Send the saved level to the player. Unmute only when sound is already
-   on, or when forced by a wheel spin (a real tap, so iOS may allow it);
-   setVolume goes out either way so the level is right when sound starts. */
-function applyVolume(force){
- if(ytVolume>0&&(force||soundOn))ytCommand("unMute");
- ytCommand("setVolume",[ytVolume]);
-}
-function adjustVolume(delta){
- var next=Math.min(100,Math.max(0,ytVolume+delta));
- if(next!==ytVolume){ytVolume=next;saveVolume();tick(false)}
- applyVolume(true);
- if(ytVolume>0&&!soundOn){soundOn=true;updateHint()}
- showVolumeHud();
+/* No volume knob: iOS ignores web volume controls, so the phone's
+   own buttons set the level. This only unmutes when sound is on. */
+try{localStorage.removeItem("ipod-volume")}catch(e){}
+function unmutePlayer(force){
+ if(force||soundOn)ytCommand("unMute");
 }
 function ytSrc(vid){
  var src="https://www.youtube.com/embed/"+vid+"?autoplay=1&playsinline=1&controls=1&rel=0&modestbranding=1&iv_load_policy=3&fs=1&disablekb=1&enablejsapi=1";
@@ -880,14 +976,14 @@ function updateMediaSession(){
 }
 function unmuteAndPlay(){
  soundOn=true;
- applyVolume(true);ytCommand("playVideo");
+ unmutePlayer(true);ytCommand("playVideo");
  updateHint();
 }
 ytFrame.addEventListener("load",function(){
  if(!currentVideoId)return;
  ytHandshake();
  setTimeout(ytHandshake,500);setTimeout(ytHandshake,1500);
- applyVolume();
+ unmutePlayer();
  if(intendedPlaying)ytCommand("playVideo");
 });
 function loadVideo(vid){
@@ -895,10 +991,9 @@ function loadVideo(vid){
  clearTimeout(loadTimer);
  if(ytHeard&&ytFrame.src.indexOf("youtube.com/embed/")>-1){
   ytCommand("loadVideoById",[vid]);
-  /* a fresh video can reset the player's level, so re-apply the saved
-     volume a few times while it loads (guarded to this track) */
+  /* re-send unmute a few times while it loads (guarded to this track) */
   [350,900,1800].forEach(function(ms){
-   setTimeout(function(){if(currentVideoId===vid)applyVolume()},ms);
+   setTimeout(function(){if(currentVideoId===vid)unmutePlayer()},ms);
   });
   /* If the command went nowhere, reload the embed with this song. */
   loadTimer=setTimeout(function(){
@@ -911,11 +1006,13 @@ function loadVideo(vid){
 function updatePlayIcon(){
  var ps=document.getElementById("playState");
  if(ps)ps.innerHTML=!nowPlaying?"":(playing?'<span class="playIcon"></span>':'<span class="pauseIcon"></span>');
+ var hp=document.getElementById("homePlayIcon");
+ if(hp)hp.innerHTML=playing?'<span class="pauseIcon"></span>':'<span class="playIcon"></span>';
 }
 function hintText(){
  if(nowPlaying&&!nowPlaying.y)return "Could not find this song on YouTube. Skipping.";
- if(!soundOn)return "Tap the video once for sound. Then spin the wheel for volume.";
- return "Spin the wheel for volume. Ads may play.";
+ if(!soundOn)return "Tap the video once for sound. Spin the wheel to scrub.";
+ return "Spin the wheel to scrub through the song. Ads may play.";
 }
 function updateHint(){
  var h=document.getElementById("npHint");
@@ -931,7 +1028,7 @@ function updateProgress(){
  updateStandbyProgress();
 }
 function handlePlayerState(state){
- if(state===1){playing=true;errorStreak=0;clearTimeout(loadTimer);applyVolume()}
+ if(state===1){playing=true;errorStreak=0;clearTimeout(loadTimer);unmutePlayer()}
  else if(state===2){playing=false}
  else if(state===0){
   playing=false;
@@ -947,7 +1044,7 @@ window.addEventListener("message",function(e){
  if(typeof e.data!=="string"||e.data.indexOf('"event"')<0)return;
  var msg;try{msg=JSON.parse(e.data)}catch(err){return}
  if(msg.event==="onReady"||msg.event==="onStateChange"||msg.event==="infoDelivery"||msg.event==="onError")ytHeard=true;
- if(msg.event==="onReady")applyVolume();
+ if(msg.event==="onReady")unmutePlayer();
  if(msg.event==="onError"){
   errorStreak++;playing=false;updatePlayIcon();
   if(errorStreak<=4&&queue.length>1)skipTrack(1);
@@ -1003,7 +1100,7 @@ function skipTrack(dir){
  var next=(queueIdx+dir+queue.length)%queue.length;
  var t=queue[next];
  setTrack(t,t.pi!=null?t.pi:(nowPlaying?nowPlaying.pi:0),queue,next);
- if(cur()&&cur().kind==="np")render();
+ if(cur()&&(cur().kind==="np"||cur().kind==="home"))render();
 }
 function togglePlay(){
  if(!nowPlaying){shufflePlay();return}
@@ -1016,7 +1113,7 @@ function togglePlay(){
   else unmuteAndPlay();
  }
  updatePlayIcon();syncStandbyState();
- if(cur()&&cur().kind==="np")render();
+ if(cur()&&(cur().kind==="np"||cur().kind==="home"))render();
 }
 function shufflePlay(){
  var i=Math.floor(Math.random()*allSongs.length);
@@ -1025,13 +1122,17 @@ function shufflePlay(){
 /* renderers */
 function render(){
  stopPvCycle();
- var s=cur();sbTitle.textContent=s.title;
+ var s=cur();
+ document.getElementById("statusbar").classList.toggle("home",s.kind==="home");
+ if(s.kind==="home"){var _d=new Date();sbTitle.textContent=(_d.getHours()%12||12)+":"+("0"+_d.getMinutes()).slice(-2)}
+ else sbTitle.textContent=s.title;
  document.getElementById("embedDock").classList.toggle("show",s.kind==="np"&&!!nowPlaying);
  document.getElementById("playState").innerHTML=!nowPlaying?"":(playing?'<span class="playIcon"></span>':'<span class="pauseIcon"></span>');
  document.getElementById("searchBtn").classList.toggle("on",s.kind==="search");
- if(s.kind!=="np")hideVolumeHud();
  if(s.kind!=="search")hideSearch();
- if(s.kind==="search")renderSearch(s);
+ if(s.kind==="home")renderHome(s);
+ else if(s.kind==="app")renderApp(s);
+ else if(s.kind==="search")renderSearch(s);
  else if(s.kind==="menu")renderMenu(s);
  else if(s.kind==="list")renderList(s);
  else if(s.kind==="flow")renderFlow(s);
@@ -1259,7 +1360,607 @@ function renderNP(s){
  updateProgress();
 }
 function renderAbout(s){
- view.innerHTML='<div class="about"><b>iPod</b><br><br>'+PLAYLISTS.length+' playlists, '+allSongs.length+' songs<br><br>Scroll the wheel in a circle. Center selects, MENU goes back. Tap the tiny magnifier in the top corner to search. Full songs play right here on the screen, on YouTube — ads may play. On iPhone, tap the video once for sound; in Now Playing, spin the wheel in a circle to turn the volume up or down, and the wheel also pauses, skips, and goes back. Turn your phone sideways while a song plays and standby takes over: a spinning vinyl with the album as its label. Turn it back upright to wake.<br><br>For true full screen: open this page in Safari, tap Share, then Add to Home Screen. Launch it from there and it fills the whole phone.</div>';
+ view.innerHTML='<div class="about"><b>iPod</b><br><br>'+PLAYLISTS.length+' playlists, '+allSongs.length+' songs<br><br>This is your Home Screen: tap an app to open it, MENU walks back here. Music is the classic click-wheel iPod. Change the background in the Wallpaper app. Scroll the wheel in a circle, center selects. Tap the tiny magnifier in the top corner to search. Full songs play right here on the screen, on YouTube — ads may play. On iPhone, tap the video once for sound; in Now Playing, spin the wheel in a circle to scrub through the song, and the wheel also pauses, skips, and goes back. Music keeps playing while you use the other apps. Turn your phone sideways while a song plays and standby takes over: a spinning vinyl with the album as its label. Turn it back upright to wake.<br><br>For true full screen: open this page in Safari, tap Share, then Add to Home Screen. Launch it from there and it fills the whole phone.</div>';
+}
+/* ---------- iPod touch Home Screen + apps ----------
+   The Home Screen is the root of the navigation stack: tap an icon
+   (or spin the wheel + center button) to open an app, MENU walks
+   back out to it. Music is the classic click-wheel menus, Settings
+   is the existing settings list, and the YouTube iframe is never
+   torn down, so a song keeps playing across every app. */
+var WALLPAPERS=[
+ {id:"aqua",name:"Aqua",css:"radial-gradient(circle at 22% 18%,rgba(255,255,255,.55) 0 26px,transparent 27px),radial-gradient(circle at 78% 30%,rgba(255,255,255,.34) 0 40px,transparent 41px),radial-gradient(circle at 62% 66%,rgba(255,255,255,.26) 0 30px,transparent 31px),radial-gradient(circle at 16% 82%,rgba(255,255,255,.3) 0 20px,transparent 21px),linear-gradient(165deg,#5db9e8,#1c6fb8 55%,#0b3d78)"},
+ {id:"sunset",name:"Sunset",css:"radial-gradient(circle at 50% 62%,#ffd97a 0 52px,rgba(255,160,80,.55) 78px,transparent 120px),linear-gradient(180deg,#2b1055 0%,#7597de 34%,#e2739f 58%,#f59e0b 78%,#7d2a4a 100%)"},
+ {id:"ocean",name:"Ocean",css:"radial-gradient(ellipse at 50% -10%,rgba(160,230,255,.75),transparent 55%),repeating-linear-gradient(172deg,rgba(255,255,255,.10) 0 2px,transparent 2px 26px),linear-gradient(180deg,#19a7c9,#0b5f8a 55%,#062f52)"},
+ {id:"forest",name:"Forest",css:"radial-gradient(circle at 78% 14%,rgba(255,246,190,.9) 0 24px,transparent 60px),linear-gradient(180deg,#bfe3c0 0%,#5da864 42%,#1e5631 78%,#0d2f1a 100%)"},
+ {id:"midnight",name:"Midnight",css:"radial-gradient(circle at 18% 22%,#fff 0 1.6px,transparent 2.4px),radial-gradient(circle at 72% 14%,#fff 0 1.3px,transparent 2px),radial-gradient(circle at 86% 38%,#dbeafe 0 1.8px,transparent 2.6px),radial-gradient(circle at 38% 48%,#fff 0 1.2px,transparent 2px),radial-gradient(circle at 58% 70%,#fff 0 1.5px,transparent 2.3px),radial-gradient(circle at 24% 84%,#dbeafe 0 1.3px,transparent 2px),radial-gradient(circle at 80% 88%,#fff 0 1.6px,transparent 2.4px),radial-gradient(ellipse at 50% 108%,rgba(91,127,174,.55),transparent 60%),linear-gradient(180deg,#05070f,#101a33 60%,#1c2f52)"},
+ {id:"vinyl",name:"Vinyl",css:"repeating-radial-gradient(circle at 50% 42%,#17181c 0 3px,#26282e 3px 5px),#101114"},
+ {id:"grape",name:"Grape",css:"radial-gradient(circle at 24% 20%,rgba(255,255,255,.4),transparent 42%),radial-gradient(circle at 82% 78%,rgba(242,167,195,.55),transparent 48%),linear-gradient(160deg,#8a63c9,#5f3da3 58%,#2c1650)"},
+ {id:"ember",name:"Ember",css:"radial-gradient(ellipse at 50% 104%,rgba(255,140,40,.85),transparent 58%),radial-gradient(circle at 30% 30%,rgba(255,190,90,.35),transparent 40%),linear-gradient(180deg,#1a0b08,#4a1408 58%,#8f2a0d)"},
+ {id:"mono",name:"Graphite",css:"linear-gradient(150deg,#4a4a50,#17171a 62%,#2c2c30)"}
+];
+var DEFAULT_WALLPAPER="aqua";
+function loadWallpaper(){
+ try{
+  var w=localStorage.getItem("ipod-wallpaper");
+  if(w&&(w.indexOf("data:image/")===0||w.indexOf("http")===0))return w;
+  for(var i=0;i<WALLPAPERS.length;i++)if(WALLPAPERS[i].id===w)return w;
+ }catch(e){}
+ return DEFAULT_WALLPAPER;
+}
+var wallpaper=loadWallpaper();
+function wallpaperCSS(w){
+ w=w||wallpaper;
+ if(w.indexOf("data:image/")===0||w.indexOf("http")===0)return "url(\""+w+"\")";
+ for(var i=0;i<WALLPAPERS.length;i++)if(WALLPAPERS[i].id===w)return WALLPAPERS[i].css;
+ return WALLPAPERS[0].css;
+}
+function wallpaperName(){
+ if(wallpaper.indexOf("data:image/")===0)return "Your Photo";
+ if(wallpaper.indexOf("http")===0)return "Album Art";
+ for(var i=0;i<WALLPAPERS.length;i++)if(WALLPAPERS[i].id===wallpaper)return WALLPAPERS[i].name;
+ return "Aqua";
+}
+function setWallpaper(w){
+ wallpaper=w;
+ try{localStorage.setItem("ipod-wallpaper",w)}catch(e){return false}
+ return true;
+}
+/* drawn app icons, no emojis */
+function appGlyph(id){
+ var d=new Date();
+ if(id==="music")return '<span class="appGlyph gMusic"><svg width="34" height="34" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M9 18.5A2.5 2.5 0 1 1 6.5 16c.54 0 1.04.17 1.5.47V5l11-2.2V15a2.5 2.5 0 1 1-1.5-2.24V6.1L9 7.9v10.6z"/></svg></span>';
+ if(id==="photos"){
+  var petals="",cols=["#f5c518","#f59e0b","#e8262f","#e2739f","#8a63c9","#2f6fd6","#19a7c9","#35b558"];
+  for(var i=0;i<8;i++)petals+='<ellipse cx="24" cy="13.5" rx="4.6" ry="9.5" fill="'+cols[i]+'" opacity=".82" transform="rotate('+(i*45)+' 24 24)"/>';
+  return '<span class="appGlyph gPhotos"><svg width="40" height="40" viewBox="0 0 48 48" aria-hidden="true">'+petals+'</svg></span>';
+ }
+ if(id==="notes")return '<span class="appGlyph gNotes"><svg width="36" height="36" viewBox="0 0 48 48" aria-hidden="true"><g stroke="#c9c9cf" stroke-width="2.6" stroke-linecap="round"><line x1="10" y1="24" x2="38" y2="24"/><line x1="10" y1="32" x2="38" y2="32"/><line x1="10" y1="40" x2="29" y2="40"/></g></svg></span>';
+ if(id==="clock"){
+  var hA=((d.getHours()%12)+d.getMinutes()/60)*30,mA=d.getMinutes()*6;
+  return '<span class="appGlyph gClock"><svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19" fill="#fff"/><g stroke="#111" stroke-linecap="round"><line x1="24" y1="24" x2="24" y2="13.5" stroke-width="3.4" transform="rotate('+hA+' 24 24)"/><line x1="24" y1="24" x2="24" y2="9.5" stroke-width="2.4" transform="rotate('+mA+' 24 24)"/></g><circle cx="24" cy="24" r="2.2" fill="#f59e0b"/></svg></span>';
+ }
+ if(id==="calendar")return '<span class="appGlyph gCal"><span class="calDow">'+["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][d.getDay()]+'</span><span class="calDay">'+d.getDate()+'</span></span>';
+ if(id==="calculator")return '<span class="appGlyph gCalc"><svg width="38" height="38" viewBox="0 0 48 48" aria-hidden="true"><g font-family="Helvetica Neue,Arial,sans-serif" font-size="17" font-weight="700" text-anchor="middle"><text x="14" y="20" fill="#fff">+</text><text x="34" y="20" fill="#f59e0b">&#8722;</text><text x="14" y="40" fill="#f59e0b">&#215;</text><text x="34" y="40" fill="#fff">=</text></g></svg></span>';
+ if(id==="wallpaper")return '<span class="appGlyph gWall"><svg width="40" height="40" viewBox="0 0 48 48" aria-hidden="true"><circle cx="33" cy="15" r="5.5" fill="#ffd97a"/><path d="M4 40 L19 20 L28 31 L34 24 L45 40 Z" fill="rgba(255,255,255,.92)"/></svg></span>';
+ if(id==="settings"){
+  var teeth="";
+  for(var j=0;j<8;j++)teeth+='<rect x="21.6" y="4.5" width="4.8" height="9" rx="1.6" fill="#3c4048" transform="rotate('+(j*45)+' 24 24)"/>';
+  return '<span class="appGlyph gSettings"><svg width="42" height="42" viewBox="0 0 48 48" aria-hidden="true">'+teeth+'<circle cx="24" cy="24" r="13.5" fill="#3c4048"/><circle cx="24" cy="24" r="6" fill="#c9ccd4"/></svg></span>';
+ }
+ return '<span class="appGlyph"></span>';
+}
+var HOME_APPS=[
+ {id:"music",label:"Music"},{id:"photos",label:"Photos"},{id:"notes",label:"Notes"},{id:"clock",label:"Clock"},
+ {id:"calendar",label:"Calendar"},{id:"calculator",label:"Calculator"},{id:"wallpaper",label:"Wallpaper"},{id:"settings",label:"Settings"}
+];
+var DOCK_APPS=["music","photos","notes","settings"];
+function appLabel(id){for(var i=0;i<HOME_APPS.length;i++)if(HOME_APPS[i].id===id)return HOME_APPS[i].label;return id}
+function homeScreen(sel){return{kind:"home",title:"",sel:sel||0}}
+function openApp(id){
+ tick(true);
+ if(id==="music"){push(mainMenu());return}
+ if(id==="settings"){push(settingsMenu());return}
+ if(id==="photos"){push({kind:"app",app:"photos",title:"Photos",sel:0,detail:null});return}
+ if(id==="notes"){push({kind:"app",app:"notes",title:"Notes",sel:0,noteId:null});return}
+ if(id==="clock"){push({kind:"app",app:"clock",title:"Clock",sel:0,tab:"clock"});return}
+ if(id==="calendar"){var n=new Date();push({kind:"app",app:"calendar",title:"Calendar",sel:0,y:n.getFullYear(),m:n.getMonth(),picked:null});return}
+ if(id==="calculator"){push({kind:"app",app:"calculator",title:"Calculator",sel:0});return}
+ if(id==="wallpaper"){push(wallpaperScreen());return}
+}
+function wallpaperScreen(){return{kind:"app",app:"wallpaper",title:"Wallpaper",sel:Math.max(0,WALLPAPERS.map(function(w){return w.id}).indexOf(wallpaper)),msg:""}}
+function homeIconBtn(app,i,sel,dock){
+ return '<button type="button" class="appIconBtn'+(i===sel?" sel":"")+'" data-app="'+app.id+'" data-i="'+i+'" aria-label="Open '+app.label+'">'
+  +appGlyph(app.id)+(dock?"":'<span class="appLbl">'+app.label+"</span>")+"</button>";
+}
+function renderHome(s){
+ var grid=HOME_APPS.map(function(a,i){return homeIconBtn(a,i,s.sel,false)}).join("");
+ var dock=DOCK_APPS.map(function(id,j){
+  return homeIconBtn({id:id,label:appLabel(id)},HOME_APPS.length+j,s.sel,true);
+ }).join("");
+ var mini="";
+ if(nowPlaying){
+  var art=artFor(nowPlaying);
+  mini='<div class="miniPlayer">'+(art?'<img src="'+art+'" alt="" onerror="this.style.visibility=\'hidden\'">':'<span class="miniNoArt"></span>')
+   +'<div class="miniTxt"><b>'+esc(nowPlaying.t)+'</b><span>'+esc(nowPlaying.a)+'</span></div>'
+   +'<button type="button" class="miniBtn" id="miniPrev" aria-label="Previous song"><svg width="20" height="14" viewBox="0 0 30 14" fill="#fff" aria-hidden="true"><rect x="0" y="1" width="3" height="12"/><polygon points="15,1 15,13 4,7"/><polygon points="28,1 28,13 17,7"/></svg></button>'
+   +'<button type="button" class="miniBtn" id="miniPlay" aria-label="'+(playing?"Pause":"Play")+'"><span id="homePlayIcon">'+(playing?'<span class="pauseIcon"></span>':'<span class="playIcon"></span>')+'</span></button>'
+   +'<button type="button" class="miniBtn" id="miniNext" aria-label="Next song"><svg width="20" height="14" viewBox="0 0 30 14" fill="#fff" aria-hidden="true"><polygon points="2,1 2,13 13,7"/><polygon points="15,1 15,13 26,7"/><rect x="27" y="1" width="3" height="12"/></svg></button>'
+   +'<button type="button" class="miniBtn" id="miniOpen" aria-label="Open Now Playing"><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M9 18.5A2.5 2.5 0 1 1 6.5 16c.54 0 1.04.17 1.5.47V5l11-2.2V15a2.5 2.5 0 1 1-1.5-2.24V6.1L9 7.9v10.6z"/></svg></button></div>';
+ }
+ view.innerHTML='<div class="homeScreen" style="background-image:'+wallpaperCSS()+'">'
+  +'<div class="homeGrid">'+grid+'</div>'+mini
+  +'<div class="homeDots"><i class="on"></i><i></i></div>'
+  +'<div class="homeDock">'+dock+'</div></div>';
+ view.querySelectorAll(".appIconBtn").forEach(function(b){
+  b.addEventListener("click",function(){s.sel=+b.dataset.i;openApp(b.dataset.app)});
+ });
+ var mp=document.getElementById("miniPlay");
+ if(mp){
+  mp.addEventListener("click",function(){tick(true);togglePlay()});
+  document.getElementById("miniPrev").addEventListener("click",function(){tick(true);skipTrack(-1)});
+  document.getElementById("miniNext").addEventListener("click",function(){tick(true);skipTrack(1)});
+  document.getElementById("miniOpen").addEventListener("click",function(){tick(true);push({kind:"np",title:"Now Playing"})});
+ }
+}
+/* ---- Photos: every album cover in the library ---- */
+var PHOTOS=null;
+function photoList(){
+ if(PHOTOS)return PHOTOS;
+ var seen={},out=[];
+ allSongs.forEach(function(s){
+  if(s.c&&!seen[s.c]){seen[s.c]=1;out.push(s)}
+ });
+ PHOTOS=out;return out;
+}
+function renderPhotos(s){
+ var list=photoList();
+ if(s.detail!=null&&list[s.detail]){
+  var p=list[s.detail];
+  view.innerHTML='<div class="appSheet dark"><div class="appHead"><button type="button" class="headBtn" id="phBack">&#8249; Photos</button><h2></h2><span style="font-size:13px;opacity:.6">'+(s.detail+1)+" / "+list.length+'</span></div>'
+   +'<div class="photoDetail"><div class="photoStage"><img src="'+p.c+'" alt="Album cover for '+esc(p.t)+" by "+esc(p.a)+'"></div>'
+   +'<div class="photoMeta"><b>'+esc(p.t)+'</b><span>'+esc(p.a)+" &middot; "+esc(p.pl)+'</span></div>'
+   +'<div class="photoBar"><button type="button" id="phPrev" aria-label="Previous photo">&#8249;</button>'
+   +'<button type="button" class="primary" id="phPlay">Play Song</button>'
+   +'<button type="button" id="phWall">Wallpaper</button>'
+   +'<button type="button" id="phNext" aria-label="Next photo">&#8250;</button></div></div></div>';
+  document.getElementById("phBack").addEventListener("click",function(){tick(true);s.sel=s.detail;s.detail=null;render()});
+  document.getElementById("phPrev").addEventListener("click",function(){tick(false);s.detail=(s.detail-1+list.length)%list.length;s.sel=s.detail;render()});
+  document.getElementById("phNext").addEventListener("click",function(){tick(false);s.detail=(s.detail+1)%list.length;s.sel=s.detail;render()});
+  document.getElementById("phPlay").addEventListener("click",function(){tick(true);playTrack(p,p.pi,PLAYLISTS[p.pi]?PLAYLISTS[p.pi].tracks:[p],PLAYLISTS[p.pi]?PLAYLISTS[p.pi].tracks.indexOf(p):0)});
+  document.getElementById("phWall").addEventListener("click",function(){
+   tick(true);setWallpaper(p.c);
+   this.textContent="Set";
+   var b=this;setTimeout(function(){if(document.body.contains(b))b.textContent="Wallpaper"},1400);
+  });
+  return;
+ }
+ view.innerHTML='<div class="appSheet"><div class="appHead"><h2>Photos</h2><span style="font-size:13px;color:#8a8a92">'+list.length+' covers</span></div>'
+  +'<div class="appScroll" id="photoScroll"><div class="photoGrid">'
+  +list.map(function(p,i){
+    return '<button type="button" class="photoCell'+(i===s.sel?" sel":"")+'" data-i="'+i+'" aria-label="'+esc(p.t)+" by "+esc(p.a)+'"><img src="'+p.c+'" alt="" loading="lazy" onerror="this.style.opacity=0"></button>';
+   }).join("")
+  +'</div></div><div class="appFoot">Every album cover in your library. Tap one to open it.</div></div>';
+ var sc=document.getElementById("photoScroll");
+ if(s._scroll)sc.scrollTop=s._scroll;
+ sc.addEventListener("scroll",function(){s._scroll=sc.scrollTop});
+ view.querySelectorAll(".photoCell").forEach(function(c){
+  c.addEventListener("click",function(){tick(true);s.sel=+c.dataset.i;s.detail=s.sel;render()});
+ });
+}
+/* ---- Notes ---- */
+function loadNotes(){
+ try{
+  var n=JSON.parse(localStorage.getItem("ipod-notes")||"[]");
+  return Array.isArray(n)?n.filter(function(x){return x&&typeof x.text==="string"}):[];
+ }catch(e){return[]}
+}
+var notes=loadNotes();
+function saveNotes(){try{localStorage.setItem("ipod-notes",JSON.stringify(notes))}catch(e){}}
+function noteTitle(text){
+ var lines=text.split("\n");
+ for(var i=0;i<lines.length;i++)if(lines[i].trim())return lines[i].trim().slice(0,60);
+ return "New Note";
+}
+function noteDate(ts){
+ var d=new Date(ts),now=new Date();
+ var sameDay=d.toDateString()===now.toDateString();
+ var time=(d.getHours()%12||12)+":"+("0"+d.getMinutes()).slice(-2)+" "+(d.getHours()<12?"AM":"PM");
+ return sameDay?time:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][d.getMonth()]+" "+d.getDate()+", "+d.getFullYear();
+}
+function renderNotes(s){
+ if(s.noteId!=null){
+  var note=null;
+  for(var i=0;i<notes.length;i++)if(notes[i].id===s.noteId)note=notes[i];
+  if(note){
+   view.innerHTML='<div class="appSheet"><div class="appHead"><button type="button" class="headBtn" id="noteBack">&#8249; Notes</button><h2></h2><button type="button" class="headBtn" id="noteDone">Done</button></div>'
+    +'<div class="noteEditorWrap"><div class="noteDate">'+noteDate(note.updated)+'</div>'
+    +'<textarea id="noteText" placeholder="Start writing..." aria-label="Note text"></textarea></div>'
+    +'<div class="appFoot">Saved on this iPod as you type.</div></div>';
+   var ta=document.getElementById("noteText");
+   ta.value=note.text;
+   ta.addEventListener("input",function(){note.text=ta.value;note.updated=Date.now();saveNotes()});
+   var back=function(){tick(true);s.noteId=null;render()};
+   document.getElementById("noteBack").addEventListener("click",back);
+   document.getElementById("noteDone").addEventListener("click",back);
+   return;
+  }
+  s.noteId=null;
+ }
+ var rows=notes.slice().sort(function(a,b){return b.updated-a.updated}).map(function(n){
+  var rest=n.text.split("\n").slice(1).join(" ").trim();
+  return '<div class="noteRow" data-id="'+n.id+'" role="button" tabindex="0" aria-label="Open note '+esc(noteTitle(n.text))+'"><div class="nTxt"><b>'+esc(noteTitle(n.text))+'</b><span>'+noteDate(n.updated)+(rest?" &middot; "+esc(rest.slice(0,70)):"")+'</span></div>'
+   +'<button type="button" class="noteDel" data-del="'+n.id+'" aria-label="Delete note">Delete</button></div>';
+ }).join("");
+ view.innerHTML='<div class="appSheet"><div class="appHead"><h2>Notes</h2><button type="button" class="headBtn" id="noteNew" aria-label="New note"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button></div>'
+  +'<div class="appScroll">'+(rows||'<div class="notesEmpty">No notes yet.<br>Tap the pencil to write your first one.</div>')+'</div>'
+  +'<div class="appFoot">'+notes.length+(notes.length===1?" note":" notes")+' &middot; MENU goes Home</div></div>';
+ document.getElementById("noteNew").addEventListener("click",function(){
+  tick(true);
+  var n={id:Date.now(),text:"",updated:Date.now()};
+  notes.unshift(n);saveNotes();s.noteId=n.id;render();
+  var ta=document.getElementById("noteText");if(ta)ta.focus();
+ });
+ view.querySelectorAll(".noteRow").forEach(function(r){
+  r.addEventListener("click",function(e){
+   if(e.target.closest("[data-del]"))return;
+   tick(true);s.noteId=+r.dataset.id;render();
+  });
+ });
+ view.querySelectorAll("[data-del]").forEach(function(b){
+  b.addEventListener("click",function(){
+   tick(true);
+   notes=notes.filter(function(n){return n.id!==+b.dataset.del});
+   saveNotes();render();
+  });
+ });
+}
+/* ---- Clock: time, stopwatch, timer ---- */
+var sw={running:false,startAt:0,elapsed:0,laps:[]};
+var tm={running:false,endAt:0,remain:5*60*1000,total:5*60*1000,done:false};
+var clockTick=null;
+function fmtClock(ms,centis){
+ ms=Math.max(0,ms);
+ var s=Math.floor(ms/1000),m=Math.floor(s/60),h=Math.floor(m/60);
+ var base=(h?h+":"+("0"+(m%60)).slice(-2):m)+":"+("0"+(s%60)).slice(-2);
+ return centis?base+"."+("0"+Math.floor((ms%1000)/10)).slice(-2):base;
+}
+function swElapsed(){return sw.elapsed+(sw.running?Date.now()-sw.startAt:0)}
+function tmRemain(){return tm.running?Math.max(0,tm.endAt-Date.now()):tm.remain}
+function timerBeep(){
+ try{
+  audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+  if(audioCtx.state==="suspended")audioCtx.resume();
+  for(var i=0;i<3;i++){
+   var o=audioCtx.createOscillator(),g=audioCtx.createGain(),t=audioCtx.currentTime+i*.32;
+   o.type="sine";o.frequency.value=880;
+   g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.22,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.26);
+   o.connect(g);g.connect(audioCtx.destination);o.start(t);o.stop(t+.3);
+  }
+ }catch(e){}
+ if(navigator.vibrate)navigator.vibrate([200,100,200]);
+}
+function clockFaceSVG(size){
+ var d=new Date(),hA=((d.getHours()%12)+d.getMinutes()/60)*30,mA=(d.getMinutes()+d.getSeconds()/60)*6,sA=d.getSeconds()*6;
+ var ticks="";
+ for(var i=0;i<12;i++)ticks+='<line x1="60" y1="9" x2="60" y2="'+(i%3===0?17:14)+'" stroke="'+(i%3===0?"#fff":"rgba(255,255,255,.45)")+'" stroke-width="'+(i%3===0?3.4:2)+'" stroke-linecap="round" transform="rotate('+(i*30)+' 60 60)"/>';
+ return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="57" fill="#17171a" stroke="rgba(255,255,255,.22)" stroke-width="1.5"/>'+ticks
+  +'<line x1="60" y1="60" x2="60" y2="34" stroke="#fff" stroke-width="5.5" stroke-linecap="round" transform="rotate('+hA+' 60 60)"/>'
+  +'<line x1="60" y1="60" x2="60" y2="20" stroke="#fff" stroke-width="3.6" stroke-linecap="round" transform="rotate('+mA+' 60 60)"/>'
+  +'<line x1="60" y1="70" x2="60" y2="16" stroke="#f59e0b" stroke-width="1.8" stroke-linecap="round" transform="rotate('+sA+' 60 60)"/>'
+  +'<circle cx="60" cy="60" r="4" fill="#f59e0b"/></svg>';
+}
+function renderClock(s){
+ var tabs=[["clock","Clock"],["stopwatch","Stopwatch"],["timer","Timer"]];
+ var body="";
+ if(s.tab==="clock"){
+  var d=new Date();
+  body='<div class="appScroll"><div class="clockFaceWrap"><span id="clockFace">'+clockFaceSVG(190)+'</span>'
+   +'<div class="clockDigital" id="clockDigital">'+(d.getHours()%12||12)+":"+("0"+d.getMinutes()).slice(-2)+'<span style="font-size:24px;opacity:.55"> '+(d.getHours()<12?"AM":"PM")+'</span></div>'
+   +'<div class="clockDateLine">'+["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"][d.getDay()]+", "+["January","February","March","April","May","June","July","August","September","October","November","December"][d.getMonth()]+" "+d.getDate()+", "+d.getFullYear()+'</div></div></div>';
+ }else if(s.tab==="stopwatch"){
+  body='<div class="appScroll"><div class="bigTime" id="swTime">'+fmtClock(swElapsed(),true)+'</div>'
+   +'<div class="clockBtns"><button type="button" id="swLap">'+(sw.running?"Lap":"Reset")+'</button>'
+   +'<button type="button" id="swGo" class="'+(sw.running?"stop":"go")+'">'+(sw.running?"Stop":"Start")+'</button></div>'
+   +'<div class="lapList">'+sw.laps.map(function(l,i){
+      return '<div class="lapRow"><span>Lap '+(sw.laps.length-i)+'</span><span>'+fmtClock(l,true)+'</span></div>';
+     }).join("")+'</div></div>';
+ }else{
+  var mins=Math.round(tm.total/60000);
+  body='<div class="appScroll"><div class="bigTime" id="tmTime">'+fmtClock(tmRemain(),false)+'</div>'
+   +(tm.done?'<div class="timerDone">Time is up</div>':"")
+   +'<div class="timerSet"><button type="button" id="tmMinus" aria-label="One minute less">&#8722;</button>'
+   +'<div class="tMin">'+mins+' min<small>set timer</small></div>'
+   +'<button type="button" id="tmPlus" aria-label="One minute more">+</button></div>'
+   +'<div class="timerPresets">'+[1,5,10,15,30,60].map(function(m){
+      return '<button type="button" data-min="'+m+'">'+m+" min</button>";
+     }).join("")+'</div>'
+   +'<div class="clockBtns"><button type="button" id="tmReset">Reset</button>'
+   +'<button type="button" id="tmGo" class="'+(tm.running?"stop":"go")+'">'+(tm.running?"Pause":(tmRemain()<tm.total&&tmRemain()>0?"Resume":"Start"))+'</button></div></div>';
+ }
+ view.innerHTML='<div class="appSheet dark"><div class="appHead"><h2>Clock</h2></div>'
+  +'<div class="segTabs">'+tabs.map(function(t){
+     return '<button type="button" data-tab="'+t[0]+'" class="'+(s.tab===t[0]?"on":"")+'">'+t[1]+"</button>";
+    }).join("")+'</div>'+body+'</div>';
+ view.querySelectorAll("[data-tab]").forEach(function(b){
+  b.addEventListener("click",function(){tick(false);s.tab=b.dataset.tab;render()});
+ });
+ if(s.tab==="stopwatch"){
+  document.getElementById("swGo").addEventListener("click",function(){
+   tick(true);
+   if(sw.running){sw.elapsed=swElapsed();sw.running=false}
+   else{sw.startAt=Date.now();sw.running=true}
+   render();
+  });
+  document.getElementById("swLap").addEventListener("click",function(){
+   tick(true);
+   if(sw.running)sw.laps.unshift(swElapsed());
+   else{sw.elapsed=0;sw.laps=[]}
+   render();
+  });
+ }
+ if(s.tab==="timer"){
+  var setMins=function(m){
+   m=Math.max(1,Math.min(180,m));
+   tm.total=m*60000;tm.remain=tm.total;tm.running=false;tm.done=false;render();
+  };
+  document.getElementById("tmMinus").addEventListener("click",function(){tick(false);setMins(Math.round(tm.total/60000)-1)});
+  document.getElementById("tmPlus").addEventListener("click",function(){tick(false);setMins(Math.round(tm.total/60000)+1)});
+  view.querySelectorAll("[data-min]").forEach(function(b){
+   b.addEventListener("click",function(){tick(false);setMins(+b.dataset.min)});
+  });
+  document.getElementById("tmReset").addEventListener("click",function(){
+   tick(true);tm.running=false;tm.remain=tm.total;tm.done=false;render();
+  });
+  document.getElementById("tmGo").addEventListener("click",function(){
+   tick(true);
+   if(tm.running){tm.remain=tmRemain();tm.running=false}
+   else{
+    if(tm.remain<=0)tm.remain=tm.total;
+    tm.done=false;tm.endAt=Date.now()+tm.remain;tm.running=true;
+   }
+   render();
+  });
+ }
+ startClockTick();
+}
+function startClockTick(){
+ if(clockTick)return;
+ clockTick=setInterval(function(){
+  var s=cur();
+  if(tm.running&&tmRemain()<=0){
+   tm.running=false;tm.remain=0;tm.done=true;timerBeep();
+   if(s&&s.kind==="app"&&s.app==="clock"&&s.tab==="timer")render();
+   return;
+  }
+  if(!s||s.kind!=="app"||s.app!=="clock")return;
+  if(s.tab==="stopwatch"){
+   var el=document.getElementById("swTime");
+   if(el)el.textContent=fmtClock(swElapsed(),true);
+  }else if(s.tab==="timer"){
+   var t=document.getElementById("tmTime");
+   if(t)t.textContent=fmtClock(tmRemain(),false);
+  }else{
+   var f=document.getElementById("clockFace"),dg=document.getElementById("clockDigital"),d=new Date();
+   if(f)f.innerHTML=clockFaceSVG(190);
+   if(dg)dg.innerHTML=(d.getHours()%12||12)+":"+("0"+d.getMinutes()).slice(-2)+'<span style="font-size:24px;opacity:.55"> '+(d.getHours()<12?"AM":"PM")+"</span>";
+  }
+ },200);
+}
+/* ---- Calendar ---- */
+function renderCalendar(s){
+ var first=new Date(s.y,s.m,1),startDow=first.getDay();
+ var days=new Date(s.y,s.m+1,0).getDate(),prevDays=new Date(s.y,s.m,0).getDate();
+ var today=new Date();
+ var cells="";
+ for(var i=0;i<42;i++){
+  var dayNum=i-startDow+1,cls="calCell",y=s.y,m=s.m,label;
+  if(dayNum<1){label=prevDays+dayNum;cls+=" dim";m=s.m-1}
+  else if(dayNum>days){label=dayNum-days;cls+=" dim";m=s.m+1}
+  else label=dayNum;
+  var cellDate=new Date(y,m,label);
+  if(cellDate.toDateString()===today.toDateString())cls+=" today";
+  if(s.picked&&cellDate.toDateString()===s.picked)cls+=" picked";
+  cells+='<button type="button" class="'+cls+'" data-date="'+cellDate.toDateString()+'" data-y="'+cellDate.getFullYear()+'" data-m="'+cellDate.getMonth()+'" aria-label="'+cellDate.toDateString()+'">'+label+"</button>";
+  if(i>=startDow+days-1&&(i+1)%7===0)break;
+ }
+ var pickedDate=s.picked?new Date(s.picked):today;
+ var detail='<div class="calDetail"><b>'+["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"][pickedDate.getDay()]+", "+["January","February","March","April","May","June","July","August","September","October","November","December"][pickedDate.getMonth()]+" "+pickedDate.getDate()+'</b>'
+  +'<span>'+(pickedDate.toDateString()===today.toDateString()?"Today. ":"")+"Spin the wheel or tap the arrows to change month.</span></div>";
+ view.innerHTML='<div class="appSheet"><div class="calNav"><h2><span>'+["January","February","March","April","May","June","July","August","September","October","November","December"][s.m]+'</span> '+s.y+'</h2>'
+  +'<button type="button" id="calToday" aria-label="Go to today" style="width:auto;border-radius:99px;padding:0 13px;font-size:13.5px">Today</button>'
+  +'<button type="button" id="calPrev" aria-label="Previous month">&#8249;</button>'
+  +'<button type="button" id="calNext" aria-label="Next month">&#8250;</button></div>'
+  +'<div class="appScroll"><div class="calDowRow"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>'
+  +'<div class="calGrid">'+cells+'</div>'+detail+'</div></div>';
+ var shift=function(dir){
+  tick(false);
+  var d=new Date(s.y,s.m+dir,1);s.y=d.getFullYear();s.m=d.getMonth();render();
+ };
+ document.getElementById("calPrev").addEventListener("click",function(){shift(-1)});
+ document.getElementById("calNext").addEventListener("click",function(){shift(1)});
+ document.getElementById("calToday").addEventListener("click",function(){
+  tick(true);var n=new Date();s.y=n.getFullYear();s.m=n.getMonth();s.picked=n.toDateString();render();
+ });
+ view.querySelectorAll(".calCell").forEach(function(c){
+  c.addEventListener("click",function(){
+   tick(false);s.picked=c.dataset.date;s.y=+c.dataset.y;s.m=+c.dataset.m;render();
+  });
+ });
+}
+/* ---- Calculator ---- */
+var calc={val:"0",acc:null,op:null,fresh:true,expr:""};
+function calcFormat(v){
+ if(v==="Error")return v;
+ var n=parseFloat(v);
+ if(!isFinite(n))return "Error";
+ if(v.indexOf(".")>-1&&calc.fresh===false)return v;
+ var out=String(Math.round(n*1e10)/1e10);
+ if(out.length>12)out=String(Number(out).toPrecision(9)).replace(/\.?0+$/,"");
+ return out;
+}
+function calcApply(a,b,op){
+ if(op==="+")return a+b;
+ if(op==="-")return a-b;
+ if(op==="*")return a*b;
+ if(op==="/")return b===0?NaN:a/b;
+ return b;
+}
+function calcKey(k){
+ tick(false);
+ var curNum=parseFloat(calc.val);
+ if(/^[0-9]$/.test(k)){
+  if(calc.fresh||calc.val==="0"||calc.val==="Error"){calc.val=k;calc.fresh=false}
+  else if(calc.val.replace("-","").replace(".","").length<12)calc.val+=k;
+ }else if(k==="."){
+  if(calc.fresh||calc.val==="Error"){calc.val="0.";calc.fresh=false}
+  else if(calc.val.indexOf(".")===-1)calc.val+=".";
+ }else if(k==="AC"){
+  calc={val:"0",acc:null,op:null,fresh:true,expr:""};
+ }else if(k==="+/-"){
+  if(calc.val!=="0"&&calc.val!=="Error")calc.val=calc.val.charAt(0)==="-"?calc.val.slice(1):"-"+calc.val;
+ }else if(k==="%"){
+  calc.val=calcFormat(String(curNum/100));calc.fresh=true;
+ }else if(k==="="){
+  if(calc.op!=null&&calc.acc!=null){
+   var r=calcApply(calc.acc,curNum,calc.op);
+   calc.expr=calcFormat(String(calc.acc))+" "+calc.op.replace("*","×").replace("/","÷")+" "+calcFormat(calc.val)+" =";
+   calc.val=isFinite(r)?calcFormat(String(r)):"Error";
+   calc.acc=null;calc.op=null;calc.fresh=true;
+  }
+ }else{ /* operator */
+  if(calc.op!=null&&calc.acc!=null&&!calc.fresh){
+   var r2=calcApply(calc.acc,curNum,calc.op);
+   calc.acc=isFinite(r2)?r2:null;
+   calc.val=isFinite(r2)?calcFormat(String(r2)):"Error";
+  }else calc.acc=curNum;
+  calc.op=k;calc.fresh=true;
+  calc.expr=calcFormat(String(calc.acc))+" "+k.replace("*","×").replace("/","÷");
+ }
+ var v=document.getElementById("calcVal"),e=document.getElementById("calcExpr");
+ if(v)v.textContent=calcFormat(calc.val);
+ if(e)e.textContent=calc.expr;
+ view.querySelectorAll(".calcKey.op").forEach(function(b){
+  b.classList.toggle("on",b.dataset.k===calc.op&&calc.fresh);
+ });
+}
+function renderCalculator(s){
+ var keys=[
+  ["AC","fn"],["+/-","fn"],["%","fn"],["/","op"],
+  ["7",""],["8",""],["9",""],["*","op"],
+  ["4",""],["5",""],["6",""],["-","op"],
+  ["1",""],["2",""],["3",""],["+","op"],
+  ["0","wide"],[".",""],["=","op"]
+ ];
+ var label={"/":"÷","*":"×","-":"−"};
+ view.innerHTML='<div class="appSheet dark"><div class="calcWrap">'
+  +'<div class="calcDisp"><div class="calcExpr" id="calcExpr">'+esc(calc.expr)+'</div><div class="calcVal" id="calcVal">'+esc(calcFormat(calc.val))+'</div></div>'
+  +'<div class="calcGrid">'+keys.map(function(k){
+     return '<button type="button" class="calcKey '+k[1]+(k[1]==="op"&&calc.op===k[0]&&calc.fresh?" on":"")+'" data-k="'+k[0]+'" aria-label="'+k[0]+'">'+(label[k[0]]||k[0])+"</button>";
+    }).join("")+'</div></div></div>';
+ view.querySelectorAll(".calcKey").forEach(function(b){
+  b.addEventListener("click",function(){calcKey(b.dataset.k)});
+ });
+}
+/* ---- Wallpaper picker ---- */
+function renderWallpaper(s){
+ var d=new Date();
+ var preview='<div class="wpPreview" style="background-image:'+wallpaperCSS()+'">'
+  +'<div class="wpDate">'+["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"][d.getDay()]+", "+["January","February","March","April","May","June","July","August","September","October","November","December"][d.getMonth()]+" "+d.getDate()+'</div>'
+  +'<div class="wpClock">'+(d.getHours()%12||12)+":"+("0"+d.getMinutes()).slice(-2)+'</div>'
+  +'<div class="wpIcons"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="wpDock"></div></div>';
+ view.innerHTML='<div class="appSheet"><div class="appHead"><h2>Wallpaper</h2><span style="font-size:13px;color:#8a8a92">'+esc(wallpaperName())+'</span></div>'
+  +'<div class="appScroll" id="wpScroll">'+preview
+  +'<div class="wpHead">Built in</div><div class="wpGrid">'
+  +WALLPAPERS.map(function(w,i){
+     return '<button type="button" class="wpCell'+(wallpaper===w.id?" sel":"")+'" data-wp="'+w.id+'" data-i="'+i+'" aria-label="Set '+w.name+' wallpaper"><span class="wpSw" style="background-image:'+w.css+'"></span><span class="wpName">'+w.name+"</span></button>";
+    }).join("")
+  +'</div><div class="wpHead">Your photo</div>'
+  +'<label class="wpBtn" for="wpFile">Upload a Photo</label>'
+  +'<input type="file" id="wpFile" accept="image/*" style="display:none" aria-label="Upload a wallpaper photo">'
+  +'<button type="button" class="wpBtn ghost" id="wpReset">Reset to Aqua</button>'
+  +'<div class="wpMsg" id="wpMsg">'+esc(s.msg||"")+'</div>'
+  +'<div style="height:18px"></div></div>'
+  +'<div class="appFoot">Applies to the Home Screen right away and stays saved.</div></div>';
+ var sc=document.getElementById("wpScroll");
+ if(s._scroll)sc.scrollTop=s._scroll;
+ sc.addEventListener("scroll",function(){s._scroll=sc.scrollTop});
+ view.querySelectorAll(".wpCell").forEach(function(c){
+  c.addEventListener("click",function(){
+   tick(true);s.sel=+c.dataset.i;setWallpaper(c.dataset.wp);
+   s.msg=c.querySelector(".wpName").textContent+" is your wallpaper now.";
+   render();
+  });
+ });
+ document.getElementById("wpReset").addEventListener("click",function(){
+  tick(true);setWallpaper(DEFAULT_WALLPAPER);s.sel=0;s.msg="Back to the Aqua wallpaper.";render();
+ });
+ document.getElementById("wpFile").addEventListener("change",function(){
+  var file=this.files&&this.files[0];
+  if(!file)return;
+  var reader=new FileReader();
+  reader.onload=function(){
+   var img=new Image();
+   img.onload=function(){
+    var tries=[[1080,.82],[800,.74],[600,.66]];
+    for(var i=0;i<tries.length;i++){
+     var max=tries[i][0],scale=Math.min(1,max/Math.max(img.width,img.height));
+     var cv=document.createElement("canvas");
+     cv.width=Math.max(1,Math.round(img.width*scale));
+     cv.height=Math.max(1,Math.round(img.height*scale));
+     cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);
+     var url=cv.toDataURL("image/jpeg",tries[i][1]);
+     if(setWallpaper(url)){
+      tick(true);s.msg="Your photo is the wallpaper now.";render();return;
+     }
+    }
+    s.msg="That photo was too big to save here. Try a smaller one.";render();
+   };
+   img.onerror=function(){s.msg="Could not read that photo.";render()};
+   img.src=reader.result;
+  };
+  reader.readAsDataURL(file);
+ });
+}
+function renderApp(s){
+ if(s.app==="photos")renderPhotos(s);
+ else if(s.app==="notes")renderNotes(s);
+ else if(s.app==="clock")renderClock(s);
+ else if(s.app==="calendar")renderCalendar(s);
+ else if(s.app==="calculator")renderCalculator(s);
+ else if(s.app==="wallpaper")renderWallpaper(s);
+}
+function appActivate(s){
+ if(s.app==="photos"){
+  var list=photoList();
+  if(s.detail==null&&list[s.sel]){s.detail=s.sel;render()}
+  return;
+ }
+ if(s.app==="wallpaper"&&WALLPAPERS[s.sel]){
+  setWallpaper(WALLPAPERS[s.sel].id);
+  s.msg=WALLPAPERS[s.sel].name+" is your wallpaper now.";render();
+  return;
+ }
+ if(s.app==="clock"){
+  var tabs=["clock","stopwatch","timer"],i=tabs.indexOf(s.tab);
+  s.tab=tabs[(i+1)%tabs.length];render();
+  return;
+ }
+ if(s.app==="calendar"){
+  var n=new Date();s.y=n.getFullYear();s.m=n.getMonth();s.picked=n.toDateString();render();
+ }
+}
+function appMove(s,dir){
+ if(s.app==="photos"){
+  var list=photoList();
+  var next=Math.min(list.length-1,Math.max(0,(s.detail!=null?s.detail:s.sel)+dir));
+  if(next!==(s.detail!=null?s.detail:s.sel)){
+   tick(false);s.sel=next;if(s.detail!=null)s.detail=next;render();
+   var cell=view.querySelector(".photoCell.sel");
+   if(cell&&cell.scrollIntoView)cell.scrollIntoView({block:"nearest"});
+  }
+  return;
+ }
+ if(s.app==="calendar"){
+  tick(false);
+  var d=new Date(s.y,s.m+dir,1);s.y=d.getFullYear();s.m=d.getMonth();render();
+  return;
+ }
+ if(s.app==="wallpaper"){
+  var n=Math.min(WALLPAPERS.length-1,Math.max(0,s.sel+dir));
+  if(n!==s.sel){tick(false);s.sel=n;render()}
+  return;
+ }
+ if(s.app==="clock"){
+  var tabs=["clock","stopwatch","timer"],i=tabs.indexOf(s.tab);
+  var j=Math.min(2,Math.max(0,i+dir));
+  if(j!==i){tick(false);s.tab=tabs[j];render()}
+  return;
+ }
+ if(s.app==="notes"){
+  var sc=view.querySelector(".appScroll");
+  if(sc)sc.scrollTop+=dir*90;
+ }
 }
 /* screens */
 function mainMenu(){
@@ -1590,7 +2291,7 @@ function renderTheme(s){
 function confirmScreen(){return{kind:"confirm",title:"Reset Settings",sel:0}}
 function renderConfirm(s){
  view.innerHTML='<div class="confirm"><h2>Reset everything?</h2>'
-  +"<p>Theme, app icon, haptics, and click sound go back to the defaults — Chrome theme, Classic wheel, Black vinyl, Black icon, haptics and sound on. Your music does not change.</p>"
+  +"<p>Theme, wallpaper, app icon, haptics, and click sound go back to the defaults — Chrome theme, Aqua wallpaper, Classic wheel, Black vinyl, Black icon, haptics and sound on. Your music and notes do not change.</p>"
   +'<div class="confirmBtns">'
   +'<button type="button" data-c="0" class="'+(s.sel===0?"sel":"")+'">Cancel</button>'
   +'<button type="button" data-c="1" class="danger'+(s.sel===1?" sel":"")+'">Reset to Default</button>'
@@ -1601,6 +2302,7 @@ function renderConfirm(s){
 }
 function doReset(){
  settings=clone(DEFAULT_SETTINGS);
+ setWallpaper(DEFAULT_WALLPAPER);
  applySettings();tick(true);
  stack.pop(); /* drop the confirm screen */
  for(var i=0;i<stack.length;i++){
@@ -1618,14 +2320,22 @@ function iconMenu(sel){
 function settingsMenu(sel){
  return {kind:"list",title:"Settings",sel:sel||0,items:[
   {label:"Customize Theme",sub:"Presets, wheel, vinyl, colors",val:themeLabel(),go:themeScreen},
+  {label:"Wallpaper",sub:"Home Screen background",val:wallpaperName(),go:wallpaperScreen},
   {label:"App Icon",val:iconVariant(settings.icon).label,go:function(){return iconMenu()}},
-  {label:"Haptics",val:settings.haptics?"On":"Off",act:function(){settings.haptics=!settings.haptics;applySettings();tick(true);stack[stack.length-1]=settingsMenu(2);render()}},
-  {label:"Click Sound",val:settings.sound?"On":"Off",act:function(){settings.sound=!settings.sound;applySettings();tick(true);stack[stack.length-1]=settingsMenu(3);render()}},
+  {label:"Haptics",val:settings.haptics?"On":"Off",act:function(){settings.haptics=!settings.haptics;applySettings();tick(true);stack[stack.length-1]=settingsMenu(3);render()}},
+  {label:"Click Sound",val:settings.sound?"On":"Off",act:function(){settings.sound=!settings.sound;applySettings();tick(true);stack[stack.length-1]=settingsMenu(4);render()}},
   {label:"Reset to Default",sub:"Theme, vinyl, icon, haptics, sound",go:confirmScreen}
  ]};
 }
 function activate(s){
  tick(true);
+ if(s.kind==="home"){
+  var all=HOME_APPS.concat(DOCK_APPS.map(function(id){return{id:id}}));
+  var app=all[Math.min(s.sel,all.length-1)];
+  if(app)openApp(app.id);
+  return;
+ }
+ if(s.kind==="app"){appActivate(s);return}
  if(s.kind==="flow"){playPlaylist(PLAYLISTS[s.sel],s.sel);return}
  if(s.kind==="np"){togglePlay();return}
  if(s.kind==="about"||s.kind==="theme")return;
@@ -1638,9 +2348,23 @@ function activate(s){
 function move(dir){
  var s=cur();
  if(s.kind==="about")return;
- /* in Now Playing the wheel is the volume knob, like a real iPod:
-    clockwise turns it up, counter-clockwise turns it down */
- if(s.kind==="np"){adjustVolume(dir*5);return}
+ if(s.kind==="home"){
+  var maxHome=HOME_APPS.length+DOCK_APPS.length-1;
+  var nh=Math.min(maxHome,Math.max(0,s.sel+dir));
+  if(nh!==s.sel){s.sel=nh;tick(false);render()}
+  return;
+ }
+ if(s.kind==="app"){appMove(s,dir);return}
+ /* in Now Playing the wheel scrubs through the song */
+ if(s.kind==="np"){
+  if(!nowPlaying)return;
+  var dur=playerDur>0?playerDur:(nowPlaying.d||0)/1000;
+  var target=Math.max(0,Math.min(dur||playerCur+dir*5,playerCur+dir*5));
+  playerCur=target;tick(false);
+  ytCommand("seekTo",[target,true]);
+  updateProgress();
+  return;
+ }
  if(s.kind==="theme"){
   var ed=document.getElementById("themeEditor");
   if(ed){var before=ed.scrollTop;ed.scrollTop+=dir*110;if(ed.scrollTop!==before)tick(false)}
@@ -1686,8 +2410,8 @@ wheel.addEventListener("pointerup",function(e){
  if(zone==="center")return; /* center button handles */
  tick(true);
  if(zone==="menu")pop();
- else if(zone==="next"){if(cur().kind==="np")skipTrack(1);else move(1)}
- else if(zone==="prev"){if(cur().kind==="np")skipTrack(-1);else move(-1)}
+ else if(zone==="next"){if(cur().kind==="np"||((cur().kind==="app"||cur().kind==="home")&&nowPlaying))skipTrack(1);else move(1)}
+ else if(zone==="prev"){if(cur().kind==="np"||((cur().kind==="app"||cur().kind==="home")&&nowPlaying))skipTrack(-1);else move(-1)}
  else if(zone==="play"){togglePlay()}
 });
 wheel.addEventListener("pointercancel",function(){dragging=false;wheel.classList.remove("pressing")});
@@ -1993,7 +2717,7 @@ document.addEventListener("keydown",function(e){
  document.addEventListener(ev,function(e){e.preventDefault()},{passive:false});
 });
 document.addEventListener("touchmove",function(e){
- if(e.target&&e.target.closest&&e.target.closest(".themeEditor"))return;
+ if(e.target&&e.target.closest&&e.target.closest(".themeEditor,.appScroll,textarea"))return;
  e.preventDefault();
 },{passive:false});
 /* clock */
@@ -2008,7 +2732,7 @@ window.addEventListener("resize",onResize);
 window.addEventListener("orientationchange",onResize);
 if(window.visualViewport)window.visualViewport.addEventListener("resize",onResize);
 applySettings();
-stack=[mainMenu()];render();
+stack=[homeScreen()];render();
 </script>
 
 <style>
