@@ -194,7 +194,7 @@ body[data-screen=sepia] #npProgFill{background:#9a6c33}
 .empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:24px;text-align:center}
 .empty h2{font-size:20px}
 .empty p{opacity:.6;font-size:14px;line-height:1.45}
-.about{padding:16px;font-size:15px;line-height:1.55;overflow:hidden}
+.about{position:absolute;inset:0;padding:16px;font-size:15px;line-height:1.55;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;scrollbar-width:none}.about::-webkit-scrollbar{display:none}
 .about b{font-size:17px}
 
 /* standby: just the vinyl and the reader, nothing else. The YouTube iframe stays alive
@@ -402,7 +402,7 @@ body[data-custom="1"] #centerBtn{background-image:var(--center-bg);background-si
 #screen #statusbar.home{background:linear-gradient(rgba(0,0,0,.34),rgba(0,0,0,.12));color:#fff;border-bottom-color:rgba(255,255,255,.14);text-shadow:0 1px 3px rgba(0,0,0,.55)}
 #screen #statusbar.home #clock{display:none}
 #screen #statusbar.home #searchBtn{opacity:.75}
-.homeScreen{position:absolute;inset:0;display:flex;flex-direction:column;background-size:cover;background-position:center;color:#fff;overflow:hidden}
+.homeScreen{position:absolute;inset:0;display:flex;flex-direction:column;background-size:cover;background-position:center;background-repeat:no-repeat;background-color:#0b3d78;color:#fff;overflow:hidden}
 .homeScreen::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.10),transparent 22%,transparent 72%,rgba(0,0,0,.22));pointer-events:none}
 .homeGrid{position:relative;flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,1fr);align-content:start;gap:18px 6px;padding:20px 14px 6px}
 .appIconBtn{border:0;background:none;color:#fff;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px;padding:2px 0;-webkit-tap-highlight-color:transparent}
@@ -470,7 +470,7 @@ body[data-custom="1"] #centerBtn{background-image:var(--center-bg);background-si
 .noteRow .nTxt{flex:1;min-width:0}
 .noteRow b{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .noteRow span{display:block;font-size:12.5px;color:#8a8a92;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.noteDel{flex:none;border:0;background:none;color:#e5484d;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;padding:8px 2px}
+.noteDel{flex:none;border:0;background:none;color:#e5484d;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;padding:8px 2px}.noteShare{flex:none;border:0;background:none;color:#2f6fd6;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;padding:8px 2px}
 .notesEmpty{padding:44px 28px;text-align:center;color:#8a8a92;font-size:14.5px;line-height:1.55}
 .noteEditorWrap{flex:1;min-height:0;display:flex;flex-direction:column;background:#fdfdf4;background-image:repeating-linear-gradient(transparent 0 30px,rgba(47,111,214,.14) 30px 31px)}
 #noteText{flex:1;min-height:0;width:100%;border:0;background:transparent;resize:none;outline:none;padding:10px 18px 18px;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:17px;line-height:31px;color:#222;user-select:text;-webkit-user-select:text;touch-action:pan-y}
@@ -504,13 +504,11 @@ body[data-custom="1"] #centerBtn{background-image:var(--center-bg);background-si
 .calNav button{width:38px;height:38px;border:0;border-radius:50%;background:rgba(128,128,128,.16);color:#e8262f;font-size:19px;font-weight:800;cursor:pointer;line-height:1}
 .calGrid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;padding:10px 12px}
 .calDowRow{display:grid;grid-template-columns:repeat(7,1fr);padding:6px 12px 0;text-align:center;font-size:11px;font-weight:800;letter-spacing:.08em;color:#8a8a92;text-transform:uppercase}
-.calCell{border:0;background:none;font:inherit;font-size:16px;font-weight:600;color:inherit;height:min(43px,6.2dvh);border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.calCell{border:0;background:none;font:inherit;font-size:16px;font-weight:600;color:inherit;height:min(42px,5.9dvh);border-radius:14px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0}.calCell .calNum{width:29px;height:29px;border-radius:50%;display:flex;align-items:center;justify-content:center;line-height:1}.calCell.today .calNum{background:#e8262f;color:#fff;font-weight:800}.calCell.picked:not(.today) .calNum{box-shadow:inset 0 0 0 2px #2f6fd6;color:#2f6fd6}.calDots{display:flex;gap:2.5px;height:5px;align-items:center}.calDots i{width:5px;height:5px;border-radius:50%;background:#e8262f;display:block}
 .calCell.dim{opacity:.28}
-.calCell.today{background:#e8262f;color:#fff;font-weight:800}
-.calCell.picked:not(.today){box-shadow:inset 0 0 0 2px #2f6fd6;color:#2f6fd6}
 .calDetail{margin:8px 16px 16px;padding:14px 16px;border-radius:14px;background:#fff;box-shadow:0 1px 5px rgba(0,0,0,.08);font-size:14.5px;line-height:1.5}
 .calDetail b{font-size:16px}
-.calDetail span{display:block;color:#8a8a92;margin-top:2px}
+.calDetail span{display:block;color:#8a8a92;margin-top:2px}.calEv{display:flex;gap:11px;padding:10px 0;border-top:1px solid rgba(128,128,128,.18);align-items:flex-start}.calEv:first-of-type{margin-top:8px}.calEv .evBar{flex:none;width:4px;align-self:stretch;border-radius:3px;background:#e8262f;min-height:34px}.calEv .evTxt{flex:1;min-width:0}.calEv .evTxt b{font-size:15px;display:block;line-height:1.3}.calEv .evTxt span{font-size:12.5px;margin-top:1px}.calUpHead{font-size:12.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#8a8a92;margin:16px 16px 4px}.calUp{display:flex;align-items:center;gap:11px;width:calc(100% - 32px);margin:6px 16px 0;padding:11px 13px;border:0;border-radius:13px;background:#fff;box-shadow:0 1px 5px rgba(0,0,0,.08);font:inherit;text-align:left;cursor:pointer;color:inherit}.calUp:active{background:#ececf0}.calUp .upDate{flex:none;text-align:center;width:42px}.calUp .upDate b{display:block;font-size:19px;line-height:1.1}.calUp .upDate span{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#e8262f}.calUp .upTxt{flex:1;min-width:0}.calUp .upTxt b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.calUp .upTxt span{display:block;font-size:12.5px;color:#8a8a92;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* Calculator */
 .calcWrap{flex:1;min-height:0;display:flex;flex-direction:column;padding:6px 16px 12px}
 .calcDisp{flex:1;min-height:50px;display:flex;flex-direction:column;align-items:flex-end;justify-content:flex-end;padding:2px 6px 8px;overflow:hidden}
@@ -522,14 +520,14 @@ body[data-custom="1"] #centerBtn{background-image:var(--center-bg);background-si
 .calcKey.op{background:#f59e0b;color:#fff;font-weight:700}
 .calcKey.op.on{background:#fff;color:#f59e0b}
 .calcKey.wide{grid-column:span 2;border-radius:99px;text-align:left;padding-left:26px}
-.calcKey:active{filter:brightness(1.55)}
+.calcKey:active{filter:brightness(1.55)}.calcKey.sel{box-shadow:inset 0 0 0 3px rgba(255,255,255,.92)}
 /* Wallpaper */
-.wpPreview{margin:2px auto 10px;width:118px;aspect-ratio:9/16.5;border-radius:20px;background-size:cover;background-position:center;position:relative;overflow:hidden;box-shadow:0 10px 26px rgba(0,0,0,.3),inset 0 0 0 2px rgba(0,0,0,.35)}
-.wpPreview .wpClock{position:absolute;top:30px;left:0;right:0;text-align:center;color:#fff;font-size:27px;font-weight:700;text-shadow:0 1px 6px rgba(0,0,0,.55)}
-.wpPreview .wpDate{position:absolute;top:13px;left:0;right:0;text-align:center;color:#fff;font-size:10.5px;font-weight:600;text-shadow:0 1px 5px rgba(0,0,0,.55)}
-.wpPreview .wpIcons{position:absolute;left:12px;right:12px;top:82px;display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.wpPreview{display:block;border:0;padding:0;font:inherit;cursor:pointer;margin:2px auto 6px;width:118px;aspect-ratio:9/16.5;border-radius:20px;background-size:cover;background-position:center;position:relative;overflow:hidden;box-shadow:0 10px 26px rgba(0,0,0,.3),inset 0 0 0 2px rgba(0,0,0,.35)}
+.wpPreview .wpClock{display:block;position:absolute;top:30px;left:0;right:0;text-align:center;color:#fff;font-size:27px;font-weight:700;text-shadow:0 1px 6px rgba(0,0,0,.55)}
+.wpPreview .wpDate{display:block;position:absolute;top:13px;left:0;right:0;text-align:center;color:#fff;font-size:10.5px;font-weight:600;text-shadow:0 1px 5px rgba(0,0,0,.55)}
+.wpPreview .wpIcons{display:grid;position:absolute;left:12px;right:12px;top:82px;display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
 .wpPreview .wpIcons i{display:block;aspect-ratio:1;border-radius:24%;background:rgba(255,255,255,.85);box-shadow:0 2px 6px rgba(0,0,0,.3)}
-.wpPreview .wpDock{position:absolute;left:0;right:0;bottom:0;height:44px;background:rgba(255,255,255,.24);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.wpPreview .wpDock{display:block;position:absolute;left:0;right:0;bottom:0;height:44px;background:rgba(255,255,255,.24);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .wpHead{font-size:12.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#8a8a92;margin:16px 16px 9px}
 .wpGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;padding:0 16px}
 .wpCell{border:0;padding:0;background:none;cursor:pointer;font:inherit;color:inherit}
@@ -539,7 +537,7 @@ body[data-custom="1"] #centerBtn{background-image:var(--center-bg);background-si
 .wpBtn{display:block;width:calc(100% - 32px);margin:10px 16px 0;border:0;border-radius:12px;padding:14px;font:inherit;font-size:15.5px;font-weight:800;cursor:pointer;background:#2f6fd6;color:#fff;text-align:center}
 .wpBtn.ghost{background:rgba(128,128,128,.16);color:#e5484d}
 .wpBtn:active{filter:brightness(1.18)}
-.wpMsg{margin:10px 16px 0;font-size:13px;line-height:1.45;color:#2f7d3c;text-align:center;min-height:18px}
+.wpPreviewHint{text-align:center;font-size:12.5px;font-weight:700;color:#2f6fd6;margin:0 16px 8px}.wpMsg{margin:10px 16px 0;font-size:13px;line-height:1.45;color:#2f7d3c;text-align:center;min-height:18px}
 @media (max-height:640px){.appGlyph{width:50px;height:50px;border-radius:11px}.homeGrid{gap:12px 6px;padding-top:13px}.calcVal{font-size:42px}.bigTime{font-size:46px}}
 @media (prefers-reduced-motion:reduce){.homeScreen *{transition:none!important}}
 @media (min-width:700px){#device{padding-left:22vw;padding-right:22vw}#wheel{width:min(38dvh,340px)}}
@@ -572,6 +570,9 @@ body[data-custom="1"] #centerBtn{background-image:var(--center-bg);background-si
 </div>
 <label style="position:absolute;opacity:0;pointer-events:none" aria-hidden="true"><input type="checkbox" id="hapticSwitch" switch></label>
 <script>
+/* Daily calendar sync replaces this array. Each event: {title,start,end,allDay,location,calendar,color}
+   start/end are ISO strings (or timestamps); a date-only start ("2026-12-20") means all day. */
+var CALENDAR_EVENTS=[];
 
 var PLAYLISTS=(function(){
   try{ var saved=JSON.parse(localStorage.getItem('dadIpodPlaylists')||'null');
@@ -1124,6 +1125,9 @@ function render(){
  stopPvCycle();
  var s=cur();
  document.getElementById("statusbar").classList.toggle("home",s.kind==="home");
+ var screenEl=document.getElementById("screen");
+ if(s.kind==="home"){applyWallpaperTo(screenEl);view.style.background="transparent"}
+ else{screenEl.style.backgroundImage="";view.style.background=""}
  if(s.kind==="home"){var _d=new Date();sbTitle.textContent=(_d.getHours()%12||12)+":"+("0"+_d.getMinutes()).slice(-2)}
  else sbTitle.textContent=s.title;
  document.getElementById("embedDock").classList.toggle("show",s.kind==="np"&&!!nowPlaying);
@@ -1360,7 +1364,7 @@ function renderNP(s){
  updateProgress();
 }
 function renderAbout(s){
- view.innerHTML='<div class="about"><b>iPod</b><br><br>'+PLAYLISTS.length+' playlists, '+allSongs.length+' songs<br><br>This is your Home Screen: tap an app to open it, MENU walks back here. Music is the classic click-wheel iPod. Change the background in the Wallpaper app. Scroll the wheel in a circle, center selects. Tap the tiny magnifier in the top corner to search. Full songs play right here on the screen, on YouTube — ads may play. On iPhone, tap the video once for sound; in Now Playing, spin the wheel in a circle to scrub through the song, and the wheel also pauses, skips, and goes back. Music keeps playing while you use the other apps. Turn your phone sideways while a song plays and standby takes over: a spinning vinyl with the album as its label. Turn it back upright to wake.<br><br>For true full screen: open this page in Safari, tap Share, then Add to Home Screen. Launch it from there and it fills the whole phone.</div>';
+ view.innerHTML='<div class="about"><b>iPod</b><br><br>'+PLAYLISTS.length+' playlists, '+allSongs.length+' songs<br><br>This is your Home Screen: tap an app to open it, MENU walks back here. Music is the classic click-wheel iPod. Change the background in the Wallpaper app \u2014 tap a wallpaper or upload a photo and it sticks. Calendar shows your synced events with dots on busy days, and Notes saves on this iPod with a Share button to send a note to Messages, Mail, or Apple Notes. Scroll the wheel in a circle, center selects. Tap the tiny magnifier in the top corner to search. Full songs play right here on the screen, on YouTube — ads may play. On iPhone, tap the video once for sound; in Now Playing, spin the wheel in a circle to scrub through the song, and the wheel also pauses, skips, and goes back. Music keeps playing while you use the other apps. Turn your phone sideways while a song plays and standby takes over: a spinning vinyl with the album as its label. Turn it back upright to wake.<br><br>For true full screen: open this page in Safari, tap Share, then Add to Home Screen. Launch it from there and it fills the whole phone.</div>';
 }
 /* ---------- iPod touch Home Screen + apps ----------
    The Home Screen is the root of the navigation stack: tap an icon
@@ -1391,7 +1395,7 @@ function loadWallpaper(){
 var wallpaper=loadWallpaper();
 function wallpaperCSS(w){
  w=w||wallpaper;
- if(w.indexOf("data:image/")===0||w.indexOf("http")===0)return "url(\""+w+"\")";
+ if(w.indexOf("data:image/")===0||w.indexOf("http")===0)return 'url("'+w.replace(/"/g,"%22")+'")';
  for(var i=0;i<WALLPAPERS.length;i++)if(WALLPAPERS[i].id===w)return WALLPAPERS[i].css;
  return WALLPAPERS[0].css;
 }
@@ -1402,9 +1406,23 @@ function wallpaperName(){
  return "Aqua";
 }
 function setWallpaper(w){
+ /* Apply in memory first so it changes right away even if storage is
+    full/blocked; the return value says whether it will survive a reload.
+    Never interpolate this into a style="..." string: a photo data URL
+    contains quotes that break the attribute, which is why uploaded
+    photos and album art never showed. Always set it as a property. */
  wallpaper=w;
- try{localStorage.setItem("ipod-wallpaper",w)}catch(e){return false}
- return true;
+ try{localStorage.setItem("ipod-wallpaper",w);return localStorage.getItem("ipod-wallpaper")===w}catch(e){return false}
+}
+function applyWallpaperTo(el,w){
+ if(!el)return;
+ el.style.backgroundImage=wallpaperCSS(w);
+ el.style.backgroundSize="cover";
+ el.style.backgroundPosition="center";
+ el.style.backgroundRepeat="no-repeat";
+}
+function goHome(){
+ stack=[homeScreen(6)];render();
 }
 /* drawn app icons, no emojis */
 function appGlyph(id){
@@ -1444,8 +1462,8 @@ function openApp(id){
  if(id==="photos"){push({kind:"app",app:"photos",title:"Photos",sel:0,detail:null});return}
  if(id==="notes"){push({kind:"app",app:"notes",title:"Notes",sel:0,noteId:null});return}
  if(id==="clock"){push({kind:"app",app:"clock",title:"Clock",sel:0,tab:"clock"});return}
- if(id==="calendar"){var n=new Date();push({kind:"app",app:"calendar",title:"Calendar",sel:0,y:n.getFullYear(),m:n.getMonth(),picked:null});return}
- if(id==="calculator"){push({kind:"app",app:"calculator",title:"Calculator",sel:0});return}
+ if(id==="calendar"){var n=new Date();push({kind:"app",app:"calendar",title:"Calendar",sel:0,y:n.getFullYear(),m:n.getMonth(),picked:n.toDateString()});return}
+ if(id==="calculator"){push({kind:"app",app:"calculator",title:"Calculator",sel:18});return}
  if(id==="wallpaper"){push(wallpaperScreen());return}
 }
 function wallpaperScreen(){return{kind:"app",app:"wallpaper",title:"Wallpaper",sel:Math.max(0,WALLPAPERS.map(function(w){return w.id}).indexOf(wallpaper)),msg:""}}
@@ -1468,10 +1486,11 @@ function renderHome(s){
    +'<button type="button" class="miniBtn" id="miniNext" aria-label="Next song"><svg width="20" height="14" viewBox="0 0 30 14" fill="#fff" aria-hidden="true"><polygon points="2,1 2,13 13,7"/><polygon points="15,1 15,13 26,7"/><rect x="27" y="1" width="3" height="12"/></svg></button>'
    +'<button type="button" class="miniBtn" id="miniOpen" aria-label="Open Now Playing"><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M9 18.5A2.5 2.5 0 1 1 6.5 16c.54 0 1.04.17 1.5.47V5l11-2.2V15a2.5 2.5 0 1 1-1.5-2.24V6.1L9 7.9v10.6z"/></svg></button></div>';
  }
- view.innerHTML='<div class="homeScreen" style="background-image:'+wallpaperCSS()+'">'
+ view.innerHTML='<div class="homeScreen" id="homeScreen">'
   +'<div class="homeGrid">'+grid+'</div>'+mini
-  +'<div class="homeDots"><i class="on"></i><i></i></div>'
+  +'<div class="homeDots"><i class="on"></i></div>'
   +'<div class="homeDock">'+dock+'</div></div>';
+ applyWallpaperTo(document.getElementById("homeScreen"));
  view.querySelectorAll(".appIconBtn").forEach(function(b){
   b.addEventListener("click",function(){s.sel=+b.dataset.i;openApp(b.dataset.app)});
  });
@@ -1509,9 +1528,9 @@ function renderPhotos(s){
   document.getElementById("phNext").addEventListener("click",function(){tick(false);s.detail=(s.detail+1)%list.length;s.sel=s.detail;render()});
   document.getElementById("phPlay").addEventListener("click",function(){tick(true);playTrack(p,p.pi,PLAYLISTS[p.pi]?PLAYLISTS[p.pi].tracks:[p],PLAYLISTS[p.pi]?PLAYLISTS[p.pi].tracks.indexOf(p):0)});
   document.getElementById("phWall").addEventListener("click",function(){
-   tick(true);setWallpaper(p.c);
-   this.textContent="Set";
-   var b=this;setTimeout(function(){if(document.body.contains(b))b.textContent="Wallpaper"},1400);
+   tick(true);
+   this.textContent=setWallpaper(p.c)?"Wallpaper set":"Set for now";
+   var b=this;setTimeout(function(){if(document.body.contains(b))b.textContent="Wallpaper"},1600);
   });
   return;
  }
@@ -1548,21 +1567,64 @@ function noteDate(ts){
  var time=(d.getHours()%12||12)+":"+("0"+d.getMinutes()).slice(-2)+" "+(d.getHours()<12?"AM":"PM");
  return sameDay?time:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][d.getMonth()]+" "+d.getDate()+", "+d.getFullYear();
 }
+function copyNoteText(text,done){
+ function fallback(){
+  try{
+   var ta=document.createElement("textarea");
+   ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
+   document.body.appendChild(ta);ta.focus();ta.select();
+   var ok=document.execCommand("copy");
+   document.body.removeChild(ta);done(!!ok);
+  }catch(e){done(false)}
+ }
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(text).then(function(){done(true)},fallback);
+ }else fallback();
+}
+function shareNote(note,btn,foot){
+ tick(true);
+ var text=(note.text||"").trim();
+ if(!text){if(foot)foot.textContent="Write something first, then share it.";return}
+ var title=noteTitle(note.text);
+ function copied(ok){
+  if(btn){var old=btn.textContent;btn.textContent=ok?"Copied":"Copy failed";
+   setTimeout(function(){if(document.body.contains(btn))btn.textContent=old},1600)}
+  if(foot)foot.textContent=ok?"Copied — paste it anywhere, including Apple Notes.":"Could not copy here. Select the text and copy it by hand.";
+ }
+ if(navigator.share){
+  navigator.share({title:title,text:note.text}).then(function(){
+   if(foot)foot.textContent="Shared.";
+  },function(err){
+   if(err&&err.name==="AbortError")return; /* user closed the share sheet */
+   copyNoteText(note.text,copied);
+  });
+ }else copyNoteText(note.text,copied);
+}
+function pruneEmptyNotes(){
+ var before=notes.length;
+ notes=notes.filter(function(n){return n.text.trim()});
+ if(notes.length!==before)saveNotes();
+}
 function renderNotes(s){
  if(s.noteId!=null){
   var note=null;
   for(var i=0;i<notes.length;i++)if(notes[i].id===s.noteId)note=notes[i];
   if(note){
-   view.innerHTML='<div class="appSheet"><div class="appHead"><button type="button" class="headBtn" id="noteBack">&#8249; Notes</button><h2></h2><button type="button" class="headBtn" id="noteDone">Done</button></div>'
+   view.innerHTML='<div class="appSheet"><div class="appHead"><button type="button" class="headBtn" id="noteBack">&#8249; Notes</button><h2></h2>'
+    +'<button type="button" class="headBtn" id="noteShare">Share</button>'
+    +'<button type="button" class="headBtn" id="noteDone">Done</button></div>'
     +'<div class="noteEditorWrap"><div class="noteDate">'+noteDate(note.updated)+'</div>'
     +'<textarea id="noteText" placeholder="Start writing..." aria-label="Note text"></textarea></div>'
-    +'<div class="appFoot">Saved on this iPod as you type.</div></div>';
+    +'<div class="appFoot" id="noteFoot">Saved on this iPod as you type. Share sends it to Messages, Mail, or Apple Notes.</div></div>';
    var ta=document.getElementById("noteText");
    ta.value=note.text;
    ta.addEventListener("input",function(){note.text=ta.value;note.updated=Date.now();saveNotes()});
-   var back=function(){tick(true);s.noteId=null;render()};
+   var back=function(){tick(true);pruneEmptyNotes();s.noteId=null;render()};
    document.getElementById("noteBack").addEventListener("click",back);
    document.getElementById("noteDone").addEventListener("click",back);
+   document.getElementById("noteShare").addEventListener("click",function(){
+    shareNote(note,this,document.getElementById("noteFoot"));
+   });
    return;
   }
   s.noteId=null;
@@ -1570,6 +1632,7 @@ function renderNotes(s){
  var rows=notes.slice().sort(function(a,b){return b.updated-a.updated}).map(function(n){
   var rest=n.text.split("\n").slice(1).join(" ").trim();
   return '<div class="noteRow" data-id="'+n.id+'" role="button" tabindex="0" aria-label="Open note '+esc(noteTitle(n.text))+'"><div class="nTxt"><b>'+esc(noteTitle(n.text))+'</b><span>'+noteDate(n.updated)+(rest?" &middot; "+esc(rest.slice(0,70)):"")+'</span></div>'
+   +'<button type="button" class="noteShare" data-share="'+n.id+'" aria-label="Share note">Share</button>'
    +'<button type="button" class="noteDel" data-del="'+n.id+'" aria-label="Delete note">Delete</button></div>';
  }).join("");
  view.innerHTML='<div class="appSheet"><div class="appHead"><h2>Notes</h2><button type="button" class="headBtn" id="noteNew" aria-label="New note"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button></div>'
@@ -1583,8 +1646,15 @@ function renderNotes(s){
  });
  view.querySelectorAll(".noteRow").forEach(function(r){
   r.addEventListener("click",function(e){
-   if(e.target.closest("[data-del]"))return;
+   if(e.target.closest("[data-del]")||e.target.closest("[data-share]"))return;
    tick(true);s.noteId=+r.dataset.id;render();
+  });
+ });
+ view.querySelectorAll("[data-share]").forEach(function(b){
+  b.addEventListener("click",function(){
+   var n=null;
+   for(var i=0;i<notes.length;i++)if(notes[i].id===+b.dataset.share)n=notes[i];
+   if(n)shareNote(n,b,null);
   });
  });
  view.querySelectorAll("[data-del]").forEach(function(b){
@@ -1598,6 +1668,15 @@ function renderNotes(s){
 /* ---- Clock: time, stopwatch, timer ---- */
 var sw={running:false,startAt:0,elapsed:0,laps:[]};
 var tm={running:false,endAt:0,remain:5*60*1000,total:5*60*1000,done:false};
+try{
+ var savedClock=JSON.parse(localStorage.getItem("ipod-clock")||"null");
+ if(savedClock){
+  if(savedClock.sw)sw={running:!!savedClock.sw.running,startAt:savedClock.sw.startAt||0,elapsed:savedClock.sw.elapsed||0,laps:Array.isArray(savedClock.sw.laps)?savedClock.sw.laps:[]};
+  if(savedClock.tm)tm={running:!!savedClock.tm.running,endAt:savedClock.tm.endAt||0,remain:savedClock.tm.remain!=null?savedClock.tm.remain:5*60*1000,total:savedClock.tm.total||5*60*1000,done:!!savedClock.tm.done};
+  if(tm.running&&tm.endAt<=Date.now()){tm.running=false;tm.remain=0;tm.done=true}
+ }
+}catch(e){}
+function saveClock(){try{localStorage.setItem("ipod-clock",JSON.stringify({sw:sw,tm:tm}))}catch(e){}}
 var clockTick=null;
 function fmtClock(ms,centis){
  ms=Math.max(0,ms);
@@ -1670,19 +1749,19 @@ function renderClock(s){
    tick(true);
    if(sw.running){sw.elapsed=swElapsed();sw.running=false}
    else{sw.startAt=Date.now();sw.running=true}
-   render();
+   saveClock();render();
   });
   document.getElementById("swLap").addEventListener("click",function(){
    tick(true);
    if(sw.running)sw.laps.unshift(swElapsed());
    else{sw.elapsed=0;sw.laps=[]}
-   render();
+   saveClock();render();
   });
  }
  if(s.tab==="timer"){
   var setMins=function(m){
    m=Math.max(1,Math.min(180,m));
-   tm.total=m*60000;tm.remain=tm.total;tm.running=false;tm.done=false;render();
+   tm.total=m*60000;tm.remain=tm.total;tm.running=false;tm.done=false;saveClock();render();
   };
   document.getElementById("tmMinus").addEventListener("click",function(){tick(false);setMins(Math.round(tm.total/60000)-1)});
   document.getElementById("tmPlus").addEventListener("click",function(){tick(false);setMins(Math.round(tm.total/60000)+1)});
@@ -1690,7 +1769,7 @@ function renderClock(s){
    b.addEventListener("click",function(){tick(false);setMins(+b.dataset.min)});
   });
   document.getElementById("tmReset").addEventListener("click",function(){
-   tick(true);tm.running=false;tm.remain=tm.total;tm.done=false;render();
+   tick(true);tm.running=false;tm.remain=tm.total;tm.done=false;saveClock();render();
   });
   document.getElementById("tmGo").addEventListener("click",function(){
    tick(true);
@@ -1699,7 +1778,7 @@ function renderClock(s){
     if(tm.remain<=0)tm.remain=tm.total;
     tm.done=false;tm.endAt=Date.now()+tm.remain;tm.running=true;
    }
-   render();
+   saveClock();render();
   });
  }
  startClockTick();
@@ -1709,7 +1788,7 @@ function startClockTick(){
  clockTick=setInterval(function(){
   var s=cur();
   if(tm.running&&tmRemain()<=0){
-   tm.running=false;tm.remain=0;tm.done=true;timerBeep();
+   tm.running=false;tm.remain=0;tm.done=true;saveClock();timerBeep();
    if(s&&s.kind==="app"&&s.app==="clock"&&s.tab==="timer")render();
    return;
   }
@@ -1727,8 +1806,82 @@ function startClockTick(){
   }
  },200);
 }
-/* ---- Calendar ---- */
+/* ---- Calendar ----
+   Reads the embedded CALENDAR_EVENTS array (synced in daily; see the
+   declaration above PLAYLISTS). Flexible about shape so the sync can
+   hand over Apple Calendar fields as-is: title/name/summary,
+   start/end (ISO string or timestamp), allDay, location, calendar,
+   color. A date-only start means all day. */
+function calRawEvents(){
+ return (typeof CALENDAR_EVENTS!=="undefined"&&Array.isArray(CALENDAR_EVENTS))?CALENDAR_EVENTS:[];
+}
+function parseCalDate(v){
+ if(v==null||v==="")return null;
+ if(typeof v==="number")return new Date(v<1e12?v*1000:v);
+ if(v instanceof Date)return v;
+ var str=String(v).trim();
+ var m=str.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+ if(m)return new Date(+m[1],+m[2]-1,+m[3]);
+ var d=new Date(str.replace(" ","T"));
+ return isNaN(d.getTime())?null:d;
+}
+function isDateOnly(v){return typeof v==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(v.trim())}
+function normalizeCalEvent(ev){
+ if(!ev||typeof ev!=="object")return null;
+ var startRaw=ev.start!=null?ev.start:(ev.startDate!=null?ev.startDate:(ev.startsAt!=null?ev.startsAt:(ev.date!=null?ev.date:ev.when)));
+ var endRaw=ev.end!=null?ev.end:(ev.endDate!=null?ev.endDate:ev.endsAt);
+ /* separate date + clock time, e.g. {date:"2026-12-20",time:"7:00 PM"} */
+ var clock=ev.startTime||ev.time;
+ if(isDateOnly(startRaw)&&typeof clock==="string"&&clock.trim()){
+  var cm=clock.trim().match(/^(\d{1,2})(?::(\d{2}))?\s*(AM|PM)?$/i);
+  if(cm){
+   var hh=+cm[1]%12;if(cm[3]&&cm[3].toUpperCase()==="PM")hh+=12;
+   var base=parseCalDate(startRaw);base.setHours(hh,+(cm[2]||0),0,0);
+   return finishCalEvent(ev,base,parseCalDate(endRaw),false);
+  }
+ }
+ return finishCalEvent(ev,parseCalDate(startRaw),parseCalDate(endRaw),
+  !!(ev.allDay||ev.all_day||isDateOnly(startRaw)));
+}
+function finishCalEvent(ev,start,end,allDay){
+ if(!start||isNaN(start.getTime()))return null;
+ if(end&&isNaN(end.getTime()))end=null;
+ return{
+  title:String(ev.title||ev.name||ev.summary||ev.event||"Event"),
+  start:start,end:end,allDay:allDay,
+  location:ev.location?String(ev.location):"",
+  calendar:ev.calendar?String(ev.calendar):(ev.calendarName?String(ev.calendarName):""),
+  color:(typeof ev.color==="string"&&/^#[0-9a-fA-F]{3,8}$/.test(ev.color))?ev.color:"#e8262f"
+ };
+}
+function calEvents(){
+ return calRawEvents().map(normalizeCalEvent).filter(Boolean).sort(function(a,b){
+  /* chronological; all-day (midnight start) naturally leads its day */
+  return a.start-b.start||(a.allDay===b.allDay?0:(a.allDay?-1:1));
+ });
+}
+function calEventsOnDay(events,day){
+ var dayStart=new Date(day.getFullYear(),day.getMonth(),day.getDate());
+ var dayEnd=new Date(day.getFullYear(),day.getMonth(),day.getDate()+1);
+ return events.filter(function(ev){
+  if(ev.end&&ev.end>ev.start)return ev.start<dayEnd&&ev.end>dayStart;
+  return ev.start>=dayStart&&ev.start<dayEnd;
+ });
+}
+function fmtCalTime(d){
+ return (d.getHours()%12||12)+":"+("0"+d.getMinutes()).slice(-2)+" "+(d.getHours()<12?"AM":"PM");
+}
+function calEventWhen(ev){
+ if(ev.allDay)return "All day";
+ var out=fmtCalTime(ev.start);
+ if(ev.end&&ev.end>ev.start){
+  if(ev.end.toDateString()===ev.start.toDateString())out+=" \u2013 "+fmtCalTime(ev.end);
+  else out+=" \u2192 "+["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][ev.end.getMonth()]+" "+ev.end.getDate()+", "+fmtCalTime(ev.end);
+ }
+ return out;
+}
 function renderCalendar(s){
+ var events=calEvents();
  var first=new Date(s.y,s.m,1),startDow=first.getDay();
  var days=new Date(s.y,s.m+1,0).getDate(),prevDays=new Date(s.y,s.m,0).getDate();
  var today=new Date();
@@ -1741,18 +1894,53 @@ function renderCalendar(s){
   var cellDate=new Date(y,m,label);
   if(cellDate.toDateString()===today.toDateString())cls+=" today";
   if(s.picked&&cellDate.toDateString()===s.picked)cls+=" picked";
-  cells+='<button type="button" class="'+cls+'" data-date="'+cellDate.toDateString()+'" data-y="'+cellDate.getFullYear()+'" data-m="'+cellDate.getMonth()+'" aria-label="'+cellDate.toDateString()+'">'+label+"</button>";
+  var dayEvs=calEventsOnDay(events,cellDate);
+  var dots=dayEvs.slice(0,3).map(function(ev){
+   return '<i style="background:'+ev.color+'"></i>';
+  }).join("");
+  cells+='<button type="button" class="'+cls+'" data-date="'+cellDate.toDateString()+'" data-y="'+cellDate.getFullYear()+'" data-m="'+cellDate.getMonth()+'" aria-label="'+cellDate.toDateString()+(dayEvs.length?", "+dayEvs.length+(dayEvs.length===1?" event":" events"):"")+'">'
+   +'<span class="calNum">'+label+'</span><span class="calDots">'+dots+"</span></button>";
   if(i>=startDow+days-1&&(i+1)%7===0)break;
  }
  var pickedDate=s.picked?new Date(s.picked):today;
- var detail='<div class="calDetail"><b>'+["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"][pickedDate.getDay()]+", "+["January","February","March","April","May","June","July","August","September","October","November","December"][pickedDate.getMonth()]+" "+pickedDate.getDate()+'</b>'
-  +'<span>'+(pickedDate.toDateString()===today.toDateString()?"Today. ":"")+"Spin the wheel or tap the arrows to change month.</span></div>";
+ var pickedEvs=calEventsOnDay(events,pickedDate);
+ var detail='<div class="calDetail"><b>'+["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"][pickedDate.getDay()]+", "+["January","February","March","April","May","June","July","August","September","October","November","December"][pickedDate.getMonth()]+" "+pickedDate.getDate()+'</b>';
+ if(pickedEvs.length){
+  detail+=pickedEvs.map(function(ev){
+   var sub=calEventWhen(ev);
+   if(ev.location)sub+=" \u00b7 "+ev.location;
+   if(ev.calendar)sub+=" \u00b7 "+ev.calendar;
+   return '<div class="calEv"><span class="evBar" style="background:'+ev.color+'"></span>'
+    +'<div class="evTxt"><b>'+esc(ev.title)+'</b><span>'+esc(sub)+"</span></div></div>";
+  }).join("");
+ }else{
+  detail+='<span>'+(pickedDate.toDateString()===today.toDateString()?"Today. ":"")
+   +(events.length?"No events this day.":"No events yet \u2014 your calendar syncs in daily.")+"</span>";
+ }
+ detail+="</div>";
+ var todayStart=new Date(today.getFullYear(),today.getMonth(),today.getDate());
+ var upcoming=events.filter(function(ev){
+  return ev.start>=todayStart||(ev.end&&ev.end>todayStart);
+ }).slice(0,5);
+ var upHTML="";
+ if(upcoming.length){
+  upHTML='<div class="calUpHead">Coming up</div>'+upcoming.map(function(ev){
+   var sub=ev.allDay?"All day":fmtCalTime(ev.start);
+   if(ev.location)sub+=" \u00b7 "+ev.location;
+   return '<button type="button" class="calUp" data-up="'+ev.start.toDateString()+'" data-y="'+ev.start.getFullYear()+'" data-m="'+ev.start.getMonth()+'" aria-label="'+esc(ev.title)+" on "+ev.start.toDateString()+'">'
+    +'<span class="upDate"><span>'+["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][ev.start.getDay()]+'</span><b>'+ev.start.getDate()+'</b></span>'
+    +'<span class="upTxt"><b>'+esc(ev.title)+'</b><span>'+esc(sub)+"</span></span></button>";
+  }).join("")+'<div style="height:16px"></div>';
+ }
  view.innerHTML='<div class="appSheet"><div class="calNav"><h2><span>'+["January","February","March","April","May","June","July","August","September","October","November","December"][s.m]+'</span> '+s.y+'</h2>'
   +'<button type="button" id="calToday" aria-label="Go to today" style="width:auto;border-radius:99px;padding:0 13px;font-size:13.5px">Today</button>'
   +'<button type="button" id="calPrev" aria-label="Previous month">&#8249;</button>'
   +'<button type="button" id="calNext" aria-label="Next month">&#8250;</button></div>'
-  +'<div class="appScroll"><div class="calDowRow"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>'
-  +'<div class="calGrid">'+cells+'</div>'+detail+'</div></div>';
+  +'<div class="appScroll" id="calScroll"><div class="calDowRow"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>'
+  +'<div class="calGrid">'+cells+'</div>'+detail+upHTML+'</div></div>';
+ var sc=document.getElementById("calScroll");
+ if(s._scroll)sc.scrollTop=s._scroll;
+ sc.addEventListener("scroll",function(){s._scroll=sc.scrollTop});
  var shift=function(dir){
   tick(false);
   var d=new Date(s.y,s.m+dir,1);s.y=d.getFullYear();s.m=d.getMonth();render();
@@ -1760,16 +1948,33 @@ function renderCalendar(s){
  document.getElementById("calPrev").addEventListener("click",function(){shift(-1)});
  document.getElementById("calNext").addEventListener("click",function(){shift(1)});
  document.getElementById("calToday").addEventListener("click",function(){
-  tick(true);var n=new Date();s.y=n.getFullYear();s.m=n.getMonth();s.picked=n.toDateString();render();
+  tick(true);var n=new Date();s.y=n.getFullYear();s.m=n.getMonth();s.picked=n.toDateString();s._scroll=0;render();
  });
  view.querySelectorAll(".calCell").forEach(function(c){
   c.addEventListener("click",function(){
    tick(false);s.picked=c.dataset.date;s.y=+c.dataset.y;s.m=+c.dataset.m;render();
   });
  });
+ view.querySelectorAll("[data-up]").forEach(function(b){
+  b.addEventListener("click",function(){
+   tick(false);s.picked=b.dataset.up;s.y=+b.dataset.y;s.m=+b.dataset.m;s._scroll=0;render();
+  });
+ });
 }
 /* ---- Calculator ---- */
 var calc={val:"0",acc:null,op:null,fresh:true,expr:""};
+try{
+ var savedCalc=JSON.parse(localStorage.getItem("ipod-calc")||"null");
+ if(savedCalc&&typeof savedCalc.val==="string")calc=savedCalc;
+}catch(e){}
+function saveCalc(){try{localStorage.setItem("ipod-calc",JSON.stringify(calc))}catch(e){}}
+var CALC_KEYS=[
+ ["AC","fn"],["+/-","fn"],["%","fn"],["/","op"],
+ ["7",""],["8",""],["9",""],["*","op"],
+ ["4",""],["5",""],["6",""],["-","op"],
+ ["1",""],["2",""],["3",""],["+","op"],
+ ["0","wide"],[".",""],["=","op"]
+];
 function calcFormat(v){
  if(v==="Error")return v;
  var n=parseFloat(v);
@@ -1817,6 +2022,7 @@ function calcKey(k){
   calc.op=k;calc.fresh=true;
   calc.expr=calcFormat(String(calc.acc))+" "+k.replace("*","×").replace("/","÷");
  }
+ saveCalc();
  var v=document.getElementById("calcVal"),e=document.getElementById("calcExpr");
  if(v)v.textContent=calcFormat(calc.val);
  if(e)e.textContent=calc.expr;
@@ -1825,64 +2031,67 @@ function calcKey(k){
  });
 }
 function renderCalculator(s){
- var keys=[
-  ["AC","fn"],["+/-","fn"],["%","fn"],["/","op"],
-  ["7",""],["8",""],["9",""],["*","op"],
-  ["4",""],["5",""],["6",""],["-","op"],
-  ["1",""],["2",""],["3",""],["+","op"],
-  ["0","wide"],[".",""],["=","op"]
- ];
- var label={"/":"÷","*":"×","-":"−"};
+ var label={"/":"\u00f7","*":"\u00d7","-":"\u2212"};
  view.innerHTML='<div class="appSheet dark"><div class="calcWrap">'
   +'<div class="calcDisp"><div class="calcExpr" id="calcExpr">'+esc(calc.expr)+'</div><div class="calcVal" id="calcVal">'+esc(calcFormat(calc.val))+'</div></div>'
-  +'<div class="calcGrid">'+keys.map(function(k){
-     return '<button type="button" class="calcKey '+k[1]+(k[1]==="op"&&calc.op===k[0]&&calc.fresh?" on":"")+'" data-k="'+k[0]+'" aria-label="'+k[0]+'">'+(label[k[0]]||k[0])+"</button>";
+  +'<div class="calcGrid">'+CALC_KEYS.map(function(k,i){
+     return '<button type="button" class="calcKey '+k[1]+(k[1]==="op"&&calc.op===k[0]&&calc.fresh?" on":"")+(i===s.sel?" sel":"")+'" data-k="'+k[0]+'" data-i="'+i+'" aria-label="'+k[0]+'">'+(label[k[0]]||k[0])+"</button>";
     }).join("")+'</div></div></div>';
  view.querySelectorAll(".calcKey").forEach(function(b){
-  b.addEventListener("click",function(){calcKey(b.dataset.k)});
+  b.addEventListener("click",function(){s.sel=+b.dataset.i;calcKey(b.dataset.k);render()});
  });
 }
 /* ---- Wallpaper picker ---- */
 function renderWallpaper(s){
  var d=new Date();
- var preview='<div class="wpPreview" style="background-image:'+wallpaperCSS()+'">'
-  +'<div class="wpDate">'+["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"][d.getDay()]+", "+["January","February","March","April","May","June","July","August","September","October","November","December"][d.getMonth()]+" "+d.getDate()+'</div>'
-  +'<div class="wpClock">'+(d.getHours()%12||12)+":"+("0"+d.getMinutes()).slice(-2)+'</div>'
-  +'<div class="wpIcons"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="wpDock"></div></div>';
+ var preview='<button type="button" class="wpPreview" id="wpPreviewBtn" aria-label="See this wallpaper on the Home Screen">'
+  +'<span class="wpDate">'+["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"][d.getDay()]+", "+["January","February","March","April","May","June","July","August","September","October","November","December"][d.getMonth()]+" "+d.getDate()+'</span>'
+  +'<span class="wpClock">'+(d.getHours()%12||12)+":"+("0"+d.getMinutes()).slice(-2)+'</span>'
+  +'<span class="wpIcons"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="wpDock"></span></button>'
+  +'<div class="wpPreviewHint">Tap the preview to see it on your Home Screen</div>';
  view.innerHTML='<div class="appSheet"><div class="appHead"><h2>Wallpaper</h2><span style="font-size:13px;color:#8a8a92">'+esc(wallpaperName())+'</span></div>'
   +'<div class="appScroll" id="wpScroll">'+preview
   +'<div class="wpHead">Built in</div><div class="wpGrid">'
   +WALLPAPERS.map(function(w,i){
-     return '<button type="button" class="wpCell'+(wallpaper===w.id?" sel":"")+'" data-wp="'+w.id+'" data-i="'+i+'" aria-label="Set '+w.name+' wallpaper"><span class="wpSw" style="background-image:'+w.css+'"></span><span class="wpName">'+w.name+"</span></button>";
+     return '<button type="button" class="wpCell'+(wallpaper===w.id?" sel":"")+'" data-wp="'+w.id+'" data-i="'+i+'" aria-label="Set '+w.name+' wallpaper"><span class="wpSw" data-sw="'+w.id+'"></span><span class="wpName">'+w.name+"</span></button>";
     }).join("")
   +'</div><div class="wpHead">Your photo</div>'
-  +'<label class="wpBtn" for="wpFile">Upload a Photo</label>'
-  +'<input type="file" id="wpFile" accept="image/*" style="display:none" aria-label="Upload a wallpaper photo">'
+  +'<button type="button" class="wpBtn" id="wpUpload">Upload a Photo</button>'
+  +'<input type="file" id="wpFile" accept="image/*" style="position:absolute;opacity:0;pointer-events:none;width:1px;height:1px" aria-label="Upload a wallpaper photo">'
   +'<button type="button" class="wpBtn ghost" id="wpReset">Reset to Aqua</button>'
   +'<div class="wpMsg" id="wpMsg">'+esc(s.msg||"")+'</div>'
   +'<div style="height:18px"></div></div>'
-  +'<div class="appFoot">Applies to the Home Screen right away and stays saved.</div></div>';
+  +'<div class="appFoot">Tap a wallpaper and it changes right away, and stays saved.</div></div>';
+ /* set every background as a property, never inside a style string */
+ applyWallpaperTo(document.getElementById("wpPreviewBtn"));
+ view.querySelectorAll("[data-sw]").forEach(function(el){applyWallpaperTo(el,el.dataset.sw)});
  var sc=document.getElementById("wpScroll");
  if(s._scroll)sc.scrollTop=s._scroll;
  sc.addEventListener("scroll",function(){s._scroll=sc.scrollTop});
+ document.getElementById("wpPreviewBtn").addEventListener("click",function(){tick(true);goHome()});
  view.querySelectorAll(".wpCell").forEach(function(c){
   c.addEventListener("click",function(){
-   tick(true);s.sel=+c.dataset.i;setWallpaper(c.dataset.wp);
-   s.msg=c.querySelector(".wpName").textContent+" is your wallpaper now.";
+   tick(true);s.sel=+c.dataset.i;
+   var saved=setWallpaper(c.dataset.wp);
+   s.msg=c.querySelector(".wpName").textContent+" is your wallpaper now."+(saved?"":" (It may not stay after a reload.)");
    render();
   });
  });
  document.getElementById("wpReset").addEventListener("click",function(){
   tick(true);setWallpaper(DEFAULT_WALLPAPER);s.sel=0;s.msg="Back to the Aqua wallpaper.";render();
  });
- document.getElementById("wpFile").addEventListener("change",function(){
+ var fileInput=document.getElementById("wpFile");
+ document.getElementById("wpUpload").addEventListener("click",function(){tick(true);fileInput.click()});
+ fileInput.addEventListener("change",function(){
   var file=this.files&&this.files[0];
+  this.value="";
   if(!file)return;
+  s.msg="Setting your photo...";render();
   var reader=new FileReader();
   reader.onload=function(){
    var img=new Image();
    img.onload=function(){
-    var tries=[[1080,.82],[800,.74],[600,.66]];
+    var tries=[[1080,.82],[800,.74],[600,.66],[440,.6]];
     for(var i=0;i<tries.length;i++){
      var max=tries[i][0],scale=Math.min(1,max/Math.max(img.width,img.height));
      var cv=document.createElement("canvas");
@@ -1891,14 +2100,17 @@ function renderWallpaper(s){
      cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);
      var url=cv.toDataURL("image/jpeg",tries[i][1]);
      if(setWallpaper(url)){
-      tick(true);s.msg="Your photo is the wallpaper now.";render();return;
+      tick(true);s.msg="Your photo is the wallpaper now. Tap the preview to see it.";render();return;
      }
     }
-    s.msg="That photo was too big to save here. Try a smaller one.";render();
+    tick(true);
+    s.msg="Your photo is set for now, but it was too big to save here, so it may reset when you reload.";
+    render();
    };
    img.onerror=function(){s.msg="Could not read that photo.";render()};
    img.src=reader.result;
   };
+  reader.onerror=function(){s.msg="Could not read that photo.";render()};
   reader.readAsDataURL(file);
  });
 }
@@ -1914,11 +2126,15 @@ function appActivate(s){
  if(s.app==="photos"){
   var list=photoList();
   if(s.detail==null&&list[s.sel]){s.detail=s.sel;render()}
+  else if(s.detail!=null&&list[s.detail]){
+   var p=list[s.detail];
+   playTrack(p,p.pi,PLAYLISTS[p.pi]?PLAYLISTS[p.pi].tracks:[p],PLAYLISTS[p.pi]?PLAYLISTS[p.pi].tracks.indexOf(p):0);
+  }
   return;
  }
- if(s.app==="wallpaper"&&WALLPAPERS[s.sel]){
-  setWallpaper(WALLPAPERS[s.sel].id);
-  s.msg=WALLPAPERS[s.sel].name+" is your wallpaper now.";render();
+ if(s.app==="wallpaper"){
+  if(WALLPAPERS[s.sel]&&wallpaper!==WALLPAPERS[s.sel].id)setWallpaper(WALLPAPERS[s.sel].id);
+  goHome();
   return;
  }
  if(s.app==="clock"){
@@ -1927,7 +2143,24 @@ function appActivate(s){
   return;
  }
  if(s.app==="calendar"){
-  var n=new Date();s.y=n.getFullYear();s.m=n.getMonth();s.picked=n.toDateString();render();
+  var n=new Date();s.y=n.getFullYear();s.m=n.getMonth();s.picked=n.toDateString();s._scroll=0;render();
+  return;
+ }
+ if(s.app==="calculator"){
+  var k=CALC_KEYS[Math.min(CALC_KEYS.length-1,Math.max(0,s.sel||0))];
+  if(k){calcKey(k[0]);render()}
+  return;
+ }
+ if(s.app==="notes"){
+  if(s.noteId!=null){pruneEmptyNotes();s.noteId=null;render();return}
+  if(notes.length){
+   var newest=notes.slice().sort(function(a,b){return b.updated-a.updated})[0];
+   s.noteId=newest.id;render();
+  }else{
+   var nn={id:Date.now(),text:"",updated:Date.now()};
+   notes.unshift(nn);saveNotes();s.noteId=nn.id;render();
+   var ta=document.getElementById("noteText");if(ta)ta.focus();
+  }
  }
 }
 function appMove(s,dir){
@@ -1948,7 +2181,17 @@ function appMove(s,dir){
  }
  if(s.app==="wallpaper"){
   var n=Math.min(WALLPAPERS.length-1,Math.max(0,s.sel+dir));
-  if(n!==s.sel){tick(false);s.sel=n;render()}
+  if(n!==s.sel){
+   tick(false);s.sel=n;
+   setWallpaper(WALLPAPERS[n].id);
+   s.msg=WALLPAPERS[n].name+" is your wallpaper now.";
+   render();
+  }
+  return;
+ }
+ if(s.app==="calculator"){
+  var nc=(s.sel+dir+CALC_KEYS.length)%CALC_KEYS.length;
+  if(nc!==s.sel){tick(false);s.sel=nc;render()}
   return;
  }
  if(s.app==="clock"){
@@ -1958,6 +2201,8 @@ function appMove(s,dir){
   return;
  }
  if(s.app==="notes"){
+  var ta=document.getElementById("noteText");
+  if(ta){ta.scrollTop+=dir*90;return}
   var sc=view.querySelector(".appScroll");
   if(sc)sc.scrollTop+=dir*90;
  }
@@ -2338,7 +2583,12 @@ function activate(s){
  if(s.kind==="app"){appActivate(s);return}
  if(s.kind==="flow"){playPlaylist(PLAYLISTS[s.sel],s.sel);return}
  if(s.kind==="np"){togglePlay();return}
- if(s.kind==="about"||s.kind==="theme")return;
+ if(s.kind==="about"){pop();return}
+ if(s.kind==="theme"){
+  var ed=document.getElementById("themeEditor");
+  if(ed)ed.scrollTop+=220;
+  return;
+ }
  if(s.kind==="confirm"){if(s.sel===1)doReset();else pop();return}
  var it=s.items[s.sel];if(!it)return;
  if(it.act)it.act();
@@ -2347,7 +2597,11 @@ function activate(s){
 /* wheel */
 function move(dir){
  var s=cur();
- if(s.kind==="about")return;
+ if(s.kind==="about"){
+  var ab=view.querySelector(".about");
+  if(ab){var before=ab.scrollTop;ab.scrollTop+=dir*90;if(ab.scrollTop!==before)tick(false)}
+  return;
+ }
  if(s.kind==="home"){
   var maxHome=HOME_APPS.length+DOCK_APPS.length-1;
   var nh=Math.min(maxHome,Math.max(0,s.sel+dir));
@@ -2704,6 +2958,15 @@ view.addEventListener("pointerup",function(){touchY=null;touchX=null});
 document.addEventListener("keydown",function(e){
  if(standbyOn)return; /* only rotating back upright exits standby */
  if(e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
+ var cs=cur();
+ if(cs&&cs.kind==="app"&&cs.app==="calculator"&&/^[0-9.+\-*/%=]$/.test(e.key)){
+  e.preventDefault();calcKey(e.key==="Enter"?"=":e.key);render();return;
+ }
+ if(cs&&cs.kind==="app"&&cs.app==="calculator"&&e.key==="Backspace"){
+  e.preventDefault();
+  if(calc.val.length>1&&calc.val!=="Error")calc.val=calc.val.slice(0,-1);else calc.val="0";
+  calc.fresh=false;saveCalc();render();return;
+ }
  if(e.key===" "){e.preventDefault();togglePlay()}
  else if(cur()&&cur().kind==="np"&&e.key==="ArrowRight")skipTrack(1);
  else if(cur()&&cur().kind==="np"&&e.key==="ArrowLeft")skipTrack(-1);
@@ -2732,6 +2995,7 @@ window.addEventListener("resize",onResize);
 window.addEventListener("orientationchange",onResize);
 if(window.visualViewport)window.visualViewport.addEventListener("resize",onResize);
 applySettings();
+startClockTick();
 stack=[homeScreen()];render();
 </script>
 
