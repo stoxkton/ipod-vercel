@@ -179,51 +179,56 @@ body[data-screen=sepia] #npProgFill{background:#9a6c33}
 .about{padding:16px;font-size:15px;line-height:1.55;overflow:hidden}
 .about b{font-size:17px}
 
-/* standby: full-screen record player. The YouTube iframe stays alive
+/* standby: just the vinyl and the reader, nothing else. The YouTube iframe stays alive
    underneath this overlay, so the song keeps playing while it shows. */
 #npStandbyBtn{margin-top:12px;align-self:flex-start;display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border-radius:999px;border:1px solid rgba(128,128,128,.45);background:rgba(128,128,128,.12);color:inherit;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
 #npStandbyBtn:active{background:rgba(128,128,128,.3)}
 #npStandbyBtn:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 #npStandbyBtn svg{display:block}
-#standby{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,2.4dvh,22px);padding:calc(env(safe-area-inset-top,0px) + 14px) 20px calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 16px);background:#0b0b0d;color:#f4f1ea;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility .45s;cursor:pointer;overflow:hidden}
+#standby{--sb:min(99vw,92dvh,820px);position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top,0px) + 10px) 0 calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 10px);background:radial-gradient(ellipse at 50% 46%,#101012 0%,#080809 62%,#050506 100%);color:#f4f1ea;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility .45s;cursor:pointer;overflow:hidden}
 #standby.show{opacity:1;visibility:visible}
-#sbBg{position:absolute;inset:-48px;width:calc(100% + 96px);height:calc(100% + 96px);object-fit:cover;filter:blur(48px) brightness(.36) saturate(1.15);opacity:.9;pointer-events:none}
-#standby::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,transparent 40%,rgba(0,0,0,.55) 100%);pointer-events:none}
-#standby>*:not(#sbBg){position:relative;z-index:1}
-#sbClock{font-size:14px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;opacity:.72;font-variant-numeric:tabular-nums}
-.sbDeck{position:relative;width:min(92vw,540px,64dvh);aspect-ratio:1.15;border-radius:20px;background:linear-gradient(160deg,#2c2924,#161513 58%,#201d19);box-shadow:0 30px 60px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 0 1px rgba(255,255,255,.05);transform:scale(.965) translateY(8px);transition:transform .55s cubic-bezier(.2,.8,.25,1)}
-#standby.show .sbDeck{transform:none}
-.sbBrand{position:absolute;left:18px;top:14px;font-size:11px;font-weight:800;letter-spacing:.34em;color:rgba(244,241,234,.34)}
-.sbRecord{position:absolute;left:5%;top:9.8%;width:70%;aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle at 50% 50%,#0f1013 0 2px,#1e1f24 2px 4px);box-shadow:0 18px 38px rgba(0,0,0,.65),0 0 0 6px #26272c,0 0 0 7px rgba(255,255,255,.09),inset 0 0 0 1px rgba(255,255,255,.12);animation:sbSpin 5.5s linear infinite;will-change:transform}
-#standby.isPaused .sbRecord{animation-play-state:paused}
+.sbStage{position:relative;width:var(--sb);height:var(--sb);flex:none;transform:scale(.985);transition:transform .6s cubic-bezier(.2,.8,.25,1)}
+#standby.show .sbStage{transform:none}
+.sbShadow{position:absolute;left:5%;top:6.5%;width:90%;aspect-ratio:1;border-radius:50%;background:#000;filter:blur(calc(var(--sb)*.045));opacity:.8}
+.sbRecord{position:absolute;left:1.5%;top:1.5%;width:97%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle closest-side,transparent 0 95.8%,rgba(255,255,255,.13) 97.4%,rgba(0,0,0,.92) 98.8%,#000 100%),radial-gradient(circle closest-side,transparent 0 43.5%,rgba(255,255,255,.055) 44.6%,transparent 46%,transparent 57%,rgba(0,0,0,.5) 57.8%,rgba(255,255,255,.05) 58.6%,transparent 59.6%,transparent 69%,rgba(0,0,0,.5) 69.8%,rgba(255,255,255,.05) 70.6%,transparent 71.6%,transparent 80%,rgba(0,0,0,.55) 80.8%,rgba(255,255,255,.06) 81.6%,transparent 82.6%,transparent 90.5%,rgba(255,255,255,.07) 91.6%,transparent 93%),repeating-radial-gradient(circle at 50% 50%,#191a1e 0,#0a0a0c 1px,#222329 2px,#0d0d0f 3px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.17),inset 0 0 calc(var(--sb)*.035) rgba(0,0,0,.85);animation:sbSpin 3.6s linear infinite;will-change:transform}
+.sbRecord::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 24deg,transparent 0 26deg,rgba(255,255,255,.05) 40deg,transparent 58deg,transparent 168deg,rgba(255,255,255,.035) 184deg,transparent 204deg,transparent 300deg,rgba(255,255,255,.028) 314deg,transparent 330deg)}
+.sbRecord::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle closest-side,transparent 0 40.5%,rgba(255,255,255,.09) 41.6%,rgba(0,0,0,.45) 42.8%,transparent 44.2%);z-index:1}
+#standby.isPaused .sbRecord,#standby.isPaused .sbSheenSpin{animation-play-state:paused}
 @keyframes sbSpin{to{transform:rotate(360deg)}}
-.sbLabel{position:absolute;inset:30.5%;border-radius:50%;overflow:hidden;background:linear-gradient(150deg,#3a3b40,#17181b);box-shadow:0 0 0 2px rgba(255,255,255,.16),inset 0 0 0 1px rgba(0,0,0,.4)}
-.sbLabel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.sbLabel{position:absolute;inset:30%;border-radius:50%;overflow:hidden;background:linear-gradient(150deg,#3a3b40,#17181b);box-shadow:0 0 0 1px rgba(255,255,255,.16),0 0 0 calc(var(--sb)*.004) rgba(0,0,0,.55),inset 0 0 calc(var(--sb)*.02) rgba(0,0,0,.45);z-index:2}
+.sbLabel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;filter:saturate(1.03) contrast(1.02)}
+.sbLabel::before{content:"";position:absolute;inset:4.5%;border-radius:50%;border:1px solid rgba(255,255,255,.2);z-index:2;pointer-events:none}
+.sbLabel::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 36% 30%,rgba(255,255,255,.14),transparent 46%),radial-gradient(circle closest-side,transparent 72%,rgba(0,0,0,.28) 100%);z-index:2;pointer-events:none}
 .sbLabelFallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:rgba(244,241,234,.55)}
-.sbSpindle{position:absolute;left:50%;top:50%;width:4.6%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 35% 32%,#fdfdfd,#9aa0a8 62%,#5c6167);box-shadow:0 1px 4px rgba(0,0,0,.6),0 0 0 2px rgba(0,0,0,.28);z-index:2}
-.sbSheen{position:absolute;left:5%;top:9.8%;width:70%;aspect-ratio:1;border-radius:50%;pointer-events:none;background:conic-gradient(from 18deg,transparent 0 34deg,rgba(255,255,255,.14) 54deg,transparent 84deg,transparent 196deg,rgba(255,255,255,.09) 216deg,transparent 246deg),radial-gradient(circle,transparent 58%,rgba(255,255,255,.05) 74%,transparent 88%)}
-.sbArm{position:absolute;left:84%;top:18.4%;width:47%;height:8px;margin-top:-4px;transform-origin:0 50%;transform:rotate(88deg);transition:transform .9s cubic-bezier(.25,.8,.3,1);z-index:3;pointer-events:none}
-.sbTube{position:absolute;left:0;right:7%;top:50%;height:7px;transform:translateY(-50%);border-radius:99px;background:linear-gradient(#f4f5f7,#9aa0a8 55%,#d9dce0);box-shadow:0 3px 8px rgba(0,0,0,.55)}
-.sbCounter{position:absolute;left:-42px;top:50%;width:34px;height:27px;transform:translateY(-50%);border-radius:7px;background:linear-gradient(#3c3d42,#141518);box-shadow:0 3px 8px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.18)}
-.sbHead{position:absolute;right:-3px;top:50%;width:46px;height:15px;transform:translateY(-50%) rotate(24deg);transform-origin:6px 50%;border-radius:4px;background:linear-gradient(#33343a,#101114);box-shadow:0 3px 8px rgba(0,0,0,.55)}
-.sbHead::after{content:"";position:absolute;right:3px;top:100%;width:9px;height:7px;border-radius:2px;background:#e8a33d;box-shadow:0 4px 0 -2px #d8d8d8}
-.sbPivot{position:absolute;left:84%;top:18.4%;width:clamp(42px,10%,56px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 36% 32%,#4a4b51,#1b1c1f 68%);box-shadow:0 6px 16px rgba(0,0,0,.6),inset 0 0 0 2px rgba(255,255,255,.1),inset 0 0 0 9px rgba(0,0,0,.28);z-index:4;pointer-events:none}
-.sbPivot::after{content:"";position:absolute;left:50%;top:50%;width:26%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 36% 32%,#fdfdfd,#8f959d 65%,#565b61)}
-.sbLed{position:absolute;left:18px;bottom:16px;width:8px;height:8px;border-radius:50%;background:#7ee08a;box-shadow:0 0 9px rgba(126,224,138,.85)}
-#standby.isPaused .sbLed{background:#f2b04a;box-shadow:0 0 9px rgba(242,176,74,.85)}
-.sbSpeed{position:absolute;right:18px;bottom:12px;font-size:12px;font-weight:700;letter-spacing:.22em;color:rgba(244,241,234,.42)}
-.sbMeta{text-align:center;max-width:90vw}
-#sbSong{font-size:19px;font-weight:700;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#sbArtist{font-size:14.5px;opacity:.65;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#sbPaused{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:4px 11px;border-radius:999px;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;visibility:hidden}
-#standby.isPaused #sbPaused{visibility:visible}
-.sbProgWrap{width:min(88vw,520px)}
-.sbProg{height:4px;border-radius:3px;background:rgba(255,255,255,.18);overflow:hidden}
-#sbProgFill{height:100%;width:0;border-radius:3px;background:#f0c46c}
-.sbTimes{display:flex;justify-content:space-between;margin-top:6px;font-size:12px;opacity:.6;font-variant-numeric:tabular-nums}
-#sbHint{font-size:12.5px;opacity:.45}
-@media (max-height:500px){#sbClock,#sbHint{display:none}}
-@media (prefers-reduced-motion:reduce){.sbRecord{animation-duration:24s}.sbDeck,.sbArm{transition:none}}
+.sbHole{position:absolute;left:50%;top:50%;width:3.6%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#030304 0 36%,#d6d9de 43% 56%,#6a6f76 70%,rgba(0,0,0,.6) 92%);box-shadow:0 1px 3px rgba(0,0,0,.65),inset 0 1px 2px #000;z-index:3}
+.sbSheen,.sbSheenSpin{position:absolute;left:1.5%;top:1.5%;width:97%;aspect-ratio:1;border-radius:50%;pointer-events:none;mix-blend-mode:screen;-webkit-mask-image:radial-gradient(circle closest-side,transparent 0 39.5%,#000 44.5%);mask-image:radial-gradient(circle closest-side,transparent 0 39.5%,#000 44.5%)}
+.sbSheen{background:conic-gradient(from 208deg,transparent 0deg,rgba(255,255,255,.14) 20deg,rgba(255,255,255,.03) 46deg,transparent 76deg,transparent 182deg,rgba(255,255,255,.075) 206deg,transparent 248deg),radial-gradient(circle closest-side,transparent 54%,rgba(255,255,255,.04) 78%,transparent 93%);z-index:3}
+.sbSheenSpin{background:conic-gradient(from 0deg,transparent 0 52deg,rgba(255,255,255,.065) 70deg,transparent 92deg,transparent 232deg,rgba(255,255,255,.05) 250deg,transparent 272deg);animation:sbSpin 3.6s linear infinite;z-index:3;will-change:transform}
+.sbArm{position:absolute;left:90%;top:9%;width:68%;height:calc(var(--sb)*.07);margin-top:calc(var(--sb)*-.035);transform-origin:0 50%;transform:rotate(96deg);transition:transform 1.1s cubic-bezier(.25,.8,.3,1);z-index:5;pointer-events:none;filter:drop-shadow(calc(var(--sb)*.011) calc(var(--sb)*-.011) calc(var(--sb)*.009) rgba(0,0,0,.55))}
+.sbTube{position:absolute;left:0;right:8%;top:50%;height:calc(var(--sb)*.016);min-height:5px;transform:translateY(-50%);border-radius:99px;background:linear-gradient(180deg,#f8f9fa 0%,#c9ced5 26%,#7d848d 54%,#e9edf0 78%,#53585f 100%);box-shadow:inset 0 1px 1px rgba(255,255,255,.95),inset 0 -1px 2px rgba(0,0,0,.55)}
+.sbStub{position:absolute;right:99%;top:50%;width:8%;height:calc(var(--sb)*.011);min-height:4px;transform:translateY(-50%);background:linear-gradient(180deg,#d7dbe0,#7d848d 55%,#3c4046)}
+.sbCounter{position:absolute;left:-15.5%;top:50%;width:9.5%;height:calc(var(--sb)*.054);transform:translateY(-50%);border-radius:calc(var(--sb)*.012);background:linear-gradient(180deg,rgba(255,255,255,.32),transparent 34%,rgba(0,0,0,.55) 88%),repeating-linear-gradient(90deg,#26272c 0 3px,#4a4c53 3px 5px,#141518 5px 8px);box-shadow:inset 0 1px 1px rgba(255,255,255,.35),inset 0 -2px 4px rgba(0,0,0,.7)}
+.sbCollar{position:absolute;left:-1.5%;top:50%;width:6.5%;height:calc(var(--sb)*.034);transform:translateY(-50%);border-radius:calc(var(--sb)*.008);background:linear-gradient(180deg,#55585f,#17181b 52%,#33353b);box-shadow:inset 0 1px 1px rgba(255,255,255,.4)}
+.sbLift{position:absolute;left:97.2%;top:54%;width:7%;height:calc(var(--sb)*.006);min-height:2px;border-radius:99px;background:linear-gradient(180deg,#f2f4f6,#8b929b);transform:rotate(40deg);transform-origin:0 50%}
+.sbHead{position:absolute;left:100%;top:50%;width:14.5%;height:calc(var(--sb)*.048);margin-left:calc(var(--sb)*-.0808);margin-top:calc(var(--sb)*-.024);transform:rotate(23deg);transform-origin:82% 50%;clip-path:polygon(0 24%,76% 0,100% 16%,100% 84%,76% 100%,0 76%);background:radial-gradient(circle at 30% 34%,rgba(255,255,255,.75) 0 1.6px,rgba(0,0,0,.6) 2.2px,transparent 3px),radial-gradient(circle at 30% 66%,rgba(255,255,255,.75) 0 1.6px,rgba(0,0,0,.6) 2.2px,transparent 3px),linear-gradient(180deg,#54565e 0%,#1b1c20 42%,#303238 74%,#0b0c0e 100%)}
+.sbCart{position:absolute;right:4%;top:20%;width:24%;height:60%;border-radius:2px;background:linear-gradient(180deg,#3d3f46,#101114 70%);box-shadow:inset 0 1px 1px rgba(255,255,255,.35)}
+.sbNeedle{position:absolute;left:100%;top:50%;width:calc(var(--sb)*.013);height:calc(var(--sb)*.013);min-width:4px;min-height:4px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 38% 34%,#fff,#c8b98a 42%,#4c4433 78%);box-shadow:0 0 0 1px rgba(0,0,0,.65),0 2px 4px rgba(0,0,0,.7)}
+.sbPivot{position:absolute;left:90%;top:9%;width:calc(var(--sb)*.105);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 36% 29%,#60636a,#242529 56%,#0f1013 80%);box-shadow:0 calc(var(--sb)*.012) calc(var(--sb)*.03) rgba(0,0,0,.7),inset 0 0 0 1px rgba(255,255,255,.15),inset 0 0 0 calc(var(--sb)*.013) rgba(0,0,0,.34);z-index:6;pointer-events:none}
+.sbPivot::before{content:"";position:absolute;inset:31%;border-radius:50%;background:radial-gradient(circle at 36% 30%,#fdfdfd,#9aa0a8 58%,#565b61);box-shadow:0 1px 4px rgba(0,0,0,.65),inset 0 -1px 2px rgba(0,0,0,.45)}
+.sbPivot::after{content:"";position:absolute;left:50%;top:50%;width:11%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 40% 34%,#4a4d53,#101114 75%)}
+.sbMeta{position:absolute;left:0;right:0;bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 16px);z-index:2;display:flex;align-items:baseline;justify-content:center;gap:7px;padding:0 24px;color:rgba(244,241,234,.5);font-size:12.5px;line-height:1.35;text-align:center;pointer-events:none}
+#sbSong{font-weight:600;color:rgba(244,241,234,.74);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:58vw}
+#sbArtist{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:34vw}
+#sbArtist:not(:empty)::before{content:"\2014  "}
+#sbPaused{display:none;align-items:center;gap:5px;font-size:10.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:rgba(244,241,234,.62);flex:none}
+#standby.isPaused #sbPaused{display:inline-flex}
+@media (prefers-reduced-motion:reduce){.sbRecord,.sbSheenSpin{animation-duration:14s}.sbStage,.sbArm{transition:none}}
+/* sideways standby: record left, tiny title on the side */
+#standby.isLandscape{--sb:min(94dvh,64vw,820px);justify-content:flex-start;padding-left:calc(env(safe-area-inset-left,0px) + 1.5vw)}
+#standby.isLandscape .sbMeta{left:auto;right:calc(env(safe-area-inset-right,0px) + 26px);bottom:auto;top:50%;transform:translateY(-50%);width:min(29vw,250px);flex-direction:column;align-items:flex-start;text-align:left;gap:4px;padding:0}
+#standby.isLandscape #sbSong{max-width:100%;white-space:normal;font-size:15px;line-height:1.3}
+#standby.isLandscape #sbArtist{max-width:100%;white-space:normal}
+#standby.isLandscape #sbArtist:not(:empty)::before{content:""}
 
 /* wheel */
 #wheelZone{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding-top:8px}
@@ -330,19 +335,14 @@ body[data-custom="1"] #centerBtn{background-image:var(--center-bg);background-si
   </div></div>
 </div>
 <div id="standby" aria-hidden="true">
-  <img id="sbBg" alt="">
-  <div id="sbClock"></div>
-  <div class="sbDeck">
-    <div class="sbBrand">STOCKTON</div>
-    <div class="sbRecord"><div class="sbLabel"><div class="sbLabelFallback"><svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 18.5A2.5 2.5 0 1 1 6.5 16c.54 0 1.04.17 1.5.47V5l11-2.2V15a2.5 2.5 0 1 1-1.5-2.24V6.1L9 7.9v10.6z"/></svg></div><img id="sbCover" alt=""></div><div class="sbSpindle"></div></div>
-    <div class="sbSheen"></div>
-    <div class="sbArm" id="sbArm"><div class="sbCounter"></div><div class="sbTube"></div><div class="sbHead"></div></div>
+  <div class="sbStage">
+    <div class="sbShadow"></div>
+    <div class="sbRecord"><div class="sbLabel"><div class="sbLabelFallback"><svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 18.5A2.5 2.5 0 1 1 6.5 16c.54 0 1.04.17 1.5.47V5l11-2.2V15a2.5 2.5 0 1 1-1.5-2.24V6.1L9 7.9v10.6z"/></svg></div><img id="sbCover" alt=""></div><div class="sbHole"></div></div>
+    <div class="sbSheen"></div><div class="sbSheenSpin"></div>
+    <div class="sbArm" id="sbArm"><div class="sbStub"></div><div class="sbCounter"></div><div class="sbTube"></div><div class="sbCollar"></div><div class="sbLift"></div><div class="sbHead"><div class="sbCart"></div></div><div class="sbNeedle"></div></div>
     <div class="sbPivot"></div>
-    <div class="sbLed"></div><div class="sbSpeed">33</div>
   </div>
-  <div class="sbMeta"><div id="sbSong"></div><div id="sbArtist"></div><div id="sbPaused"><svg width="9" height="11" viewBox="0 0 9 11" fill="currentColor" aria-hidden="true"><rect x="0" y="0" width="3" height="11"/><rect x="6" y="0" width="3" height="11"/></svg>Paused</div></div>
-  <div class="sbProgWrap"><div class="sbProg"><div id="sbProgFill"></div></div><div class="sbTimes"><span id="sbCur">0:00</span><span id="sbDur">0:00</span></div></div>
-  <div id="sbHint">Tap anywhere to wake</div>
+  <div class="sbMeta"><span id="sbSong"></span><span id="sbArtist"></span><span id="sbPaused"><svg width="8" height="10" viewBox="0 0 9 11" fill="currentColor" aria-hidden="true"><rect x="0" y="0" width="3" height="11"/><rect x="6" y="0" width="3" height="11"/></svg>Paused</span></div>
 </div>
 <label style="position:absolute;opacity:0;pointer-events:none" aria-hidden="true"><input type="checkbox" id="hapticSwitch" switch></label>
 <script>
@@ -1484,26 +1484,19 @@ document.getElementById("centerBtn").addEventListener("pointerdown",function(e){
    the vinyl spins with the album cover as its center label and the
    tonearm rides the grooves, drifting inward as the song goes. The
    YouTube iframe stays alive under the overlay, so playback never
-   stops. Tap anywhere to wake. A screen Wake Lock is held while
+   stops. Tap anywhere to wake. Rotating the phone sideways while a
+   song plays brings standby up too; rotating back puts it away. A screen Wake Lock is held while
    standby shows, where the browser allows it. */
 var standbyOn=false,wakeLock=null,lastActivity=Date.now();
 var sbEl=document.getElementById("standby"),sbArm=document.getElementById("sbArm");
-var sbCover=document.getElementById("sbCover"),sbBg=document.getElementById("sbBg");
+var sbCover=document.getElementById("sbCover");
 sbCover.addEventListener("error",function(){sbCover.style.display="none"});
-sbBg.addEventListener("error",function(){sbBg.style.display="none"});
-function sbClockText(){
- var d=new Date(),h=d.getHours()%12||12;
- var day=d.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"});
- document.getElementById("sbClock").textContent=day+" \u00b7 "+h+":"+("0"+d.getMinutes()).slice(-2);
-}
 function updateStandbyProgress(){
- if(!sbEl)return;
+ if(!sbEl||!sbArm)return;
  var pct=playerDur>0?Math.min(1,playerCur/playerDur):0;
- document.getElementById("sbProgFill").style.width=(pct*100)+"%";
- document.getElementById("sbCur").textContent=fmt(playerCur*1000);
- document.getElementById("sbDur").textContent=fmt((playerDur>0?playerDur*1000:(nowPlaying?nowPlaying.d:0)));
- /* needle starts on the outer groove and drifts in; paused lifts it off */
- sbArm.style.transform="rotate("+((playing?107:88)+pct*11)+"deg)";
+ /* needle drops on the outer groove and drifts in toward the label;
+    pausing just stops the spin, the needle stays in the groove */
+ sbArm.style.transform="rotate("+(96+pct*22)+"deg)";
 }
 function syncStandbyState(){
  if(!sbEl)return;
@@ -1518,11 +1511,8 @@ function updateStandbyTrack(){
  if(art){
   if(sbCover.getAttribute("src")!==art)sbCover.src=art;
   sbCover.style.display="";
-  if(sbBg.getAttribute("src")!==art)sbBg.src=art;
-  sbBg.style.display="";
  }else{
   sbCover.removeAttribute("src");sbCover.style.display="none";
-  sbBg.removeAttribute("src");sbBg.style.display="none";
  }
  syncStandbyState();
 }
@@ -1544,23 +1534,58 @@ function releaseWakeLock(){
 function enterStandby(manual){
  if(standbyOn||!nowPlaying)return;
  standbyOn=true;
- updateStandbyTrack();sbClockText();
+ updateStandbyTrack();
  sbEl.classList.add("show");sbEl.removeAttribute("aria-hidden");
  requestWakeLock();
  if(manual)tick(true);
 }
-function exitStandby(){
+function exitStandby(silent){
  if(!standbyOn)return;
  standbyOn=false;
  sbEl.classList.remove("show");sbEl.setAttribute("aria-hidden","true");
  releaseWakeLock();
  lastActivity=Date.now();
- tick(true);
+ if(!silent)tick(true);
 }
 sbEl.addEventListener("pointerdown",function(e){e.preventDefault();e.stopPropagation();exitStandby()});
 document.addEventListener("visibilitychange",function(){
  if(standbyOn&&document.visibilityState==="visible")requestWakeLock();
 });
+/* sideways standby: rotating to landscape while a song plays brings
+   the vinyl up (record left, title on the side); rotating back to
+   portrait puts it away. Only the rotation itself triggers it, so
+   tapping out in landscape stays out. The overlay never touches the
+   player, so the music keeps playing through every turn. */
+var sbLandscape=window.innerWidth>window.innerHeight,sbOrientT=null;
+function sbSyncLayout(){
+ var phoneSide=Math.min(window.innerWidth,window.innerHeight)<=600;
+ sbEl.classList.toggle("isLandscape",sbLandscape&&phoneSide);
+}
+function sbOrientationCheck(){
+ var land=window.innerWidth>window.innerHeight;
+ if(land===sbLandscape){sbSyncLayout();return}
+ sbLandscape=land;
+ sbSyncLayout();
+ if(land){
+  if(playing&&nowPlaying&&!document.hidden){
+   var sc=cur();
+   if(!(sc&&sc.kind==="search"))enterStandby(false);
+  }
+ }else if(standbyOn){
+  exitStandby(true);
+ }
+}
+function sbOrientationSoon(){
+ clearTimeout(sbOrientT);
+ sbOrientT=setTimeout(sbOrientationCheck,120);
+}
+window.addEventListener("orientationchange",sbOrientationSoon);
+window.addEventListener("resize",sbOrientationSoon);
+if(window.matchMedia){
+ var sbMq=window.matchMedia("(orientation: landscape)");
+ if(sbMq.addEventListener)sbMq.addEventListener("change",sbOrientationSoon);
+}
+sbSyncLayout();
 /* idle watch: any touch counts; taps inside the cross-origin video
    blur this window instead, so that counts too */
 function noteActivity(){if(!standbyOn)lastActivity=Date.now()}
@@ -1571,7 +1596,7 @@ document.addEventListener("pointermove",function(){
 document.addEventListener("keydown",noteActivity,true);
 window.addEventListener("blur",noteActivity);
 setInterval(function(){
- if(standbyOn){sbClockText();updateStandbyProgress();return}
+ if(standbyOn){updateStandbyProgress();return}
  if(playing&&nowPlaying&&!document.hidden&&Date.now()-lastActivity>=30000){
   var s=cur();
   if(s&&s.kind==="search"){lastActivity=Date.now();return}
