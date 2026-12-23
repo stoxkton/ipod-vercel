@@ -1180,14 +1180,36 @@ function updateHint(){
  var h=document.getElementById("npHint");
  if(h)h.textContent=hintText();
 }
+/* The Now Playing bar borrows the standby vinyl's clock (sbProg):
+   anchored to each player time report and interpolated between
+   reports, monotonic so jitter holds instead of bouncing. The embed
+   reports time sparsely at the start of a song, which used to leave
+   the bar sitting at 0:00 while the song was already playing; a rAF
+   loop now renders the interpolated position every frame. */
+var npProgRaf=0;
+function npProgLoop(){
+ npProgRaf=0;
+ if(playing&&document.getElementById("npProgFill"))updateProgress();
+}
+function npEnsureProgLoop(){
+ if(!npProgRaf&&playing&&document.getElementById("npProgFill"))
+  npProgRaf=requestAnimationFrame(npProgLoop);
+}
 function updateProgress(){
- var pct=playerDur>0?Math.min(100,playerCur/playerDur*100):0;
+ updateStandbyProgress();
  var fill=document.getElementById("npProgFill"),times=document.getElementById("npTimes");
  if(fill&&times){
-  fill.style.width=pct+"%";
-  times.innerHTML="<span>"+fmt(playerCur*1000)+"</span><span>"+fmt(playerDur*1000)+"</span>";
+  var dur=(typeof sbProg!=="undefined"&&sbProg)?sbDuration():0;
+  if(dur>0){
+   fill.style.width=(sbProg.shown*100)+"%";
+   times.innerHTML="<span>"+fmt(sbProg.shown*dur*1000)+"</span><span>"+fmt(dur*1000)+"</span>";
+  }else{
+   var pct=playerDur>0?Math.min(100,playerCur/playerDur*100):0;
+   fill.style.width=pct+"%";
+   times.innerHTML="<span>"+fmt(playerCur*1000)+"</span><span>"+fmt(playerDur*1000)+"</span>";
+  }
  }
- updateStandbyProgress();
+ npEnsureProgLoop();
 }
 function handlePlayerState(state){
  if(state===1){playing=true;errorStreak=0;clearTimeout(loadTimer);unmutePlayer()}
@@ -1525,7 +1547,7 @@ function renderNP(s){
  updateProgress();
 }
 function renderAbout(s){
- view.innerHTML='<div class="about"><b>iPod</b><br><br>'+PLAYLISTS.length+' playlists, '+allSongs.length+' songs<br><br>This is your Home Screen: tap an app to open it, swipe sideways for the second page (Safari lives there), MENU walks back here. Music is the classic click-wheel iPod. Change the background in Settings, under Wallpaper \u2014 tap Add my photo to use your own photos, they stay saved in My Wallpapers. Calendar shows your synced events with dots on busy days, Messages jumps straight to your iPhone Messages app, and Muse opens the Muse app. Scroll the wheel in a circle, center selects. Tap the tiny magnifier in the top corner to search. Full songs play right here on the screen, on YouTube — ads may play. On iPhone, tap the video once for sound; in Now Playing, spin the wheel in a circle to scrub through the song, and the wheel also pauses, skips, and goes back. Music keeps playing while you use the other apps. In Now Playing, tap Float (PiP) once, then swipe home and the song keeps playing in a floating window \u2014 swipe that window to the edge to hide it. If you opened this from the Home Screen and PiP is blocked, open the same page in Safari, play a song, and tap Float (PiP) there. Turn your phone sideways while a song plays and standby takes over: a spinning vinyl with the album as its label. Turn it back upright to wake.<br><br>For true full screen: open this page in Safari, tap Share, then Add to Home Screen. Launch it from there and it fills the whole phone.</div>';
+ view.innerHTML='<div class="about"><b>iPod</b><br><br>'+PLAYLISTS.length+' playlists, '+allSongs.length+' songs ('+dedupedSongs().length+' unique)<br><br>This is your Home Screen: tap an app to open it, swipe sideways for the second page (Safari lives there), MENU walks back here. Music is the classic click-wheel iPod. Change the background in Settings, under Wallpaper \u2014 tap Add my photo to use your own photos, they stay saved in My Wallpapers. Calendar shows your synced events with dots on busy days, Messages jumps straight to your iPhone Messages app, and Muse opens the Muse app. Scroll the wheel in a circle, center selects. Tap the tiny magnifier in the top corner to search. Full songs play right here on the screen, on YouTube — ads may play. On iPhone, tap the video once for sound; in Now Playing, spin the wheel in a circle to scrub through the song, and the wheel also pauses, skips, and goes back. Music keeps playing while you use the other apps. In Now Playing, tap Float (PiP) once, then swipe home and the song keeps playing in a floating window \u2014 swipe that window to the edge to hide it. If you opened this from the Home Screen and PiP is blocked, open the same page in Safari, play a song, and tap Float (PiP) there. Turn your phone sideways while a song plays and standby takes over: a spinning vinyl with the album as its label. Turn it back upright to wake.<br><br>For true full screen: open this page in Safari, tap Share, then Add to Home Screen. Launch it from there and it fills the whole phone.</div>';
 }
 /* ---------- iPod touch Home Screen + apps ----------
    The Home Screen is the root of the navigation stack: tap an icon
@@ -2516,7 +2538,7 @@ function mainMenu(){
  return {kind:"menu",title:"iPod",sel:0,items:[
   {label:"Music",sub:PLAYLISTS.length+" playlists",pi:9,pv:"music",go:musicMenu},
   {label:"Cover Flow",sub:"Flip through playlists",pi:3,pv:"flow",go:function(){return{kind:"flow",title:"Cover Flow",sel:0}}},
-  {label:"Shuffle Songs",sub:allSongs.length+" songs",pi:0,pv:"shuffle",act:shufflePlay},
+  {label:"Shuffle Songs",sub:allSongs.length+" songs · "+dedupedSongs().length+" unique",pi:0,pv:"shuffle",act:shufflePlay},
   {label:"Now Playing",sub:nowPlaying?nowPlaying.t:"Nothing yet",pi:nowPlaying?nowPlaying.pi:6,pv:"now",go:function(){return{kind:"np",title:"Now Playing"}}},
   {label:"Settings",sub:"Theme, app icon, haptics",pi:7,pv:"settings",go:settingsMenu},
   {label:"About",sub:"Full screen setup",pi:10,pv:"about",go:function(){return{kind:"about",title:"About"}}}
@@ -2526,7 +2548,7 @@ function musicMenu(){
  return {kind:"menu",title:"Music",sel:0,items:[
   {label:"Playlists",sub:PLAYLISTS.length+" playlists",pi:1,go:playlistsMenu},
   {label:"Artists",sub:artists.length+" artists",pi:4,go:artistsMenu},
-  {label:"Songs",sub:allSongs.length+" songs",pi:2,go:songsMenu},
+  {label:"Songs",sub:allSongs.length+" songs · "+dedupedSongs().length+" unique",pi:2,go:songsMenu},
   {label:"Shuffle Songs",sub:"Surprise me",pi:0,act:shufflePlay}
  ]};
 }
@@ -2682,7 +2704,7 @@ function updateSearch(s){
  els.clear.classList.toggle("show",!!s.query);
  if(!s.query){
   els.results.innerHTML='<div class="searchHint"><b>Search</b><span>'
-   +dedupedSongs().length+" songs, "+artists.length+" artists, "+PLAYLISTS.length
+   +dedupedSongs().length+" unique songs, "+artists.length+" artists, "+PLAYLISTS.length
    +" playlists.<br>Tap a result to play it.</span></div>";
   return;
  }
@@ -3172,7 +3194,9 @@ function updateStandbyProgress(){
 function syncStandbyState(){
  if(!sbEl)return;
  sbEl.classList.toggle("isPaused",!playing);
- updateStandbyProgress();
+ /* updateProgress anchors the shared clock, renders the bar's final
+    frozen spot on pause, and restarts its loop on resume */
+ updateProgress();
 }
 function updateStandbyTrack(){
  if(!sbEl||!nowPlaying)return;
