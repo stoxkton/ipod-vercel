@@ -2051,6 +2051,18 @@ function normalizeCalEvent(ev){
  var startRaw=ev.start!=null?ev.start:(ev.startDate!=null?ev.startDate:(ev.startsAt!=null?ev.startsAt:(ev.date!=null?ev.date:ev.when)));
  var endRaw=ev.end!=null?ev.end:(ev.endDate!=null?ev.endDate:ev.endsAt);
  /* separate date + clock time, e.g. {date:"2026-12-20",time:"7:00 PM"} */
+ /* daily sync shape: {date:"2026-12-24",start:"12:00",end:"12:30",cal:"Family"} */
+ if(isDateOnly(ev.date)&&typeof ev.start==="string"&&/^\d{1,2}:\d{2}$/.test(ev.start.trim())){
+  var baseD=parseCalDate(ev.date),sp=ev.start.trim().split(":");
+  baseD.setHours(+sp[0],+sp[1],0,0);
+  var endD=null;
+  if(typeof ev.end==="string"&&/^\d{1,2}:\d{2}$/.test(ev.end.trim())){
+   endD=parseCalDate(ev.date);var ep=ev.end.trim().split(":");
+   endD.setHours(+ep[0],+ep[1],0,0);
+   if(endD<baseD)endD.setDate(endD.getDate()+1);
+  }
+  return finishCalEvent(ev,baseD,endD,false);
+ }
  var clock=ev.startTime||ev.time;
  if(isDateOnly(startRaw)&&typeof clock==="string"&&clock.trim()){
   var cm=clock.trim().match(/^(\d{1,2})(?::(\d{2}))?\s*(AM|PM)?$/i);
@@ -2070,7 +2082,7 @@ function finishCalEvent(ev,start,end,allDay){
   title:String(ev.title||ev.name||ev.summary||ev.event||"Event"),
   start:start,end:end,allDay:allDay,
   location:ev.location?String(ev.location):"",
-  calendar:ev.calendar?String(ev.calendar):(ev.calendarName?String(ev.calendarName):""),
+  calendar:ev.calendar?String(ev.calendar):(ev.cal?String(ev.cal):(ev.calendarName?String(ev.calendarName):"")),
   color:(typeof ev.color==="string"&&/^#[0-9a-fA-F]{3,8}$/.test(ev.color))?ev.color:"#e8262f"
  };
 }
